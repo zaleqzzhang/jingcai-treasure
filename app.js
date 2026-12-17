@@ -27,7 +27,7 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: 2,
       started: false,
       nickname: "",
       mode: "solo",
@@ -42,14 +42,18 @@
   function hydrateState(raw) {
     const base = defaultState();
     if (!raw || typeof raw !== "object") return base;
-    const next = {
+    const profile = {
       ...base,
       started: Boolean(raw.started),
       nickname: typeof raw.nickname === "string" ? raw.nickname.slice(0, 12) : "",
       mode: raw.mode === "parent" ? "parent" : "solo",
       readAloud: raw.readAloud !== false,
       sound: raw.sound !== false,
-      reduceMotion: Boolean(raw.reduceMotion),
+      reduceMotion: Boolean(raw.reduceMotion)
+    };
+    if (Number(raw.version) !== 2) return profile;
+    const next = {
+      ...profile,
       quizEggs: Number.isFinite(Number(raw.quizEggs)) ? Math.max(0, Number(raw.quizEggs)) : 0
     };
     chapters.forEach((chapter) => {
@@ -101,6 +105,7 @@
     selectedValue: null,
     feedback: null,
     guided: false,
+    lab: {},
     modal: null,
     quizRound: null,
     focusSelector: null,
@@ -249,20 +254,20 @@
           <div class="welcome-copy">
             <p class="eyebrow eyebrow--light"><span></span>给北京二年级小朋友的城市冒险</p>
             <h1><span>京彩</span>奇遇</h1>
-            <p class="welcome-subtitle">和${MASCOT}一起，找回藏在北京城里的六枚“京彩印记”。</p>
+            <p class="welcome-subtitle">和${MASCOT}一起，先读懂北京，再动手验证，把六枚“京彩印记”装进手账。</p>
             <div class="welcome-tags" aria-label="游戏特点">
-              <span>六站奇遇</span><span>约 15 分钟</span><span>没有倒计时</span><span>错了再想想</span>
+              <span>六站知识探秘</span><span>12 个互动学习</span><span>6 道进阶挑战</span><span>约 25 分钟</span>
             </div>
             <div class="start-panel">
               <div class="mode-picker" role="group" aria-label="选择游玩模式">
                 <button class="mode-card ${soloActive ? "is-active" : ""}" type="button" data-action="set-mode" data-mode="solo" aria-pressed="${soloActive}">
                   <span class="mode-card-icon">${window.Art.icon("swift")}</span>
-                  <span><strong>我自己来</strong><small>会读题、会给提示，一个人也能闯关</small></span>
+                  <span><strong>我自己来</strong><small>会读知识、带你动手，一个人也能探秘</small></span>
                   <i class="radio-mark"></i>
                 </button>
                 <button class="mode-card ${parentActive ? "is-active" : ""}" type="button" data-action="set-mode" data-mode="parent" aria-pressed="${parentActive}">
                   <span class="mode-card-icon">${window.Art.icon("parent")}</span>
-                  <span><strong>一起探秘</strong><small>有家长引导卡，先问再听，不抢答</small></span>
+                  <span><strong>一起探秘</strong><small>有家长引导卡，边读边问，不抢答</small></span>
                   <i class="radio-mark"></i>
                 </button>
               </div>
@@ -272,7 +277,7 @@
                   <input id="nickname-input" type="text" maxlength="10" value="${escapeHTML(state.nickname)}" placeholder="小小寻宝员" autocomplete="off" aria-label="你的称呼，选填">
                 </label>
                 <button class="primary-button primary-button--hero" type="button" data-action="start-game">
-                  <span>出发，开始寻宝</span>
+                  <span>出发，开始探秘</span>
                   <b aria-hidden="true">→</b>
                 </button>
               </div>
@@ -282,15 +287,15 @@
           <div class="welcome-visual" aria-hidden="true">
             <div class="hero-sun-ring"></div>
             <div class="welcome-mascot">${window.Art.mascot("hero")}</div>
-            ${mascotBubble("第一枚金瓦印，就在红墙黄瓦之间。准备好了吗？", "mascot-bubble--hero")}
+            ${mascotBubble("先读懂故宫为什么这样建，再亲手排一条导览路线。准备好了吗？", "mascot-bubble--hero")}
             <div class="floating-ticket ticket-one"><b>1</b><span>故宫</span><i>红墙黄瓦</i></div>
             <div class="floating-ticket ticket-two"><b>6</b><span>北京雨燕</span><i>追着风去旅行</i></div>
           </div>
         </div>
         <div class="welcome-strip">
-          <div><strong>看</strong><span>观察颜色、形状和方向</span></div>
-          <div><strong>想</strong><span>认字、计算，也找证据</span></div>
-          <div><strong>做</strong><span>把发现讲给家人听</span></div>
+          <div><strong>读</strong><span>三条发现，读懂背后的道理</span></div>
+          <div><strong>探</strong><span>亲手排序、配对和规划</span></div>
+          <div><strong>想</strong><span>两步推理，把知识用起来</span></div>
           <div><strong>护</strong><span>文明参观，爱护家乡</span></div>
         </div>
       </section>`;
@@ -341,7 +346,7 @@
             <div class="map-board">
               ${window.Art.mapBase()}
               ${chapters.map(mapNode).join("")}
-              <div class="map-tip"><span>小提示</span>点一站，开始探索；完成上一站，下一站就会发光。</div>
+              <div class="map-tip"><span>新玩法</span>每站先读知识、动手实验，再做一道进阶挑战。</div>
             </div>
             <div class="mobile-stop-list" aria-label="六站列表">
               ${chapters.map((chapter, index) => {
@@ -358,7 +363,7 @@
           <aside class="quest-rail">
             <div class="quest-card quest-card--next">
               <div class="quest-card-mascot">${window.Art.mascot("map")}</div>
-              ${mascotBubble(completed ? "六枚印记都亮了！你把北京的故事装进了手账。" : (nextStarted ? "上次的线索还在手账里，我们从停下的地方接着找。" : "今天的寻宝令到啦：先去故宫，找第一枚金瓦印！"), "mascot-bubble--map")}
+              ${mascotBubble(completed ? "六枚印记都亮了！你不仅知道答案，还能讲清为什么。" : (nextStarted ? "上次的发现还在手账里，我们从停下的地方接着探秘。" : "今天的探秘令到啦：先去故宫，读懂红墙黄瓦里的道理！"), "mascot-bubble--map")}
               <div class="quest-next-info">
                 <p class="eyebrow"><span></span>${completed ? "寻宝完成" : nextStarted ? "继续上一站" : "下一站"}</p>
                 <h2>${completed ? "北京宝藏册" : `${next.name} · ${next.title}`}</h2>
@@ -386,7 +391,7 @@
             </div>
             <div class="map-footnote">
               <strong>${state.mode === "solo" ? "你正在自己闯关" : "你正在亲子共学"}</strong>
-              <span>${state.mode === "solo" ? "题目可以朗读，遇到难题随时请小京燕帮忙。" : "家长引导卡已打开，先问孩子，再一起验证。"}</span>
+              <span>${state.mode === "solo" ? "知识可以朗读，遇到难题随时请小京燕帮忙。" : "家长引导卡已准备好，先读再问，一起动手验证。"}</span>
             </div>
           </aside>
         </main>
@@ -405,7 +410,7 @@
           <section class="intro-visual">
             <div class="intro-scene">${window.Art.scene(chapter.id)}</div>
             <div class="intro-scene-badge">${window.Art.icon(chapter.id)}<span>第 ${chapter.order} 站</span></div>
-            <div class="intro-scene-note">绘本场景 · 任务中的数量为游戏设定</div>
+            <div class="intro-scene-note">绘本场景 · 题目中的数量为游戏设定</div>
             <div class="intro-mini-mascot">${window.Art.mascot("intro")}</div>
             ${mascotBubble(chapter.mascotLine, "mascot-bubble--intro")}
           </section>
@@ -413,12 +418,12 @@
             <p class="eyebrow"><span></span>${chapter.kicker}</p>
             <h1><span>${chapter.name}</span>${chapter.title}</h1>
             <p class="intro-story">${chapter.intro}</p>
-            <div class="task-preview" aria-label="本关三个任务">
+            <div class="task-preview" aria-label="本关三个探索环节">
               ${chapter.tasks.map((task, index) => `<div><span>${index + 1}</span><strong>${task.label}</strong><small>${task.skill}</small></div>`).join("")}
             </div>
             <div class="intro-actions">
               <button class="primary-button primary-button--chapter" type="button" data-action="begin-chapter">
-                <span>${hasProgress ? "接着上次继续" : replay ? "再走一遍这一站" : "接受寻宝任务"}</span><b aria-hidden="true">→</b>
+                <span>${hasProgress ? "接着上次继续" : replay ? "再走一遍这一站" : "开始知识探秘"}</span><b aria-hidden="true">→</b>
               </button>
               <button class="secondary-button" type="button" data-action="go-map">${window.Art.icon("back")}先回寻宝图</button>
             </div>
@@ -426,13 +431,13 @@
               <div class="parent-intro-card">
                 <div class="parent-card-title"><span>${window.Art.icon("parent")}</span><strong>给家长的一句话</strong></div>
                 <p>${chapter.parentIntro}</p>
-                <small>每题右侧还有“家长引导卡”，默认折叠，不直接露出答案。</small>
+                <small>每个环节右侧还有“家长引导卡”，默认折叠，不直接露出答案。</small>
               </div>` : `
               <div class="solo-intro-note">
                 <span>${window.Art.icon("sound")}</span>
-                <p>题目会自动读给你听。遇到难题，点“帮帮我”，${MASCOT}会一步一步给线索。</p>
+                <p>知识讲解和进阶挑战会自动读给你听；实验里的每张卡，也可以慢慢点开看。</p>
               </div>`}
-            ${replay ? `<p class="replay-note">这一站的宝印已经收进手账，再走一遍会重新体验三个任务，不会丢掉已有印记。</p>` : ""}
+            ${replay ? `<p class="replay-note">这一站的宝印已经收进手账，再走一遍会重新体验三个环节，不会丢掉已有印记。</p>` : ""}
           </section>
         </main>
       </div>`;
@@ -450,6 +455,9 @@
     }
     if (option.art === "purpose" || option.art === "reason") {
       return `<div class="symbol-art"><span>${option.symbol}</span></div>`;
+    }
+    if (option.art === "pair") {
+      return `<div class="pair-art"><span><small>第一步</small><b>${option.first}</b></span><i>→</i><span><small>第二步</small><b>${option.second}</b></span></div>`;
     }
     if (option.number) return `<div class="number-art"><span>${option.number}</span></div>`;
     return `<div class="symbol-art"><span>${option.symbol || "?"}</span></div>`;
@@ -564,10 +572,11 @@
   }
 
   function renderHintStack(task) {
-    const visible = task.hints.slice(0, session.hintLevel);
+    const labels = ["线索", "方法", "示范"];
+    const visible = (task.hints || []).slice(0, session.hintLevel);
     if (!visible.length) return "";
     return `<div class="hint-stack" aria-label="已显示的提示" tabindex="-1">
-      ${visible.map((hint, index) => `<div class="hint-item"><span>${index === 0 ? "线索" : "方法"}</span><p>${hint}</p></div>`).join("")}
+      ${visible.map((hint, index) => `<div class="hint-item"><span>${labels[index] || "提示"}</span><p>${hint}</p></div>`).join("")}
     </div>`;
   }
 
@@ -584,15 +593,255 @@
     </details>`;
   }
 
+  function labState() {
+    if (!session.lab || typeof session.lab !== "object") session.lab = {};
+    return session.lab;
+  }
+
+  function renderLesson(task, answered) {
+    const lab = labState();
+    const selectedIndex = Number.isInteger(lab.lessonTerm) ? lab.lessonTerm : null;
+    const selectedTerm = selectedIndex !== null ? task.terms[selectedIndex] : null;
+    return `
+      <div class="lesson-area">
+        <div class="lesson-lead"><span>${window.Art.icon("handbook")}</span><p>${task.lead}</p></div>
+        <div class="lesson-facts">
+          ${task.facts.map((fact, index) => `
+            <article class="lesson-fact-card">
+              <span class="lesson-fact-no">${index + 1}</span>
+              <div class="lesson-fact-copy">
+                <small>${fact.tag}</small>
+                <h2>${fact.title}</h2>
+                <p>${fact.body}</p>
+              </div>
+            </article>`).join("")}
+        </div>
+        <div class="lesson-glossary">
+          <div class="lesson-glossary-head">
+            <span>知识放大镜</span>
+            <small>点一点词语，看更明白的解释</small>
+          </div>
+          <div class="lesson-term-row">
+            ${task.terms.map((term, index) => `<button class="lesson-term ${selectedIndex === index ? "is-active" : ""}" type="button" data-action="lesson-term" data-index="${index}" aria-pressed="${selectedIndex === index}">${term.label}<i>＋</i></button>`).join("")}
+          </div>
+          ${selectedTerm ? `<div class="lesson-term-note"><strong>${selectedTerm.label}</strong><p>${selectedTerm.note}</p></div>` : `<p class="lesson-term-placeholder">选择一个词语，左边的图解旁会出现解释。</p>`}
+        </div>
+      </div>`;
+  }
+
+  function renderRouteLab(task, answered) {
+    const lab = labState();
+    const placed = answered ? task.order.slice() : (Array.isArray(lab.routePlaced) ? lab.routePlaced : []);
+    const feedback = answered ? null : lab.routeFeedback;
+    const expected = task.order[placed.length];
+    return `
+      <div class="lab-route">
+        ${task.map === "migration" ? `<div class="migration-map">${window.Art.migrationMap()}</div>` : ""}
+        <div class="lab-route-track" role="list" aria-label="探索路线进度">
+          ${task.order.map((_, index) => `
+            <div class="lab-route-step ${placed[index] ? "is-filled" : ""}" role="listitem">
+              <b>${placed[index] ? window.Art.routeStopIcon(placed[index]) : index + 1}</b>
+              <span>${placed[index] || (index === placed.length ? "下一站" : "待点亮")}</span>
+            </div>`).join('<i class="lab-route-link" aria-hidden="true"></i>')}
+        </div>
+        <div class="lab-token-pool" role="group" aria-label="选择下一站">
+          ${task.shuffled.map((token) => {
+            const used = placed.includes(token);
+            const guided = !answered && feedback && token === expected;
+            return `<button class="lab-token ${used ? "is-used" : ""} ${guided ? "is-guided" : ""}" type="button" data-action="lab-route-token" data-token="${token}" ${used || answered ? "disabled" : ""}>${token}</button>`;
+          }).join("")}
+        </div>
+        ${feedback ? `<div class="lab-feedback lab-feedback--retry" role="status"><span>?</span><p>${feedback.message}</p></div>` : (!answered ? `<p class="lab-tip">${window.Art.icon("compass")}${task.startClue}</p>` : "")}
+        ${placed.length ? `<div class="lab-fact-log">
+          ${placed.map((token, index) => `<div class="lab-fact-item"><span>${index + 1}</span><div><strong>${token}</strong><p>${task.stepFacts[token]}</p></div></div>`).join("")}
+        </div>` : ""}
+      </div>`;
+  }
+
+  function renderMatchLab(task, answered) {
+    const lab = labState();
+    const solved = answered ? task.scenarios.map((scenario) => scenario.id) : (Array.isArray(lab.matchSolved) ? lab.matchSolved : []);
+    const selected = answered ? null : lab.matchSelected;
+    const feedback = answered ? null : lab.matchFeedback;
+    const solvedFacilityFor = (scenarioId) => task.facilities.find((facility) => facility.id === task.pairs[scenarioId]);
+    return `
+      <div class="lab-match">
+        <div class="lab-match-board">
+          <div class="lab-match-column">
+            <div class="lab-column-title"><span>1</span>要完成的任务</div>
+            ${task.scenarios.map((scenario) => {
+              const isSolved = solved.includes(scenario.id);
+              const isSelected = selected && selected.kind === "scenario" && selected.id === scenario.id;
+              return `<button class="match-card match-card--scenario ${isSolved ? "is-solved" : ""} ${isSelected ? "is-selected" : ""}" type="button" data-action="lab-match-pick" data-kind="scenario" data-id="${scenario.id}" ${isSolved || answered ? "disabled" : ""}>
+                <span class="match-card-status">${isSolved ? "✓ 已配对" : isSelected ? "已选中" : "点我"}</span>
+                <strong>${scenario.text}</strong>
+              </button>`;
+            }).join("")}
+          </div>
+          <div class="lab-match-column">
+            <div class="lab-column-title"><span>2</span>适合的设施</div>
+            ${task.facilities.map((facility) => {
+              const solvedScenario = solved.find((scenarioId) => task.pairs[scenarioId] === facility.id);
+              const isSolved = Boolean(solvedScenario);
+              const isSelected = selected && selected.kind === "facility" && selected.id === facility.id;
+              return `<button class="match-card match-card--facility ${isSolved ? "is-solved" : ""} ${isSelected ? "is-selected" : ""}" type="button" data-action="lab-match-pick" data-kind="facility" data-id="${facility.id}" ${isSolved || answered ? "disabled" : ""}>
+                <span class="match-symbol">${window.Art.facilityIcon(facility.id)}</span>
+                <span><strong>${facility.name}</strong><small>${facility.desc}</small></span>
+                <em>${isSolved ? "已配对" : isSelected ? "已选中" : "点我"}</em>
+              </button>`;
+            }).join("")}
+          </div>
+        </div>
+        ${feedback ? `<div class="lab-feedback lab-feedback--retry" role="status"><span>?</span><p>${feedback.message}</p></div>` : (!answered ? `<p class="lab-tip">${window.Art.icon("compass")} 任务卡和设施卡，哪两张说的是同一件事？</p>` : "")}
+        ${solved.length ? `<div class="lab-solved-list">
+          ${solved.map((scenarioId) => {
+            const scenario = task.scenarios.find((item) => item.id === scenarioId);
+            const facility = solvedFacilityFor(scenarioId);
+            return `<div class="lab-fact-item"><span>${window.Art.icon("check")}</span><div><strong>${facility.name}：${facility.desc}</strong><p>${scenario.fact}</p></div></div>`;
+          }).join("")}
+        </div>` : ""}
+      </div>`;
+  }
+
+  function renderCounterLab(task, answered) {
+    const lab = labState();
+    const opened = answered ? task.rings.map((ring) => ring.id) : (Array.isArray(lab.counterOpened) ? lab.counterOpened : []);
+    const total = task.rings.filter((ring) => opened.includes(ring.id)).reduce((sum, ring) => sum + ring.count, 0);
+    const allOpen = opened.length === task.rings.length;
+    const equation = task.rings.filter((ring) => opened.includes(ring.id)).map((ring) => ring.count).join(" ＋ ");
+    return `
+      <div class="lab-counter">
+        <div class="counter-equation" aria-live="polite">
+          <span>已点亮</span>
+          <strong>${equation ? `${equation}${allOpen ? " ＝ " + total : " ＝ " + total}` : "0"}</strong>
+          <small>${allOpen ? "三组大柱全部点亮" : `共 ${opened.length} / ${task.rings.length} 组`}</small>
+        </div>
+        <div class="counter-main">
+          <div class="counter-plan">${window.Art.columnPlan(opened)}</div>
+          <div class="counter-rings">
+            ${task.rings.map((ring) => {
+              const isOpen = opened.includes(ring.id);
+              return `<button class="counter-ring ${isOpen ? "is-open" : ""}" style="--ring:${ring.color}" type="button" data-action="lab-counter-open" data-id="${ring.id}" aria-pressed="${isOpen}" ${isOpen || answered ? "disabled" : ""}>
+                <span class="counter-ring-visual"><i></i><b>${isOpen ? ring.count : "?"}</b></span>
+                <strong>${ring.name}</strong>
+                <small>${isOpen ? ring.meaning : "点一点，点亮这一组"}</small>
+              </button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="counter-note">
+          <span>数字密码</span>
+          <p>中央 4 根代表四季，内圈 12 根代表十二个月，外圈 12 根代表十二个时辰。把三组加起来，就是祈年殿的 28 根主要大柱。</p>
+        </div>
+      </div>`;
+  }
+
+  function renderCourtyardLab(task, answered) {
+    const lab = labState();
+    const placed = answered
+      ? Object.fromEntries(task.rooms.map((room) => [room.zone, room.id]))
+      : (lab.courtyardPlaced && typeof lab.courtyardPlaced === "object" ? lab.courtyardPlaced : {});
+    const selected = answered ? null : lab.courtyardSelected;
+    const feedback = answered ? null : lab.courtyardFeedback;
+    const placedRooms = task.rooms.filter((room) => Object.values(placed).includes(room.id));
+    return `
+      <div class="lab-courtyard">
+        <div class="courtyard-room-pool" role="group" aria-label="选择房屋">
+          ${task.rooms.map((room) => {
+            const isPlaced = placedRooms.some((item) => item.id === room.id);
+            const isSelected = selected && selected.kind === "room" && selected.id === room.id;
+            return `<button class="room-card ${isPlaced ? "is-placed" : ""} ${isSelected ? "is-selected" : ""}" type="button" data-action="lab-courtyard-pick" data-kind="room" data-id="${room.id}" ${isPlaced || answered ? "disabled" : ""}>
+              <span>${room.symbol}</span><strong>${room.name}</strong><small>${isPlaced ? "已安放" : isSelected ? "再点院子里的位置" : "点我选房屋"}</small>
+            </button>`;
+          }).join("")}
+        </div>
+        <div class="courtyard-builder" role="group" aria-label="四合院方位图">
+          ${window.Art.courtyardBase()}
+          <div class="courtyard-compass"><span>北</span><i>↑</i></div>
+          <div class="courtyard-center"><span>🌳</span><strong>庭院</strong><small>中间留空，采光通风</small></div>
+          ${task.zones.map((zone) => {
+            const roomId = placed[zone.id];
+            const room = task.rooms.find((item) => item.id === roomId);
+            const isSelected = selected && selected.kind === "zone" && selected.id === zone.id;
+            return `<button class="courtyard-zone zone-${zone.id} ${room ? "is-filled" : ""} ${isSelected ? "is-selected" : ""}" type="button" data-action="lab-courtyard-pick" data-kind="zone" data-id="${zone.id}" aria-label="${zone.label}${room ? "，已放置" + room.name : "，空位"}" ${answered ? "disabled" : ""}>
+              ${room ? `<span class="placed-room"><i>${room.symbol}</i><strong>${room.name}</strong></span>` : `<span class="zone-label">${zone.label}</span><small>${isSelected ? "再点一张房屋卡" : "空位"}</small>`}
+            </button>`;
+          }).join("")}
+        </div>
+        ${feedback ? `<div class="lab-feedback lab-feedback--retry" role="status"><span>?</span><p>${feedback.message}</p></div>` : (!answered ? `<p class="lab-tip">${window.Art.icon("compass")} 先选房屋，再选方位；也可以先点方位，再选房屋。</p>` : "")}
+        ${placedRooms.length ? `<div class="lab-fact-log">
+          ${placedRooms.map((room) => `<div class="lab-fact-item"><span>${room.symbol}</span><div><strong>${room.name}</strong><p>${room.fact}</p></div></div>`).join("")}
+        </div>` : ""}
+      </div>`;
+  }
+
+  function renderChallengeVisual(task) {
+    if (task.visual === "palaceSymmetry") {
+      return `<div class="challenge-visual visual-symmetry">${window.Art.symmetryDiagram()}</div>`;
+    }
+    if (task.visual === "heritage15") {
+      return `<div class="challenge-visual visual-heritage">
+        <div class="heritage-dot-grid">${Array.from({ length: 15 }, (_, index) => `<span class="heritage-dot ${index < 5 ? "is-morning" : index < 9 ? "is-afternoon" : "is-unknown"}">${index < 9 ? "✓" : "?"}</span>`).join("")}</div>
+        <div class="heritage-legend"><span><i class="legend-morning"></i>上午 5 处</span><span><i class="legend-afternoon"></i>下午 4 处</span><span><i class="legend-unknown"></i>还剩 ? 处</span></div>
+      </div>`;
+    }
+    if (task.visual === "beacons5") {
+      return `<div class="challenge-visual visual-beacons">${window.Art.beaconLine()}</div>`;
+    }
+    if (task.visual === "columns28") {
+      return `<div class="challenge-visual visual-columns">${window.Art.columnPlan(["center", "inner"], true)}<div class="column-total">主要大柱共 28 根 · 已数中央4根和内圈12根</div></div>`;
+    }
+    if (task.visual === "lanterns4sides") {
+      return `<div class="challenge-visual visual-lanterns">
+        <div class="lantern-side"><small>北面</small><span>🏮🏮</span><b>2 盏</b></div>
+        <div class="lantern-side"><small>西面</small><span>🏮🏮</span><b>2 盏</b></div>
+        <div class="lantern-center"><span>🌳</span><strong>庭院</strong></div>
+        <div class="lantern-side"><small>东面</small><span>🏮🏮</span><b>2 盏</b></div>
+        <div class="lantern-side lantern-side--south"><small>南面 · 倒座房</small><span>🏮🏮🏮🏮</span><b>4 盏</b></div>
+      </div>`;
+    }
+    if (task.visual === "swiftRecords") {
+      return `<div class="challenge-visual visual-swifts">
+        ${Array.from({ length: 3 }, (_, row) => `<div class="swift-record-row"><small>第 ${row + 1} 个时段</small><span>${Array.from({ length: 4 }, (_, col) => `<i class="swift-mark ${row === 2 && col === 3 ? "is-duplicate" : ""}">${window.Art.swiftGlyph(row === 2 && col === 3 ? "is-duplicate" : "")}</i>`).join("")}</span><b>${row === 2 ? "1 次重复" : "4 次记录"}</b></div>`).join("")}
+        <p>3 个时段共记录 12 次，其中 1 次是多记的重复记录</p>
+      </div>`;
+    }
+    return "";
+  }
+
+  function renderTaskContent(task, answered) {
+    if (task.type === "lesson") return renderLesson(task, answered);
+    if (task.type === "lab") {
+      if (task.labType === "route") return renderRouteLab(task, answered);
+      if (task.labType === "match") return renderMatchLab(task, answered);
+      if (task.labType === "counter") return renderCounterLab(task, answered);
+      if (task.labType === "courtyard") return renderCourtyardLab(task, answered);
+    }
+    return `
+      ${renderChallengeVisual(task)}
+      <div class="options-grid options-grid--${task.options.length}" role="group" aria-label="选择答案">
+        ${task.options.map((option, index) => renderOptionButton(option, index, task)).join("")}
+      </div>`;
+  }
+
   function renderTask() {
     const chapter = getChapter();
     const level = getLevel(chapter.id);
     const task = chapter.tasks[session.step];
     const answered = Boolean(level.completedSteps[session.step]);
-    const allGroupsRevealed = task.type !== "groups" || (answered || session.revealedGroups.length === task.groups.length);
-    const nextLabel = session.step === chapter.tasks.length - 1 ? "收下这枚宝印" : "带着线索前进";
+    const nextLabel = session.step === 0 ? "进入动手实验" : session.step === 1 ? "带着发现去挑战" : "收下这枚宝印";
     const chapterScene = window.Art.scene(chapter.id);
-    const currentStage = task.type === "sequence" && session.seqStage === "followup";
+    const lab = labState();
+    const activeTerm = task.type === "lesson" && Number.isInteger(lab.lessonTerm) ? task.terms[lab.lessonTerm] : null;
+    const isChallenge = task.type === "choice";
+    const hintMax = isChallenge ? (task.hints || []).length : 0;
+    const mascotLine = answered
+      ? "这一环完成啦。读一读总结，再带着发现向前走。"
+      : task.type === "lesson"
+        ? "先慢慢读三条发现，再点“知识放大镜”，看看词语背后的意思。"
+        : task.type === "lab"
+          ? "亲手试一试。点错了也会有线索提醒，不会扣星。"
+          : "先看图，再想两步。需要时点“帮帮我”，我会一层一层给线索。";
     return `
       <div class="page page--task" style="--chapter:${chapter.color};--chapter-accent:${chapter.accent}">
         ${topbar()}
@@ -602,19 +851,22 @@
               <button class="back-link" type="button" data-action="go-map">${window.Art.icon("back")}寻宝图</button>
               <span>第 ${chapter.order} 站 · ${chapter.name}</span>
             </div>
-            <div class="task-scene">${chapterScene}</div>
-            <div class="scene-caption"><span>${chapter.kicker}</span><small>绘本场景 · 任务数量为游戏设定</small></div>
+            <div class="task-scene ${activeTerm ? "has-callout" : ""}">
+              ${chapterScene}
+              ${activeTerm ? `<div class="scene-term-callout"><span>知识放大镜 · ${activeTerm.label}</span><p>${activeTerm.note}</p></div>` : ""}
+            </div>
+            <div class="scene-caption"><span>${chapter.kicker}</span><small>知识图解 · 非比例示意；题目数量为游戏设定</small></div>
             <div class="task-mascot-row">
               <div class="task-mascot">${window.Art.mascot("task")}</div>
               <div class="task-mascot-say">
                 <strong>${MASCOT}</strong>
-                <p>${answered ? "这一步完成啦，读一读我们找到的线索，再继续向前。" : session.guided ? "别急，答案已经轻轻发光了，由你来点它。" : "先观察，再动脑。需要时，点“帮帮我”。"}</p>
+                <p>${mascotLine}</p>
               </div>
             </div>
           </aside>
           <section class="quest-panel" aria-labelledby="task-title">
             <div class="task-progress-row">
-              <div class="step-pills" aria-label="本关任务进度">
+              <div class="step-pills" aria-label="本关探索进度">
                 ${chapter.tasks.map((item, index) => {
                   const done = level.completedSteps[index];
                   return `<span class="step-pill ${index === session.step ? "is-current" : ""} ${done ? "is-done" : ""}">
@@ -622,28 +874,17 @@
                   </span>${index < chapter.tasks.length - 1 ? '<i class="step-line"></i>' : ""}`;
                 }).join("")}
               </div>
-              <button class="read-button" type="button" data-action="read-current">${window.Art.icon("sound")}<span>读题</span></button>
+              <button class="read-button" type="button" data-action="read-current">${window.Art.icon("sound")}<span>朗读</span></button>
             </div>
             <div class="task-label-row">
-              <span class="task-type-badge">${task.label}</span>
-              <span class="task-count">任务 ${session.step + 1} / ${chapter.tasks.length}</span>
+              <span class="task-type-badge">${task.kicker}</span>
+              <span class="task-count">环节 ${session.step + 1} / ${chapter.tasks.length} · ${task.label}</span>
             </div>
             <h1 id="task-title">${task.prompt}</h1>
-            <p class="task-helper">${task.helper}</p>
+            <p class="task-helper">${task.helper || (task.type === "lesson" ? "先读下面的三条发现，再点“知识放大镜”看清关键词。" : task.lead)}</p>
             ${renderParentTip(task, chapter)}
             <div class="task-interaction">
-              ${task.type === "groups" ? renderGroups(task, answered) : ""}
-              ${task.type === "hotspot" ? (task.hotspot === "compass" ? window.Art.compassDiagram() : window.Art.courtyardDiagram()) : ""}
-              ${task.visual === "dots15" ? window.Art.dotsFifteen() : ""}
-              ${task.type === "sequence" ? renderSequence(task, answered) : ""}
-              ${task.type === "choice" || (task.type === "groups" && !answered) ? `
-                <div class="options-grid options-grid--${task.options.length} ${!allGroupsRevealed ? "is-waiting" : ""}" role="group" aria-label="选择答案">
-                  ${task.options.map((option, index) => renderOptionButton(option, index, task)).join("")}
-                </div>` : ""}
-              ${task.type === "groups" && answered ? `
-                <div class="options-grid options-grid--${task.options.length}" role="group" aria-label="选择答案">
-                  ${task.options.map((option, index) => renderOptionButton(option, index, task)).join("")}
-                </div>` : ""}
+              ${renderTaskContent(task, answered)}
             </div>
             <div class="feedback-region" aria-live="polite">${renderFeedback(task, answered)}</div>
             ${renderHintStack(task)}
@@ -651,14 +892,16 @@
               ${answered ? `
                 <button class="primary-button primary-button--chapter" type="button" data-action="next-task">
                   <span>${nextLabel}</span><b aria-hidden="true">→</b>
-                </button>` : `
-                <button class="hint-button" type="button" data-action="use-hint" ${session.hintLevel >= 2 ? "disabled" : ""}>
+                </button>` : task.type === "lesson" ? `
+                <button class="primary-button primary-button--chapter" type="button" data-action="finish-learning">
+                  <span>读完啦，去动手试一试</span><b aria-hidden="true">→</b>
+                </button>` : task.type === "lab" ? `
+                <p class="lab-action-note">${window.Art.icon("compass")}完成这个互动实验后，会自动点亮这一环。</p>` : `
+                <button class="hint-button" type="button" data-action="use-hint" ${session.hintLevel >= hintMax ? "disabled" : ""}>
                   <span class="hint-button-icon">?</span>
-                  <span><strong>${session.hintLevel >= 2 ? "两条线索都用上啦" : session.hintLevel === 1 ? "再给我一点方法" : "帮帮我"}</strong><small>${session.hintLevel >= 2 ? "回到图和题干里找一找" : "一步一步给线索，不直接报答案"}</small></span>
+                  <span><strong>${session.hintLevel >= hintMax ? "三层提示都用上啦" : session.hintLevel === 2 ? "看一个示范步骤" : session.hintLevel === 1 ? "再给我一点方法" : "帮帮我"}</strong><small>${session.hintLevel >= hintMax ? "回到图和题干里找一找" : "线索、方法、示范，一步一步来"}</small></span>
                 </button>`}
             </div>
-            ${!answered && task.type === "groups" && !allGroupsRevealed ? `<p class="answer-wait-note">答案在每组线索都点亮后就能选择啦。</p>` : ""}
-            ${currentStage && !answered ? `<p class="followup-note">句子里已经有“谁、在哪里、做什么”。接着读懂“风调雨顺”。</p>` : ""}
           </section>
         </main>
       </div>`;
@@ -690,7 +933,7 @@
               <span class="seal-spark spark-three">✦</span>
             </div>
             <div class="reward-mascot">${window.Art.mascot("reward")}</div>
-            ${mascotBubble(finishedAll ? "六枚印记全亮啦！你已经是合格的北京小小寻宝员。" : `“${chapter.treasure.name}”已经收进手账。下一站还有新线索在等你！`, "mascot-bubble--reward")}
+            ${mascotBubble(finishedAll ? "六枚印记全亮啦！你不仅知道答案，还能讲清北京的“为什么”。" : `“${chapter.treasure.name}”已经收进手账。下一站先读知识，再动手验证！`, "mascot-bubble--reward")}
           </section>
           <section class="reward-copy">
             <p class="eyebrow"><span></span>宝印到手</p>
@@ -724,8 +967,8 @@
               <p>${chapter.parentTask}</p>
             </div>
             <div class="reward-growth">
-              <span>你完成了 <b>3</b> 个探索任务</span>
-              <span>${hintCount ? `请${MASCOT}帮了 <b>${hintCount}</b> 次忙，也很会求助` : "三个任务都靠自己找到了线索"}</span>
+              <span>你完成了 <b>3</b> 个探索环节</span>
+              <span>${hintCount ? `请${MASCOT}帮了 <b>${hintCount}</b> 次忙，也很会求助` : "三个环节都靠自己读懂了、做出来了"}</span>
             </div>
             <div class="reward-actions">
               ${finishedAll ? `
@@ -753,7 +996,7 @@
           </div>
           <p class="certificate-to">兹证明</p>
           <h3 class="certificate-name">${escapeHTML(displayName())}</h3>
-          <p class="certificate-text">和${MASCOT}一起走过故宫、北京中轴线、长城、天坛、胡同与四合院，也听懂了北京雨燕的远行。你完成了 <b>${stats.tasks}</b> 个探索任务，收集了 <b>六枚京彩印记</b>，愿意先观察、再思考，也懂得把发现讲给家人听。</p>
+          <p class="certificate-text">和${MASCOT}一起走过故宫、北京中轴线、长城、天坛、胡同与四合院，也读懂了北京雨燕的远行。你完成了 <b>${stats.tasks}</b> 个探索环节，收集了 <b>六枚京彩印记</b>，愿意先读知识、再动手验证，也能用两步推理讲清理由。</p>
           <div class="certificate-seals">
             ${chapters.map((chapter) => `<span><i>${window.Art.icon(chapter.id)}</i><b>${chapter.treasure.stampText}</b></span>`).join("")}
           </div>
@@ -780,7 +1023,7 @@
             </div>
             <div class="handbook-progress">
               <div class="big-ring" style="--p:${Math.round(stats.chaptersDone / 6 * 360)}deg"><span><b>${stats.chaptersDone}</b>/6</span></div>
-              <div><strong>${completed ? "六站全部点亮" : stats.chaptersDone === 0 ? "第一枚宝印在等你" : `已经点亮 ${stats.chaptersDone} 站`}</strong><small>探索任务 ${stats.tasks}/${TOTAL_TASKS}</small></div>
+              <div><strong>${completed ? "六站全部点亮" : stats.chaptersDone === 0 ? "第一枚宝印在等你" : `已经点亮 ${stats.chaptersDone} 站`}</strong><small>探索环节 ${stats.tasks}/${TOTAL_TASKS}</small></div>
             </div>
           </header>
 
@@ -816,7 +1059,7 @@
               <p>看见努力的过程，比盯着一个分数更重要。</p>
             </div>
             <div class="growth-grid">
-              <div class="growth-card"><span class="growth-icon">${window.Art.icon("compass")}</span><b>${stats.tasks}<small>/${TOTAL_TASKS}</small></b><strong>完成的探索任务</strong><p>观察、识字、计算和表达，一步一步来。</p></div>
+              <div class="growth-card"><span class="growth-icon">${window.Art.icon("compass")}</span><b>${stats.tasks}<small>/${TOTAL_TASKS}</small></b><strong>完成的探索环节</strong><p>读知识、做实验、闯挑战，一步一步来。</p></div>
               <div class="growth-card"><span class="growth-icon">${window.Art.icon("ear")}</span><b>${stats.talks}<small>/6</small></b><strong>讲给家人听的发现</strong><p>能把想法说出来，知识就真正长在心里。</p></div>
               <div class="growth-card"><span class="growth-icon">${window.Art.icon("handbook")}</span><b>${stats.parentTasks}<small>/6</small></b><strong>一起完成的小任务</strong><p>把屏幕里的发现带回生活里。</p></div>
               <div class="growth-card"><span class="growth-icon">${window.Art.icon("swift")}</span><b>${stats.hints}<small>次</small></b><strong>向${MASCOT}求助</strong><p>会提问、会求助，也是学习的重要本领。</p></div>
@@ -843,7 +1086,7 @@
               <div class="locked-certificate">
                 <span>${window.Art.icon("lock")}</span>
                 <div><strong>还差 ${6 - stats.chaptersDone} 站，就能领取成长证书</strong><p>每完成一站，就点亮一枚印记。进度会自动保存在本机。</p></div>
-                <button class="secondary-button" type="button" data-action="go-map">继续寻宝</button>
+                <button class="secondary-button" type="button" data-action="go-map">继续探秘</button>
               </div>`}
           </section>
 
@@ -876,7 +1119,7 @@
             <div>
               <p class="eyebrow"><span></span>给陪伴孩子的大人</p>
               <h1>家长驿站</h1>
-              <p>先问一句，等五秒，再一起找证据。这里把“怎么陪”放在答案旁边，也把节奏放慢一点。</p>
+              <p>先一起读知识，再让孩子动手，最后说说为什么。这里把“怎么陪”放在每一步旁边，也把节奏放慢一点。</p>
             </div>
             <div class="parent-hero-mascot">${window.Art.mascot("parent")}</div>
           </header>
@@ -889,19 +1132,19 @@
             <div class="parent-mode-grid">
               <button class="parent-mode-card ${state.mode === "solo" ? "is-active" : ""}" type="button" data-action="set-mode" data-mode="solo">
                 <span class="parent-mode-icon">${window.Art.icon("swift")}</span>
-                <span><small>孩子独立玩</small><strong>我自己来</strong><p>自动读题、逐级提示、答错不扣星；不显示倒计时和排行榜。</p></span>
+                <span><small>孩子独立玩</small><strong>我自己来</strong><p>自动朗读知识、引导动手实验，挑战有三级提示；不显示倒计时和排行榜。</p></span>
                 <i>${state.mode === "solo" ? "当前模式" : "切换"}</i>
               </button>
               <button class="parent-mode-card ${state.mode === "parent" ? "is-active" : ""}" type="button" data-action="set-mode" data-mode="parent">
                 <span class="parent-mode-icon">${window.Art.icon("parent")}</span>
-                <span><small>建议每次 1—2 站</small><strong>一起探秘</strong><p>默认不自动朗读；每题有折叠的“先问—再等—卡住时”引导卡。</p></span>
+                <span><small>建议每次 1 站</small><strong>一起探秘</strong><p>默认不自动朗读；每个环节有折叠的“先问—再等—卡住时”引导卡。</p></span>
                 <i>${state.mode === "parent" ? "当前模式" : "切换"}</i>
               </button>
             </div>
             <div class="principle-grid">
-              <div><span>1</span><strong>先保护思考</strong><p>题目出现后先等 5 秒，不抢答，也不急着纠正。</p></div>
-              <div><span>2</span><strong>先肯定观察</strong><p>先说出孩子看对了什么，再一起找缺少的线索。</p></div>
-              <div><span>3</span><strong>把结论变表达</strong><p>请孩子用“我发现……因为……”说一句，不要求背原文。</p></div>
+              <div><span>1</span><strong>先一起读</strong><p>知识讲解先读图、再读字；遇到生词，点“知识放大镜”。</p></div>
+              <div><span>2</span><strong>让孩子动手</strong><p>实验时先让孩子自己点，错了只给线索，不急着接手。</p></div>
+              <div><span>3</span><strong>把思路说出来</strong><p>挑战题请孩子先讲“第一步求什么”，再说答案。</p></div>
             </div>
           </section>
 
@@ -912,7 +1155,7 @@
             </div>
             <div class="parent-progress-strip">
               <span><b>${stats.chaptersDone}/6</b> 完成站点</span>
-              <span><b>${stats.tasks}/${TOTAL_TASKS}</b> 探索任务</span>
+              <span><b>${stats.tasks}/${TOTAL_TASKS}</b> 探索环节</span>
               <span><b>${stats.hints}</b> 次提示支持</span>
               <span><b>${stats.parentTasks}/6</b> 亲子小任务</span>
             </div>
@@ -929,7 +1172,7 @@
                       <p><b>共学任务：</b>${chapter.parentTask}</p>
                     </div>
                     <div class="learning-status">
-                      <span class="status-tag ${level.completed ? "is-done" : ""}">${level.completed ? "已完成" : `${doneCount}/3 任务`}</span>
+                      <span class="status-tag ${level.completed ? "is-done" : ""}">${level.completed ? "已完成" : `${doneCount}/3 环节`}</span>
                       <button class="mini-link mini-link--dark" type="button" data-action="select-chapter" data-chapter="${chapter.id}" ${!isUnlocked(index) ? "disabled" : ""}>${isUnlocked(index) ? "查看这一站" : "未解锁"}</button>
                     </div>
                   </article>`;
@@ -943,10 +1186,10 @@
               <p>内容按北京小学二年级常见学习经验设计，不是考试命题。</p>
             </div>
             <div class="parent-facts-grid">
-              <div><strong>关于答案</strong><p>错选不出现红叉，不扣星，也不公开比较。连续尝试后，系统会圈出关键线索，让孩子亲手完成。</p></div>
-              <div><strong>关于事实</strong><p>中轴线、祈年殿和雨燕的数据均有据可查；题目中所有“小铜狮、台阶、灯笼、雨燕数量”都明确是游戏设定。</p></div>
+              <div><strong>关于学习</strong><p>每站先读三条知识发现，再做无惩罚实验，最后用一道两步挑战迁移应用；不是连续刷题。</p></div>
+              <div><strong>关于事实</strong><p>中轴线、祈年殿和雨燕的数据均有据可查；“屋脊拼图、烽火台间距、灯笼和雨燕记录”都明确是游戏设定。</p></div>
               <div><strong>关于隐私</strong><p>无登录、无广告、无聊天、无上传；昵称选填，所有进度只存本机。打印证书由家长主动操作。</p></div>
-              <div><strong>关于节奏</strong><p>建议一次玩 1—2 站，约 8—12 分钟。结束后用饭桌或散步的 2 分钟聊聊“共学任务”就够了。</p></div>
+              <div><strong>关于节奏</strong><p>建议一次玩 1 站，约 4—6 分钟；完整六站约 20—25 分钟。结束后用饭桌或散步的 2 分钟聊聊“共学任务”就够了。</p></div>
             </div>
           </section>
 
@@ -993,7 +1236,7 @@
             </div>
             ${answered ? `<div class="quiz-tip" role="status" tabindex="-1"><span>${window.Art.icon(round.selected === question.answer ? "star" : "compass")}</span><p>${question.tip}</p></div>` : `<p class="quiz-note">轻轻选一个，答完就会告诉你藏在哪里的线索。</p>`}
             <div class="quiz-actions">
-              <button class="read-button read-button--large" type="button" data-action="read-current">${window.Art.icon("sound")}<span>读题</span></button>
+              <button class="read-button read-button--large" type="button" data-action="read-current">${window.Art.icon("sound")}<span>朗读</span></button>
               ${answered ? `<button class="primary-button" type="button" data-action="quiz-next"><span>${round.index === 4 ? "看看我的彩蛋" : "下一题"}</span><b aria-hidden="true">→</b></button>` : ""}
             </div>
           </section>
@@ -1044,22 +1287,22 @@
       return modalShell(
         "给家长的三句话",
         `<div class="guide-grid">
-          <div><span>先问</span><strong>把题目换成一个小问题</strong><p>例如：“你从图上看到了哪两种颜色？”不直接报答案。</p></div>
-          <div><span>再等</span><strong>给孩子五秒钟</strong><p>允许他先指图、先说关键词，也可以答错后再找线索。</p></div>
-          <div><span>后表达</span><strong>把结论说成一句话</strong><p>用“我发现……因为……”收尾，比背知识卡更重要。</p></div>
+          <div><span>先读</span><strong>先读图，再读三条知识发现</strong><p>遇到生词，点“知识放大镜”，不急着追问答案。</p></div>
+          <div><span>动手</span><strong>让孩子自己完成实验</strong><p>排序、配对、规划都由孩子点；错了只给线索，不抢操作。</p></div>
+          <div><span>说理</span><strong>挑战题先讲第一步求什么</strong><p>用“我先算……再算……”说清两步思路，比只报答案更重要。</p></div>
         </div>
         <div class="guide-modes">
-          <div><b>我自己来</b><span>自动读题、逐级提示、答错不扣星；没有倒计时和排行榜。</span></div>
-          <div><b>一起探秘</b><span>默认不自动朗读；每题有“家长引导卡”，先问再听。</span></div>
+          <div><b>我自己来</b><span>自动朗读知识与挑战、引导动手实验、三级提示；没有倒计时和排行榜。</span></div>
+          <div><b>一起探秘</b><span>默认不自动朗读；每个环节有“家长引导卡”，先问再听。</span></div>
         </div>
-        <p class="modal-note">六站约 20—25 分钟，建议每次玩 1—2 站。所有进度只保存在本机，不登录、不上传。</p>`,
+        <p class="modal-note">六站约 20—25 分钟，建议每次玩 1 站。所有进度只保存在本机，不登录、不上传。</p>`,
         `<button class="primary-button" type="button" data-action="close-modal"><span>知道啦，陪孩子慢慢来</span><b aria-hidden="true">→</b></button>`,
         "parent"
       );
     }
     if (kind === "settings") {
       const rows = [
-        { key: "readAloud", title: "自动朗读", desc: "独立模式下自动读题；手动“读题”按钮始终可用。" },
+        { key: "readAloud", title: "自动朗读", desc: "独立模式下自动朗读知识与挑战；手动“朗读”按钮始终可用。" },
         { key: "sound", title: "提示音效", desc: "答对、盖章和轻触反馈的短音效，默认音量较轻。" },
         { key: "reduceMotion", title: "减少动效", desc: "关闭漂浮、弹跳和彩纸动画，适合容易分心或感官敏感的孩子。" }
       ];
@@ -1073,7 +1316,7 @@
         </div>
         <div class="voice-status ${speechSupported() ? "is-ok" : "is-warn"}">
           <span>${window.Art.icon(speechSupported() ? "sound" : "mute")}</span>
-          <p>${speechSupported() ? "这台设备支持中文朗读。实际音色由系统浏览器决定，若没有中文声音，文字和图画仍可完成全部任务。" : "这台设备或浏览器暂时不支持朗读，文字和图画仍可完成全部任务。"}</p>
+          <p>${speechSupported() ? "这台设备支持中文朗读。实际音色由系统浏览器决定，若没有中文声音，文字和图画仍可完成全部内容。" : "这台设备或浏览器暂时不支持朗读，文字和图画仍可完成全部内容。"}</p>
         </div>
         <p class="modal-note">${storageAvailable ? "探索进度会自动保存在这台设备。" : "当前浏览器无法使用本地存储，关闭页面后本次进度不会保留。"}</p>`,
         `<button class="secondary-button" type="button" data-action="close-modal">完成</button>`,
@@ -1096,7 +1339,7 @@
       <div class="about-points">
         <span>无需联网</span><span>无账号与广告</span><span>进度只存本机</span><span>可键盘与触控操作</span>
       </div>
-      <p class="modal-note">知识内容依据公开资料整理；题目中的小铜狮、台阶、灯笼和雨燕数量均为游戏虚构设定，不应当作真实文物统计。</p>`,
+      <p class="modal-note">知识内容依据公开资料整理；屋脊对称拼图、烽火台间距、灯笼和雨燕记录均为游戏虚构情境，不应当作真实文物或种群统计。</p>`,
       `<button class="primary-button" type="button" data-action="close-modal"><span>知道了</span><b aria-hidden="true">→</b></button>`,
       "compass"
     );
@@ -1189,26 +1432,28 @@
     }
     if (session.screen === "chapter-intro") {
       const chapter = getChapter();
-      return `${chapter.name}，${chapter.title}。${chapter.intro}${chapter.mascotLine} 点击接受寻宝任务，开始这一站。`;
+      return `${chapter.name}，${chapter.title}。${chapter.intro}${chapter.mascotLine} 点击开始知识探秘，进入这一站。`;
     }
     if (session.screen === "task") {
       const chapter = getChapter();
       const task = chapter.tasks[session.step];
       const level = getLevel(chapter.id);
       const answered = level.completedSteps[session.step];
-      let text = `${task.label}。${task.prompt} ${task.helper} `;
-      if (task.type === "hotspot") {
-        text += task.hotspot === "compass" ? "请在上方、下方、左方、右方四个位置中选一个。" : "请在院子北面、南面、东面、西面的房屋中选一个。";
-      } else if (task.type === "sequence") {
-        if (session.seqStage === "followup" || answered) {
-          text += `${task.followup.prompt} `;
-          task.followup.options.forEach((option, index) => {
-            text += `${String.fromCharCode(65 + index)}，${option.label}。`;
-          });
-        } else {
-          text += `请按顺序点选词语：${task.shuffledTokens.join("，")}。`;
-        }
+      let text = `${task.kicker}。${task.prompt} `;
+      if (task.type === "lesson") {
+        text += `${task.lead} `;
+        task.facts.forEach((fact, index) => {
+          text += `发现${index + 1}，${fact.title}。${fact.body} `;
+        });
+        text += `可以点知识放大镜，听听这些词的解释：${task.terms.map((term) => term.label).join("，")}。`;
+      } else if (task.type === "lab") {
+        text += `${task.lead} `;
+        if (task.labType === "route") text += `请按顺序选择：${task.order.join("、")}。`;
+        else if (task.labType === "match") text += "请先选一张任务卡，再选最适合承担任务的设施。";
+        else if (task.labType === "counter") text += `请依次点亮三组大柱：${task.rings.map((ring) => ring.name).join("、")}。`;
+        else if (task.labType === "courtyard") text += "请先选房屋卡，再选它在院子里的位置。";
       } else {
+        text += `${task.helper} `;
         task.options.forEach((option, index) => {
           text += `${String.fromCharCode(65 + index)}，${option.label}。${option.sub || ""} `;
         });
@@ -1459,15 +1704,28 @@
     session.selectedValue = null;
     session.feedback = null;
     session.guided = false;
+    session.lab = {
+      lessonTerm: null,
+      routePlaced: [],
+      routeFeedback: null,
+      matchSelected: null,
+      matchSolved: [],
+      matchFeedback: null,
+      counterOpened: [],
+      courtyardSelected: null,
+      courtyardPlaced: {},
+      courtyardFeedback: null
+    };
   }
 
   function enterTask(step) {
     const chapter = getChapter();
     const level = getLevel(chapter.id);
+    const task = chapter.tasks[step];
     session.screen = "task";
     session.step = step;
     resetTransientTaskState();
-    session.hintLevel = Math.min(2, Math.max(0, level.hintsUsed[step] || 0));
+    session.hintLevel = Math.min((task.hints || []).length, Math.max(0, level.hintsUsed[step] || 0));
     cancelSpeech();
     render({ focusHeading: true });
     scheduleAutoRead();
@@ -1499,7 +1757,8 @@
     const task = chapter.tasks[session.step];
     level.attempts[session.step] += 1;
     const attempts = level.attempts[session.step];
-    const newHintLevel = Math.min(2, Math.max(session.hintLevel, attempts >= 2 ? 2 : 1));
+    const hintCount = (task.hints || []).length;
+    const newHintLevel = Math.min(hintCount, Math.max(session.hintLevel, Math.min(attempts, hintCount)));
     if (newHintLevel > session.hintLevel) {
       session.hintLevel = newHintLevel;
       level.hintsUsed[session.step] = Math.max(level.hintsUsed[session.step], newHintLevel);
@@ -1589,7 +1848,7 @@
       saveState();
       playSfx("tap");
       render({ focusSelector: `[data-action="set-mode"][data-mode="${mode}"]` });
-      showToast(mode === "parent" ? "已切换到亲子同行：家长引导卡会出现" : "已切换到我自己来：题目可以自动朗读");
+      showToast(mode === "parent" ? "已切换到亲子同行：家长引导卡会出现" : "已切换到我自己来：知识可以自动朗读");
       return;
     }
     if (action === "toggle-mode") {
@@ -1793,6 +2052,188 @@
       }
       return;
     }
+    if (action === "lesson-term") {
+      const chapter = getChapter();
+      const task = chapter.tasks[session.step];
+      if (task.type !== "lesson") return;
+      const index = Number(el.dataset.index);
+      if (!Number.isInteger(index) || index < 0 || index >= task.terms.length) return;
+      const lab = labState();
+      lab.lessonTerm = lab.lessonTerm === index ? null : index;
+      playSfx("tap");
+      render({ focusSelector: `[data-action="lesson-term"][data-index="${index}"]` });
+      if (lab.lessonTerm !== null) {
+        announce(`${task.terms[index].label}：${task.terms[index].note}`);
+        if (state.readAloud && state.mode === "solo") speakText(task.terms[index].note, false);
+      }
+      return;
+    }
+    if (action === "finish-learning") {
+      const chapter = getChapter();
+      const level = getLevel(chapter.id);
+      const task = chapter.tasks[session.step];
+      if (level.completedSteps[session.step] || task.type !== "lesson") return;
+      finishTask();
+      return;
+    }
+    if (action === "lab-route-token") {
+      const chapter = getChapter();
+      const level = getLevel(chapter.id);
+      const task = chapter.tasks[session.step];
+      if (level.completedSteps[session.step] || task.type !== "lab" || task.labType !== "route") return;
+      const lab = labState();
+      if (!Array.isArray(lab.routePlaced)) lab.routePlaced = [];
+      const token = el.dataset.token;
+      if (!token || lab.routePlaced.includes(token)) return;
+      const expected = task.order[lab.routePlaced.length];
+      if (token !== expected) {
+        lab.routeFeedback = {
+          token,
+          message: task.wrongHints[token] || `下一站还不是“${token}”。${task.startClue}`
+        };
+        playSfx("retry");
+        announce(lab.routeFeedback.message);
+        render({ focusSelector: `[data-action="lab-route-token"][data-token="${token}"]` });
+        return;
+      }
+      lab.routePlaced.push(token);
+      lab.routeFeedback = null;
+      playSfx("tap");
+      if (lab.routePlaced.length === task.order.length) {
+        finishTask();
+        return;
+      }
+      const fact = task.stepFacts[token];
+      announce(`${token}：${fact}`);
+      render({ focusSelector: ".lab-token:not([disabled])" });
+      if (state.readAloud && state.mode === "solo") speakText(fact, false);
+      return;
+    }
+    if (action === "lab-match-pick") {
+      const chapter = getChapter();
+      const level = getLevel(chapter.id);
+      const task = chapter.tasks[session.step];
+      if (level.completedSteps[session.step] || task.type !== "lab" || task.labType !== "match") return;
+      const lab = labState();
+      if (!Array.isArray(lab.matchSolved)) lab.matchSolved = [];
+      const kind = el.dataset.kind;
+      const id = el.dataset.id;
+      if (!["scenario", "facility"].includes(kind) || !id) return;
+      const selected = lab.matchSelected;
+      if (!selected) {
+        lab.matchSelected = { kind, id };
+        lab.matchFeedback = null;
+        playSfx("tap");
+        render({ focusSelector: `[data-action="lab-match-pick"][data-kind="${kind}"][data-id="${id}"]` });
+        return;
+      }
+      if (selected.kind === kind) {
+        lab.matchSelected = selected.id === id ? null : { kind, id };
+        lab.matchFeedback = null;
+        playSfx("tap");
+        render({ focusSelector: selected.id === id ? ".lab-match-board" : `[data-action="lab-match-pick"][data-kind="${kind}"][data-id="${id}"]` });
+        return;
+      }
+      const scenarioId = kind === "scenario" ? id : selected.id;
+      const facilityId = kind === "facility" ? id : selected.id;
+      if (task.pairs[scenarioId] === facilityId) {
+        if (!lab.matchSolved.includes(scenarioId)) lab.matchSolved.push(scenarioId);
+        lab.matchSelected = null;
+        lab.matchFeedback = null;
+        playSfx("correct");
+        if (lab.matchSolved.length === task.scenarios.length) {
+          finishTask();
+          return;
+        }
+        const scenario = task.scenarios.find((item) => item.id === scenarioId);
+        announce(scenario.fact);
+        render({ focusSelector: ".match-card:not([disabled])" });
+        if (state.readAloud && state.mode === "solo") speakText(scenario.fact, false);
+      } else {
+        lab.matchSelected = { kind: "scenario", id: scenarioId };
+        lab.matchFeedback = {
+          message: task.wrongHints[facilityId] || "这两张卡还不太配。再读一读任务里最需要哪一种本领。"
+        };
+        playSfx("retry");
+        announce(lab.matchFeedback.message);
+        render({ focusSelector: `[data-action="lab-match-pick"][data-kind="${kind}"][data-id="${id}"]` });
+      }
+      return;
+    }
+    if (action === "lab-counter-open") {
+      const chapter = getChapter();
+      const level = getLevel(chapter.id);
+      const task = chapter.tasks[session.step];
+      if (level.completedSteps[session.step] || task.type !== "lab" || task.labType !== "counter") return;
+      const lab = labState();
+      if (!Array.isArray(lab.counterOpened)) lab.counterOpened = [];
+      const id = el.dataset.id;
+      const ring = task.rings.find((item) => item.id === id);
+      if (!ring || lab.counterOpened.includes(id)) return;
+      lab.counterOpened.push(id);
+      playSfx("tap");
+      if (lab.counterOpened.length === task.rings.length) {
+        finishTask();
+        return;
+      }
+      announce(`${ring.name} ${ring.count} 根，${ring.meaning}。`);
+      render({ focusSelector: '[data-action="lab-counter-open"]:not([disabled])' });
+      if (state.readAloud && state.mode === "solo") speakText(`${ring.name}有${ring.count}根，${ring.meaning}。`, false);
+      return;
+    }
+    if (action === "lab-courtyard-pick") {
+      const chapter = getChapter();
+      const level = getLevel(chapter.id);
+      const task = chapter.tasks[session.step];
+      if (level.completedSteps[session.step] || task.type !== "lab" || task.labType !== "courtyard") return;
+      const lab = labState();
+      if (!lab.courtyardPlaced || typeof lab.courtyardPlaced !== "object") lab.courtyardPlaced = {};
+      const kind = el.dataset.kind;
+      const id = el.dataset.id;
+      if (!["room", "zone"].includes(kind)) return;
+      if (Object.values(lab.courtyardPlaced).includes(id)) return;
+      const selected = lab.courtyardSelected;
+      if (!selected) {
+        lab.courtyardSelected = { kind, id };
+        lab.courtyardFeedback = null;
+        playSfx("tap");
+        render({ focusSelector: `[data-action="lab-courtyard-pick"][data-kind="${kind}"][data-id="${id}"]` });
+        return;
+      }
+      if (selected.kind === kind) {
+        lab.courtyardSelected = selected.id === id ? null : { kind, id };
+        lab.courtyardFeedback = null;
+        playSfx("tap");
+        render({ focusSelector: selected.id === id ? ".courtyard-room-pool" : `[data-action="lab-courtyard-pick"][data-kind="${kind}"][data-id="${id}"]` });
+        return;
+      }
+      const roomId = kind === "room" ? id : selected.id;
+      const zoneId = kind === "zone" ? id : selected.id;
+      const room = task.rooms.find((item) => item.id === roomId);
+      if (!room || lab.courtyardPlaced[zoneId]) return;
+      if (room.zone === zoneId) {
+        lab.courtyardPlaced[zoneId] = room.id;
+        lab.courtyardSelected = null;
+        lab.courtyardFeedback = null;
+        playSfx("correct");
+        if (Object.keys(lab.courtyardPlaced).length === task.rooms.length) {
+          finishTask();
+          return;
+        }
+        announce(room.fact);
+        render({ focusSelector: ".room-card:not([disabled])" });
+        if (state.readAloud && state.mode === "solo") speakText(room.fact, false);
+      } else {
+        lab.courtyardSelected = { kind: "room", id: room.id };
+        lab.courtyardFeedback = {
+          message: task.wrongHints[room.id] || "这个位置不太合适，再看看方向标和朝南的阳光。"
+        };
+        playSfx("retry");
+        announce(lab.courtyardFeedback.message);
+        render({ focusSelector: `[data-action="lab-courtyard-pick"][data-kind="zone"][data-id="${zoneId}"]` });
+      }
+      return;
+    }
     if (action === "choose-option") {
       const optionId = el.dataset.option;
       const chapter = getChapter();
@@ -1900,7 +2341,8 @@
       const chapter = getChapter();
       const level = getLevel(chapter.id);
       const task = chapter.tasks[session.step];
-      if (level.completedSteps[session.step] || session.hintLevel >= 2) return;
+      const hintCount = (task.hints || []).length;
+      if (level.completedSteps[session.step] || session.hintLevel >= hintCount) return;
       session.hintLevel += 1;
       level.hintsUsed[session.step] = Math.max(level.hintsUsed[session.step], session.hintLevel);
       saveState();

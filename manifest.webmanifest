@@ -1,7 +1,7 @@
 {
   "name": "大中华寻宝记 · 京彩奇遇",
   "short_name": "京彩寻宝",
-  "description": "陪北京二年级孩子闯六站京城奇遇，边玩边发现语文、数学、科学与家乡文化。",
+  "description": "面向北京二年级孩子的知识探秘游戏：先读三条发现，再做互动实验，最后完成两步进阶挑战。",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f7f0dd",

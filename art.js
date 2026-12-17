@@ -11,8 +11,8 @@
             <stop offset="1" stop-color="#172c46"/>
           </linearGradient>
           <linearGradient id="belly-${uid}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fff9ea"/>
-            <stop offset="1" stop-color="#f2d9a5"/>
+            <stop offset="0" stop-color="#f8eed9"/>
+            <stop offset="1" stop-color="#dfcba8"/>
           </linearGradient>
           <radialGradient id="glow-${uid}">
             <stop offset="0" stop-color="#fff7c6" stop-opacity=".95"/>
@@ -35,7 +35,7 @@
         <circle cx="147" cy="101" r="8" fill="${INK}"/>
         <circle cx="105" cy="98" r="3" fill="#fff"/>
         <circle cx="150" cy="98" r="3" fill="#fff"/>
-        <path d="M116 121c7-6 15-6 22 0-3 11-8 16-12 16-5 0-9-6-10-16z" fill="#efa03a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M116 121c7-6 15-6 22 0-3 11-8 16-12 16-5 0-9-6-10-16z" fill="#3b4348" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
         <path d="M113 143c17 10 36 11 53 2" fill="none" stroke="#f4b6a6" stroke-width="5" stroke-linecap="round" opacity=".85"/>
         <path d="M67 157c37 16 78 17 123 3" fill="none" stroke="#c9382f" stroke-width="20" stroke-linecap="round"/>
         <path d="M178 160c21 12 31 29 29 50l-30 1c-1-12-7-21-19-28z" fill="#d34034" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
@@ -46,8 +46,8 @@
         <circle cx="219" cy="179" r="31" fill="#f8e6a9" stroke="${INK}" stroke-width="7"/>
         <circle cx="219" cy="179" r="22" fill="#fffaf0" stroke="#c98725" stroke-width="4"/>
         <path d="M219 160l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#c63d2f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M99 241l-8 18M108 242l6 17M146 243l-4 18M155 242l10 16" stroke="#e79332" stroke-width="7" stroke-linecap="round"/>
-        <path d="M86 258c-7 5-9 10-5 15 8 1 15-1 21-7M112 259c7 5 10 10 7 15-7 2-14 0-20-6M136 260c-6 5-8 10-4 14 7 1 14-1 20-7M166 259c7 5 10 10 7 15-8 2-15 0-21-6" fill="#e79332" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M99 241l-8 18M108 242l6 17M146 243l-4 18M155 242l10 16" stroke="#876744" stroke-width="7" stroke-linecap="round"/>
+        <path d="M86 258c-7 5-9 10-5 15 8 1 15-1 21-7M112 259c7 5 10 10 7 15-7 2-14 0-20-6M136 260c-6 5-8 10-4 14 7 1 14-1 20-7M166 259c7 5 10 10 7 15-8 2-15 0-21-6" fill="#876744" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
   }
 
@@ -163,18 +163,19 @@
         </g>
         <g transform="translate(1028 275)">
           <ellipse cx="148" cy="394" rx="206" ry="42" fill="#b8a889" opacity=".5"/>
-          <path d="M-24 344h344l-22 48H-2z" fill="#f0e6d1" stroke="#a99677" stroke-width="7"/>
-          <path d="M18 292h260l24 52H-8z" fill="#f7efdd" stroke="#a99677" stroke-width="7"/>
-          <rect x="58" y="226" width="180" height="76" fill="#aa3e32" stroke="#6e332a" stroke-width="7"/>
-          <g fill="#762f2e"><rect x="78" y="243" width="27" height="59" rx="13"/><rect x="120" y="243" width="27" height="59" rx="13"/><rect x="162" y="243" width="27" height="59" rx="13"/><rect x="204" y="243" width="27" height="59" rx="13"/></g>
-          <path d="M24 232c80-18 128-48 144-102h80c16 54 64 84 144 102-80-11-143-17-184-17s-104 6-184 17z" fill="url(#hero-blue)" stroke="#173e50" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M68 146c62-15 100-42 111-86h58c12 44 50 71 111 86-67-10-119-15-140-15s-73 5-140 15z" fill="url(#hero-blue)" stroke="#173e50" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M107 69c43-12 69-32 78-61h46c9 29 35 49 78 61-56-8-93-12-101-12s-45 4-101 12z" fill="url(#hero-blue)" stroke="#173e50" stroke-width="8" stroke-linejoin="round"/>
-          <circle cx="188" cy="8" r="13" fill="#e8b64f" stroke="#8c5c25" stroke-width="5"/>
-          <path d="M148 15h80" stroke="#e8b64f" stroke-width="8" stroke-linecap="round"/>
-          <rect x="129" y="309" width="100" height="39" rx="4" fill="#7b3932" stroke="#d8ae5d" stroke-width="5"/>
-          <path d="M88 394h172l22 44H66z" fill="#efe5d0" stroke="#a99677" stroke-width="7"/>
-          <path d="M134 396l-14 42M188 396l14 42M160 396v42" stroke="#c5b796" stroke-width="5"/>
+          <path d="M-16 360h352l-25 42H9z" fill="#d9cfb8" stroke="#9b8d73" stroke-width="7"/>
+          <path d="M12 321h296l27 39H-15z" fill="#f0e7d4" stroke="#9b8d73" stroke-width="7"/>
+          <path d="M38 285h244l25 36H13z" fill="#faf3e4" stroke="#9b8d73" stroke-width="7"/>
+          <path d="M58 238c0-22 45-34 102-34s102 12 102 34v57c-23 15-58 22-102 22s-79-7-102-22z" fill="#aa3e32" stroke="#6e332a" stroke-width="7"/>
+          <g fill="#742f2e" stroke="#e0b65b" stroke-width="4"><rect x="86" y="253" width="34" height="46" rx="4"/><rect x="141" y="253" width="38" height="48" rx="4"/><rect x="200" y="253" width="34" height="46" rx="4"/></g>
+          <path d="M-2 291c54-12 87-34 103-66h118c16 32 49 54 103 66-63-9-112-13-162-13s-99 4-162 13z" fill="url(#hero-blue)" stroke="#173e50" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M40 232c42-11 69-32 82-64h76c13 32 40 53 82 64-47-8-85-11-120-11s-73 3-120 11z" fill="url(#hero-blue)" stroke="#173e50" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M72 171c33-11 54-31 65-60h46c11 29 32 49 65 60-40-7-73-10-88-10s-48 3-88 10z" fill="url(#hero-blue)" stroke="#173e50" stroke-width="8" stroke-linejoin="round"/>
+          <circle cx="160" cy="102" r="11" fill="#e8b64f" stroke="#8c5c25" stroke-width="5"/>
+          <ellipse cx="160" cy="119" rx="17" ry="10" fill="#e8b64f" stroke="#8c5c25" stroke-width="4"/>
+          <ellipse cx="160" cy="137" rx="23" ry="10" fill="#e8b64f" stroke="#8c5c25" stroke-width="4"/>
+          <path d="M116 398l18-43h52l18 43z" fill="#f5eddb" stroke="#9b8d73" stroke-width="5"/>
+          <path d="M145 398l12-43M175 398l-12-43M160 398v-43" stroke="#c1b59c" stroke-width="4"/>
         </g>
         <g transform="translate(920 572)">
           <path d="M-56 240c22-60 69-94 139-104 69 10 115 45 138 104z" fill="#6b746f" stroke="#31494c" stroke-width="7"/>
@@ -212,63 +213,96 @@
 
   function palaceScene() {
     return `
-      <svg viewBox="0 0 760 520" role="img" aria-label="红墙黄瓦的故宫宫殿，屋脊上排着一队小脊兽">
+      <svg viewBox="0 0 760 520" role="img" aria-label="故宫太和殿式宫殿：重檐金色屋顶、红墙红柱、白色汉白玉台基，屋脊上排列着骑凤仙人和脊兽">
         <defs>
-          <linearGradient id="p-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8d7a4"/><stop offset="1" stop-color="#f8efd9"/></linearGradient>
-          <linearGradient id="p-roof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8d16f"/><stop offset="1" stop-color="#d8902c"/></linearGradient>
+          <linearGradient id="p-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6d49e"/><stop offset=".62" stop-color="#f8e8c9"/><stop offset="1" stop-color="#f6efdc"/></linearGradient>
+          <linearGradient id="p-roof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9d77c"/><stop offset=".55" stop-color="#e8ae42"/><stop offset="1" stop-color="#c67f25"/></linearGradient>
+          <linearGradient id="p-wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c74a3b"/><stop offset="1" stop-color="#9f302d"/></linearGradient>
+          <linearGradient id="p-marble" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#d9cdb4"/></linearGradient>
+          <pattern id="p-tile" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 13h22M11 0v13" fill="none" stroke="#fff2bd" stroke-width="1.4" opacity=".32"/></pattern>
         </defs>
         <rect width="760" height="520" rx="28" fill="url(#p-sky)"/>
-        <circle cx="620" cy="102" r="54" fill="#f4bd4e"/>
-        ${cloud(140, 92, 1.05, "#fffaf0", 0.9)}
-        ${cloud(512, 146, 0.72, "#fffaf0", 0.72)}
-        <path d="M0 390c114-65 228-77 344-38 122-64 256-54 416 24v144H0z" fill="#6b9a88"/>
-        <path d="M0 438c152-36 278-20 386 38 127-46 245-52 374-14v58H0z" fill="#d9b27b"/>
-        <g transform="translate(62 152)">
-          <rect x="86" y="210" width="490" height="140" fill="#ae3a32"/>
-          <rect x="86" y="210" width="490" height="16" fill="#ce5140"/>
-          <g fill="#742c2d">
-            <rect x="124" y="244" width="52" height="78" rx="26"/><rect x="224" y="244" width="52" height="78" rx="26"/>
-            <rect x="386" y="244" width="52" height="78" rx="26"/><rect x="486" y="244" width="52" height="78" rx="26"/>
-          </g>
-          <path d="M78 218c80-22 121-66 143-116h194c22 50 63 94 143 116-82-11-147-17-240-17s-158 6-240 17z" fill="url(#p-roof)" stroke="#885422" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M150 104c31-12 52-34 62-65h112c10 31 31 53 62 65-57-8-99-12-118-12s-61 4-118 12z" fill="url(#p-roof)" stroke="#885422" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M186 104c54 28 132 28 186 0" fill="none" stroke="#a36324" stroke-width="5" opacity=".65"/>
-          <g fill="#f8d476" stroke="#78481e" stroke-width="4">
-            <path d="M72 208l-22 16 29-5 12-13zM62 198l-25 13 28-3 15-12zM55 186l-25 9 25 0 18-10z"/>
-            <path d="M590 208l22 16-29-5-12-13zM600 198l25 13-28-3-15-12zM607 186l25 9-25 0-18-10z"/>
-          </g>
-          <g fill="#f6c65d" stroke="#805021" stroke-width="3">
-            <circle cx="70" cy="194" r="8"/><circle cx="91" cy="181" r="8"/><circle cx="114" cy="168" r="8"/><circle cx="139" cy="154" r="8"/>
-            <circle cx="592" cy="194" r="8"/><circle cx="571" cy="181" r="8"/><circle cx="548" cy="168" r="8"/><circle cx="523" cy="154" r="8"/>
-          </g>
-          <rect x="282" y="219" width="98" height="56" rx="6" fill="#6b2b2b" stroke="#edc467" stroke-width="5"/>
-          <path d="M282 248h98M331 219v56" stroke="#edc467" stroke-width="4"/>
-          <rect x="245" y="331" width="170" height="19" rx="8" fill="#e8d7b8"/>
-          <path d="M278 350l-10 31M382 350l10 31M330 350v31" stroke="#c6b38e" stroke-width="5"/>
+        <circle cx="642" cy="90" r="58" fill="#f6bd4c"/>
+        <circle cx="642" cy="90" r="78" fill="none" stroke="#f8ce75" stroke-width="3" stroke-dasharray="5 14" opacity=".72"/>
+        ${cloud(122, 82, 1.08, "#fffaf0", 0.9)}
+        ${cloud(500, 126, 0.74, "#fffaf0", 0.78)}
+        <path d="M0 372c105-55 214-67 327-34 116-59 255-50 433 24v158H0z" fill="#6b9886"/>
+        <path d="M0 423c139-34 261-26 369 24 126-41 251-45 391-12v85H0z" fill="#d9bd88"/>
+        <g opacity=".3" fill="#9d362f">
+          <path d="M38 336h125l28-25h116l28 25h109v40H38z"/><path d="M90 311h175l-26-23H118z"/>
         </g>
-        <g transform="translate(42 370)">
-          <ellipse cx="64" cy="96" rx="67" ry="13" fill="#7b5a38" opacity=".25"/>
-          <path d="M22 90h84l-9 12H31z" fill="#b7a381" stroke="#4d4d47" stroke-width="4"/>
-          <path d="M36 48c0-24 12-42 28-42s28 18 28 42c0 22-10 42-28 42S36 70 36 48z" fill="#c5b28e" stroke="#4d4d47" stroke-width="5"/>
-          <circle cx="53" cy="43" r="5" fill="#3b443f"/><circle cx="75" cy="43" r="5" fill="#3b443f"/>
-          <path d="M57 56h14l-7 8zM64 64c0 12-9 18-20 19M64 64c0 12 9 18 20 19" fill="#8e7759" stroke="#4d4d47" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="64" cy="28" r="14" fill="#d3c19f" stroke="#4d4d47" stroke-width="4"/>
+        <g transform="translate(26 142)">
+          <!-- white marble terrace -->
+          <path d="M28 315h656l-38 43H68z" fill="#d9cfb9" stroke="#8f826a" stroke-width="5"/>
+          <path d="M60 278h592l36 38H24z" fill="url(#p-marble)" stroke="#9b8e75" stroke-width="6"/>
+          <path d="M92 242h528l34 37H56z" fill="#f8f1e1" stroke="#9b8e75" stroke-width="6"/>
+          <g fill="#f9f3e4" stroke="#9d9078" stroke-width="4">
+            <rect x="78" y="270" width="22" height="47" rx="8"/><rect x="154" y="270" width="22" height="47" rx="8"/><rect x="230" y="270" width="22" height="47" rx="8"/><rect x="306" y="270" width="22" height="47" rx="8"/><rect x="382" y="270" width="22" height="47" rx="8"/><rect x="458" y="270" width="22" height="47" rx="8"/><rect x="534" y="270" width="22" height="47" rx="8"/><rect x="610" y="270" width="22" height="47" rx="8"/>
+          </g>
+          <path d="M306 358l26-43h90l26 43z" fill="#f7f0df" stroke="#9b8e75" stroke-width="5"/>
+          <path d="M330 358l22-43M424 358l-22-43M380 358v-43" stroke="#c2b69d" stroke-width="4"/>
+          <!-- red hall body -->
+          <rect x="125" y="174" width="510" height="91" fill="url(#p-wall)" stroke="#742d2b" stroke-width="7"/>
+          <path d="M125 204h510" stroke="#e2b657" stroke-width="5"/>
+          <g fill="#732d2c">
+            <rect x="150" y="205" width="54" height="58" rx="4"/><rect x="224" y="205" width="54" height="58" rx="4"/>
+            <rect x="482" y="205" width="54" height="58" rx="4"/><rect x="556" y="205" width="54" height="58" rx="4"/>
+          </g>
+          <g fill="none" stroke="#e7b957" stroke-width="3" opacity=".85">
+            <path d="M160 213v43M176 213v43M192 213v43M234 213v43M250 213v43M266 213v43M492 213v43M508 213v43M524 213v43M566 213v43M582 213v43M598 213v43"/>
+            <path d="M154 228h46M228 228h46M486 228h46M560 228h46"/>
+          </g>
+          <rect x="302" y="190" width="156" height="75" rx="4" fill="#6b2b2b" stroke="#e8bc61" stroke-width="6"/>
+          <path d="M354 190v75M406 190v75M302 228h156" stroke="#e8bc61" stroke-width="4"/>
+          <g fill="#efc66d"><circle cx="343" cy="244" r="5"/><circle cx="395" cy="244" r="5"/><circle cx="447" cy="244" r="5"/></g>
+          <rect x="337" y="160" width="86" height="34" rx="4" fill="#275b77" stroke="#e6b654" stroke-width="5"/>
+          <path d="M351 178h58" stroke="#f7d987" stroke-width="4" stroke-dasharray="5 7"/>
+          <!-- lower eave -->
+          <path d="M76 194c78-20 125-59 148-105h312c23 46 70 85 148 105-86-14-164-22-304-22S162 180 76 194z" fill="url(#p-roof)" stroke="#7d4b20" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M105 183c75-25 127-62 149-103h252c22 41 74 78 149 103" fill="none" stroke="url(#p-tile)" opacity=".8"/>
+          <g fill="#e7b348" stroke="#74471f" stroke-width="3">
+            <path d="M62 193l-31 16 36-2 21-17z"/><path d="M49 180l-31 13 34-1 25-14z"/><path d="M698 193l31 16-36-2-21-17z"/><path d="M711 180l31 13-34-1-25-14z"/>
+          </g>
+          <!-- upper storey and eave -->
+          <rect x="184" y="104" width="392" height="62" fill="#a73831" stroke="#742d2b" stroke-width="6"/>
+          <g fill="#702b2c"><rect x="214" y="116" width="42" height="45" rx="4"/><rect x="274" y="116" width="42" height="45" rx="4"/><rect x="444" y="116" width="42" height="45" rx="4"/><rect x="504" y="116" width="42" height="45" rx="4"/></g>
+          <path d="M122 116c64-19 103-49 123-82h270c20 33 59 63 123 82-92-12-167-18-258-18s-166 6-258 18z" fill="url(#p-roof)" stroke="#7d4b20" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M154 107c62-19 100-45 119-73h214c19 28 57 54 119 73" fill="none" stroke="url(#p-tile)" opacity=".85"/>
+          <path d="M238 38h284" stroke="#8c5724" stroke-width="11" stroke-linecap="round"/>
+          <path d="M238 38c-18-3-28-14-30-30 16 3 28 12 35 27M522 38c18-3 28-14 30-30-16 3-28 12-35 27" fill="#eab348" stroke="#7d4b20" stroke-width="5" stroke-linejoin="round"/>
+          <g fill="#f7cd68" stroke="#75461e" stroke-width="2.5">
+            <circle cx="177" cy="89" r="6"/><circle cx="198" cy="75" r="6"/><circle cx="221" cy="60" r="6"/><circle cx="247" cy="48" r="6"/>
+            <circle cx="583" cy="89" r="6"/><circle cx="562" cy="75" r="6"/><circle cx="539" cy="60" r="6"/><circle cx="513" cy="48" r="6"/>
+          </g>
+          <!-- bronze lions -->
+          <g transform="translate(94 302)" fill="#8c7b62" stroke="#4c4b43" stroke-width="4">
+            <ellipse cx="27" cy="54" rx="29" ry="8"/><rect x="5" y="47" width="44" height="8" rx="4"/>
+            <circle cx="27" cy="24" r="17"/><circle cx="27" cy="8" r="10"/><path d="M8 39c4-13 10-19 19-19s16 6 19 19z"/>
+            <circle cx="21" cy="22" r="2.5" fill="#302f2b"/><circle cx="33" cy="22" r="2.5" fill="#302f2b"/>
+          </g>
+          <g transform="translate(620 302)" fill="#8c7b62" stroke="#4c4b43" stroke-width="4">
+            <ellipse cx="27" cy="54" rx="29" ry="8"/><rect x="5" y="47" width="44" height="8" rx="4"/>
+            <circle cx="27" cy="24" r="17"/><circle cx="27" cy="8" r="10"/><path d="M8 39c4-13 10-19 19-19s16 6 19 19z"/>
+            <circle cx="21" cy="22" r="2.5" fill="#302f2b"/><circle cx="33" cy="22" r="2.5" fill="#302f2b"/>
+          </g>
         </g>
-        ${tree(676, 446, 1.08, "#376e5e", "#724b33")}
-        <g transform="translate(676 185)">
+        ${tree(690, 458, 1.08, "#356d5d", "#724b33")}
+        ${tree(42, 458, 0.9, "#3b7461", "#724b33")}
+        <g transform="translate(680 188)">
           <path d="M0 172c-26-63-19-115 22-157" fill="none" stroke="#6e4631" stroke-width="9" stroke-linecap="round"/>
           <path d="M8 114c39-7 62-22 76-48M15 76c-20-19-29-41-28-66M10 57c35-3 58-17 73-40" fill="none" stroke="#6e4631" stroke-width="6" stroke-linecap="round"/>
           ${blossom(84, 64, 1.2)}${blossom(56, 32, 1.0)}${blossom(28, 86, 1.2)}${blossom(-15, 12, 0.9)}${blossom(74, 99, 1.0)}
         </g>
-        <g transform="translate(696 340)">
-          <path d="M0 0l7 17 18 2-13 12 4 18-16-9-16 9 4-18-13-12 18-2z" fill="#fff7df" stroke="#d9a342" stroke-width="3"/>
+        <g transform="translate(58 120)">
+          ${swiftSmall(0, 0, 0.54, "#315674", -8)}
+          ${swiftSmall(72, 34, 0.42, "#3d637c", 6)}
         </g>
       </svg>`;
   }
 
   function axisScene() {
     return `
-      <svg viewBox="0 0 760 520" role="img" aria-label="北京老城地图，一条金色的中轴线由南向北串起永定门、天安门、故宫、景山和钟鼓楼">
+      <svg viewBox="0 0 760 520" role="img" aria-label="北京中轴线示意地图：由南向北依次为永定门、天安门、故宫、景山和钟鼓楼；非比例地图">
         <defs>
           <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6edda"/><stop offset="1" stop-color="#e8dec3"/></linearGradient>
           <pattern id="a-grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0v46" fill="none" stroke="#b8aa87" stroke-width="1" opacity=".22"/></pattern>
@@ -285,11 +319,20 @@
         <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" text-anchor="middle" fill="#17323a">
           <g transform="translate(380 74)">
             <rect x="-54" y="-28" width="108" height="54" rx="12" fill="#fffaf0" stroke="#c63d2f" stroke-width="4"/>
-            <path d="M-36-8h72l-12-15h-48z" fill="#d79838"/><rect x="-30" y="-8" width="60" height="23" fill="#b33c32"/>
+            <g transform="translate(-22 2)">
+              <path d="M-14-4h28l-5-10h-18z" fill="#d79838" stroke="#17323a" stroke-width="2"/>
+              <rect x="-10" y="-4" width="20" height="19" fill="#b33c32" stroke="#17323a" stroke-width="2"/>
+            </g>
+            <g transform="translate(22 2)">
+              <path d="M-14-4h28l-5-10h-18z" fill="#d79838" stroke="#17323a" stroke-width="2"/>
+              <rect x="-10" y="-4" width="20" height="19" fill="#b33c32" stroke="#17323a" stroke-width="2"/>
+            </g>
             <text x="0" y="47" font-size="20">钟鼓楼</text>
           </g>
           <g transform="translate(380 162)">
             <path d="M-40 20c5-28 23-46 40-56 17 10 35 28 40 56z" fill="#52846e" stroke="#17323a" stroke-width="4"/>
+            <path d="M-18-17c7-3 11-8 14-16h8c3 8 7 13 14 16-8-2-14-3-18-3s-10 1-18 3z" fill="#e7ad42" stroke="#17323a" stroke-width="2.5"/>
+            <rect x="-7" y="-17" width="14" height="12" fill="#b43c33" stroke="#17323a" stroke-width="2"/>
             <text x="72" y="9" font-size="19">景山</text>
           </g>
           <g transform="translate(380 248)">
@@ -322,6 +365,7 @@
         <g fill="#f5c75e">
           <circle cx="90" cy="470" r="10"/><circle cx="697" cy="72" r="9"/><circle cx="654" cy="256" r="7"/>
         </g>
+        <text x="724" y="502" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#6e7c79">示意地图 · 非比例</text>
       </svg>`;
   }
 
@@ -341,6 +385,7 @@
         <path d="M0 400c117-99 228-114 339-43 118-113 255-121 421-24v187H0z" fill="#47786e"/>
         <path d="M53 335c82-69 147-85 201-42 72-91 167-99 286-24 62-63 128-82 202-54" fill="none" stroke="#b99a70" stroke-width="42" stroke-linecap="round"/>
         <path d="M53 329c82-69 147-85 201-42 72-91 167-99 286-24 62-63 128-82 202-54" fill="none" stroke="#e8d2a9" stroke-width="28" stroke-linecap="round"/>
+        <path d="M53 329c82-69 147-85 201-42 72-91 167-99 286-24 62-63 128-82 202-54" fill="none" stroke="#b99869" stroke-width="3" stroke-dasharray="2 15" stroke-linecap="round" opacity=".72"/>
         <path d="M65 310l12-28 18 7-2 23M101 294l12-27 18 6-2 23M138 282l13-26 18 7-2 22M176 276l13-25 18 6-2 23M216 280l13-25 18 6-2 23M256 275l13-26 18 7-2 22M297 264l12-26 18 7-2 22M338 244l13-26 18 7-2 22M379 226l13-25 18 6-2 23M420 219l13-25 18 6-2 23M461 224l13-25 18 6-2 23M503 221l13-25 18 6-2 23M545 206l12-25 18 6-2 23M586 187l13-25 18 6-2 23M628 177l13-24 18 6-2 23" fill="none" stroke="#ead8b4" stroke-width="13" stroke-linejoin="round"/>
         <g transform="translate(462 120)">
           <rect x="-5" y="38" width="104" height="104" fill="#c4a779" stroke="#4f4435" stroke-width="7"/>
@@ -348,6 +393,14 @@
           <path d="M-10 17l9-23h16l8 16h18l8-16h16l9 23z" fill="#ead8b4" stroke="#4f4435" stroke-width="6" stroke-linejoin="round"/>
           <rect x="32" y="79" width="31" height="63" rx="15" fill="#4c4339"/>
           <rect x="10" y="64" width="14" height="19" rx="3" fill="#6d5a45"/><rect x="74" y="64" width="14" height="19" rx="3" fill="#6d5a45"/>
+        </g>
+        <g transform="translate(642 190)">
+          <path d="M24 4c-12-18-3-30 6-40 7-8 3-19-4-27" fill="none" stroke="#f7efd9" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+          <path d="M29 8c-6-12 1-22 7-29" fill="none" stroke="#fff9e9" stroke-width="5" stroke-linecap="round" opacity=".82"/>
+          <rect x="0" y="34" width="58" height="54" fill="#c9ad7f" stroke="#4f4435" stroke-width="5"/>
+          <path d="M-8 37h74l-10-14h-54z" fill="#e4cda4" stroke="#4f4435" stroke-width="5"/>
+          <rect x="21" y="54" width="17" height="34" rx="8" fill="#4c4339"/>
+          <circle cx="29" cy="28" r="8" fill="#e89038"/><path d="M29 24c-3-9 3-15 7-20" fill="none" stroke="#fff0c6" stroke-width="4" stroke-linecap="round"/>
         </g>
         <g transform="translate(100 335)">
           <rect x="0" y="15" width="74" height="72" fill="#c7ab7e" stroke="#4f4435" stroke-width="6"/>
@@ -370,48 +423,76 @@
 
   function templeScene() {
     return `
-      <svg viewBox="0 0 760 520" role="img" aria-label="蓝瓦三重檐、圆形屋顶的天坛祈年殿">
+      <svg viewBox="0 0 760 520" role="img" aria-label="天坛祈年殿：圆形大殿、三层蓝色屋檐、金色宝顶、红色殿身和三层白色石台基">
         <defs>
-          <linearGradient id="t-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#86c2cf"/><stop offset="1" stop-color="#f7e9cc"/></linearGradient>
-          <linearGradient id="t-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a93a9"/><stop offset="1" stop-color="#20546e"/></linearGradient>
+          <linearGradient id="t-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79b9c9"/><stop offset=".68" stop-color="#e9ddb9"/><stop offset="1" stop-color="#f7e9cc"/></linearGradient>
+          <linearGradient id="t-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4b99b1"/><stop offset=".58" stop-color="#2f7792"/><stop offset="1" stop-color="#184e68"/></linearGradient>
+          <linearGradient id="t-red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b74738"/><stop offset="1" stop-color="#8f2f2c"/></linearGradient>
+          <linearGradient id="t-marble" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#d8ccb3"/></linearGradient>
+          <linearGradient id="t-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe089"/><stop offset="1" stop-color="#c88927"/></linearGradient>
+          <pattern id="t-tile" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 15h24M12 0v15" fill="none" stroke="#b9e0e5" stroke-width="1.4" opacity=".36"/></pattern>
         </defs>
         <rect width="760" height="520" rx="28" fill="url(#t-sky)"/>
-        <circle cx="638" cy="92" r="55" fill="#f5c85e"/>
-        ${cloud(124, 94, 1.12, "#fffaf0", 0.84)}
-        ${cloud(520, 152, 0.78, "#fffaf0", 0.72)}
-        <path d="M0 420c142-51 280-44 412 18 120-43 237-45 348-10v92H0z" fill="#5d8c77"/>
-        ${tree(86, 444, 1.15, "#2f6658", "#714a32")}
-        ${tree(660, 448, 1.22, "#346d5c", "#714a32")}
-        <g transform="translate(132 90)">
-          <ellipse cx="248" cy="386" rx="222" ry="34" fill="#705b42" opacity=".18"/>
-          <path d="M30 342h436l-35 45H65z" fill="#eee4cf" stroke="#9d8e72" stroke-width="7"/>
-          <path d="M68 282h360l42 60H26z" fill="#f7efde" stroke="#9d8e72" stroke-width="7"/>
-          <path d="M104 218h288v64H104z" fill="#aa3c32" stroke="#70352e" stroke-width="7"/>
-          <g fill="#702f2e">
-            <rect x="132" y="237" width="34" height="45" rx="17"/><rect x="192" y="237" width="34" height="45" rx="17"/>
-            <rect x="270" y="237" width="34" height="45" rx="17"/><rect x="330" y="237" width="34" height="45" rx="17"/>
+        <circle cx="646" cy="88" r="58" fill="#f6c75c"/>
+        <circle cx="646" cy="88" r="80" fill="none" stroke="#f9d583" stroke-width="3" stroke-dasharray="5 14" opacity=".68"/>
+        ${cloud(112, 86, 1.12, "#fffaf0", 0.88)}
+        ${cloud(520, 132, 0.8, "#fffaf0", 0.76)}
+        <path d="M0 404c135-55 275-48 410 17 115-45 235-48 350-13v112H0z" fill="#5d8d78"/>
+        <path d="M0 462c140-27 275-13 404 42 118-38 238-42 356-11v27H0z" fill="#cfb582"/>
+        ${tree(72, 456, 1.24, "#2d6557", "#6f4932")}
+        ${tree(690, 462, 1.32, "#326b5a", "#6f4932")}
+        ${tree(118, 486, 0.82, "#3e7965", "#6f4932")}
+        ${tree(636, 492, 0.86, "#3e7965", "#6f4932")}
+        <g transform="translate(0 0)">
+          <!-- three-tier marble terrace -->
+          <ellipse cx="380" cy="474" rx="258" ry="27" fill="#715c45" opacity=".2"/>
+          <path d="M138 432h484l38 38H100z" fill="url(#t-marble)" stroke="#9a8c72" stroke-width="6"/>
+          <path d="M169 398h422l31 36H138z" fill="#f8f1e2" stroke="#9a8c72" stroke-width="6"/>
+          <path d="M204 366h352l27 34H177z" fill="#fff9ec" stroke="#9a8c72" stroke-width="6"/>
+          <g fill="#fffaf0" stroke="#9b8e76" stroke-width="4">
+            <rect x="162" y="390" width="18" height="37" rx="6"/><rect x="224" y="390" width="18" height="37" rx="6"/><rect x="286" y="390" width="18" height="37" rx="6"/><rect x="456" y="390" width="18" height="37" rx="6"/><rect x="518" y="390" width="18" height="37" rx="6"/><rect x="580" y="390" width="18" height="37" rx="6"/>
+            <rect x="128" y="425" width="20" height="39" rx="6"/><rect x="196" y="425" width="20" height="39" rx="6"/><rect x="264" y="425" width="20" height="39" rx="6"/><rect x="476" y="425" width="20" height="39" rx="6"/><rect x="544" y="425" width="20" height="39" rx="6"/><rect x="612" y="425" width="20" height="39" rx="6"/>
           </g>
-          <path d="M74 226c87-18 141-54 159-112h78c18 58 72 94 159 112-92-12-161-18-198-18s-106 6-198 18z" fill="url(#t-blue)" stroke="#153e52" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M111 140c68-15 108-44 124-94h74c16 50 56 79 124 94-80-11-132-17-161-17s-81 6-161 17z" fill="url(#t-blue)" stroke="#153e52" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M151 65c51-12 83-35 96-66h58c13 31 45 54 96 66-64-8-103-12-125-12s-61 4-125 12z" fill="url(#t-blue)" stroke="#153e52" stroke-width="8" stroke-linejoin="round"/>
-          <circle cx="248" cy="1" r="15" fill="#e9b74e" stroke="#815322" stroke-width="5"/>
-          <path d="M205 10h86" stroke="#e9b74e" stroke-width="8" stroke-linecap="round"/>
-          <rect x="190" y="277" width="116" height="42" rx="5" fill="#78352f" stroke="#dfb25c" stroke-width="5"/>
-          <path d="M190 298h116M248 277v42" stroke="#dfb25c" stroke-width="4"/>
-          <path d="M162 388h172l34 40H128z" fill="#eee4cf" stroke="#9d8e72" stroke-width="7"/>
-          <path d="M214 389l-16 39M282 389l16 39M248 389v39" stroke="#c1b18f" stroke-width="5"/>
-          <path d="M112 342l16 45M384 342l-16 45M248 342v45" stroke="#c1b18f" stroke-width="5"/>
+          <path d="M318 468l24-66h76l24 66z" fill="#f5eddb" stroke="#9a8c72" stroke-width="5"/>
+          <path d="M342 468l19-66M418 468l-19-66M380 468v-66" stroke="#c1b59c" stroke-width="4"/>
+          <!-- circular red hall -->
+          <path d="M229 296c0-31 55-49 151-49s151 18 151 49v85c-34 22-86 32-151 32s-117-10-151-32z" fill="url(#t-red)" stroke="#6f2e2c" stroke-width="7"/>
+          <path d="M230 325c38 19 85 28 150 28s112-9 150-28" fill="none" stroke="#e5b957" stroke-width="5"/>
+          <g fill="#712c2c" stroke="#e5b957" stroke-width="4">
+            <rect x="264" y="318" width="47" height="61" rx="5"/><rect x="335" y="318" width="90" height="64" rx="5"/><rect x="449" y="318" width="47" height="61" rx="5"/>
+          </g>
+          <g fill="none" stroke="#edc66b" stroke-width="3" opacity=".9">
+            <path d="M276 326v45M288 326v45M300 326v45M461 326v45M473 326v45M485 326v45"/>
+            <path d="M353 320v58M382 320v58M411 320v58M335 346h90"/>
+          </g>
+          <g fill="#f1c968"><circle cx="350" cy="354" r="5"/><circle cx="370" cy="354" r="5"/><circle cx="392" cy="354" r="5"/><circle cx="412" cy="354" r="5"/><circle cx="350" cy="371" r="5"/><circle cx="370" cy="371" r="5"/><circle cx="392" cy="371" r="5"/><circle cx="412" cy="371" r="5"/></g>
+          <rect x="336" y="284" width="88" height="32" rx="4" fill="#23536d" stroke="#e8bd63" stroke-width="5"/>
+          <path d="M350 300h60" stroke="#f7d987" stroke-width="4" stroke-dasharray="5 7"/>
+          <!-- lower blue eave -->
+          <path d="M132 303c83-19 133-54 158-102h180c25 48 75 83 158 102-93-14-175-20-248-20s-155 6-248 20z" fill="url(#t-blue)" stroke="#143c51" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M160 291c78-22 128-57 150-97h140c22 40 72 75 150 97" fill="none" stroke="url(#t-tile)" opacity=".86"/>
+          <path d="M148 304c83-8 157-12 232-12s149 4 232 12" fill="none" stroke="#f0c86b" stroke-width="5"/>
+          <!-- middle blue eave -->
+          <path d="M186 236c64-18 101-49 121-91h146c20 42 57 73 121 91-69-12-131-17-194-17s-125 5-194 17z" fill="url(#t-blue)" stroke="#143c51" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M212 226c58-20 94-49 113-87h110c19 38 55 67 113 87" fill="none" stroke="url(#t-tile)" opacity=".86"/>
+          <path d="M199 237c65-7 122-10 181-10s116 3 181 10" fill="none" stroke="#f0c86b" stroke-width="5"/>
+          <!-- upper conical blue eave -->
+          <path d="M239 170c45-17 76-46 94-91h94c18 45 49 74 94 91-57-11-104-16-141-16s-84 5-141 16z" fill="url(#t-blue)" stroke="#143c51" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M264 161c39-18 68-45 84-87h64c16 42 45 69 84 87" fill="none" stroke="url(#t-tile)" opacity=".88"/>
+          <path d="M252 171c44-6 83-9 128-9s84 3 128 9" fill="none" stroke="#f0c86b" stroke-width="5"/>
+          <!-- golden finial -->
+          <path d="M380 78V34" stroke="#b77a24" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="380" cy="28" r="12" fill="url(#t-gold)" stroke="#8d5b21" stroke-width="4"/>
+          <ellipse cx="380" cy="53" rx="21" ry="13" fill="url(#t-gold)" stroke="#8d5b21" stroke-width="4"/>
+          <ellipse cx="380" cy="75" rx="29" ry="12" fill="url(#t-gold)" stroke="#8d5b21" stroke-width="4"/>
         </g>
-        <g transform="translate(72 354)">
-          <path d="M0 0c40-31 72-31 104 0-35 20-70 20-104 0z" fill="#d6bd8d" stroke="#7e6849" stroke-width="4"/>
-          <path d="M22 9l24 38M80 9L56 47M52 13v38" stroke="#8f7652" stroke-width="4"/>
+        <g transform="translate(616 182)">
+          ${swiftSmall(0, 0, 0.68, "#2b4659", 8)}
+          ${swiftSmall(-60, 48, 0.48, "#36566b", -5)}
+          ${swiftSmall(48, 70, 0.38, "#3d6075", 5)}
         </g>
-        <g transform="translate(630 220)">
-          ${swiftSmall(0, 0, 0.62, "#24425d", 8)}
-          ${swiftSmall(-54, 45, 0.45, "#315674", -5)}
-        </g>
-        <g fill="#f3b1a8">
-          <circle cx="50" cy="464" r="10"/><circle cx="92" cy="486" r="8"/><circle cx="704" cy="480" r="9"/>
+        <g fill="#f2b0a4">
+          <circle cx="42" cy="464" r="9"/><circle cx="76" cy="486" r="7"/><circle cx="716" cy="478" r="8"/>
         </g>
       </svg>`;
   }
@@ -422,6 +503,7 @@
         <defs>
           <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4d6a6"/><stop offset="1" stop-color="#f8efd9"/></linearGradient>
           <linearGradient id="h-wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9d5c8"/><stop offset="1" stop-color="#b7b5aa"/></linearGradient>
+          <pattern id="h-brick" width="44" height="24" patternUnits="userSpaceOnUse"><path d="M0 23h44M22 0v23M0 11h22M22 11h22" fill="none" stroke="#7f8780" stroke-width="1.4" opacity=".34"/></pattern>
         </defs>
         <rect width="760" height="520" rx="28" fill="url(#h-sky)"/>
         <circle cx="120" cy="92" r="49" fill="#f4bd4d"/>
@@ -430,30 +512,46 @@
         <path d="M0 411c173-27 334-27 482 1 107 21 200 23 278 6v102H0z" fill="#d8c09a"/>
         <g transform="translate(30 190)">
           <rect x="0" y="144" width="272" height="161" fill="url(#h-wall)" stroke="#4f5b59" stroke-width="6"/>
+          <rect x="3" y="147" width="266" height="155" fill="url(#h-brick)"/>
           <path d="M-24 154c62-30 102-76 121-137h78c20 61 59 107 121 137-81-13-141-20-160-20s-79 7-160 20z" fill="#71817e" stroke="#3d5051" stroke-width="7" stroke-linejoin="round"/>
           <path d="M36 100h200" stroke="#a9b4ae" stroke-width="5" stroke-dasharray="16 8"/>
           <g fill="#5d6e6c" stroke="#3d5051" stroke-width="4"><circle cx="30" cy="67" r="10"/><circle cx="53" cy="45" r="10"/><circle cx="244" cy="67" r="10"/><circle cx="221" cy="45" r="10"/></g>
           <rect x="88" y="198" width="102" height="107" rx="7" fill="#a53b32" stroke="#592f2b" stroke-width="7"/>
           <path d="M139 198v107M88 244h102" stroke="#6f2d2c" stroke-width="5"/>
+          <rect x="76" y="212" width="9" height="78" rx="2" fill="#c33c32" stroke="#7d2929" stroke-width="2.5"/>
+          <rect x="193" y="212" width="9" height="78" rx="2" fill="#c33c32" stroke="#7d2929" stroke-width="2.5"/>
+          <path d="M78 225h5M78 243h5M78 261h5M78 279h5M195 225h5M195 243h5M195 261h5M195 279h5" stroke="#f2c866" stroke-width="2"/>
           <circle cx="122" cy="267" r="10" fill="#e5b54e" stroke="#694520" stroke-width="4"/>
           <circle cx="156" cy="267" r="10" fill="#e5b54e" stroke="#694520" stroke-width="4"/>
           <path d="M116 267h46" stroke="#e5b54e" stroke-width="5"/>
           <rect x="66" y="174" width="146" height="36" rx="5" fill="#8b3430" stroke="#592f2b" stroke-width="6"/>
           <path d="M86 190h106" stroke="#edc667" stroke-width="4" stroke-dasharray="3 9"/>
+          <g fill="#b9b1a0" stroke="#4d514c" stroke-width="4">
+            <path d="M72 305c0-16 11-26 25-26s25 10 25 26z"/><path d="M168 305c0-16 11-26 25-26s25 10 25 26z"/>
+            <rect x="63" y="301" width="68" height="10" rx="4"/><rect x="159" y="301" width="68" height="10" rx="4"/>
+          </g>
           <rect x="20" y="226" width="50" height="79" rx="3" fill="#bfc2b7" stroke="#596461" stroke-width="5"/>
           <path d="M28 245h34M28 265h34M28 285h34M45 232v66" stroke="#8b9188" stroke-width="3"/>
         </g>
         <g transform="translate(406 222)">
           <rect x="20" y="124" width="304" height="164" fill="url(#h-wall)" stroke="#4f5b59" stroke-width="6"/>
+          <rect x="23" y="127" width="298" height="158" fill="url(#h-brick)"/>
           <path d="M-10 134c69-30 112-73 134-130h96c22 57 65 100 134 130-88-13-156-20-182-20s-94 7-182 20z" fill="#687976" stroke="#3d5051" stroke-width="7" stroke-linejoin="round"/>
           <path d="M50 83h244" stroke="#a9b4ae" stroke-width="5" stroke-dasharray="16 8"/>
           <rect x="116" y="180" width="112" height="108" rx="5" fill="#9e3b33" stroke="#592f2b" stroke-width="7"/>
           <path d="M172 180v108M116 224h112" stroke="#6f2d2c" stroke-width="5"/>
+          <rect x="103" y="196" width="10" height="78" rx="2" fill="#c33c32" stroke="#7d2929" stroke-width="2.5"/>
+          <rect x="231" y="196" width="10" height="78" rx="2" fill="#c33c32" stroke="#7d2929" stroke-width="2.5"/>
+          <path d="M106 210h4M106 228h4M106 246h4M106 264h4M234 210h4M234 228h4M234 246h4M234 264h4" stroke="#f2c866" stroke-width="2"/>
           <circle cx="151" cy="248" r="11" fill="#e7b84e" stroke="#694520" stroke-width="4"/>
           <circle cx="188" cy="248" r="11" fill="#e7b84e" stroke="#694520" stroke-width="4"/>
           <path d="M144 248h50" stroke="#e7b84e" stroke-width="5"/>
           <rect x="98" y="151" width="148" height="37" rx="5" fill="#84322e" stroke="#592f2b" stroke-width="6"/>
           <path d="M120 169h104" stroke="#edc667" stroke-width="4" stroke-dasharray="3 9"/>
+          <g fill="#b9b1a0" stroke="#4d514c" stroke-width="4">
+            <path d="M98 288c0-16 11-26 25-26s25 10 25 26z"/><path d="M200 288c0-16 11-26 25-26s25 10 25 26z"/>
+            <rect x="89" y="284" width="68" height="10" rx="4"/><rect x="191" y="284" width="68" height="10" rx="4"/>
+          </g>
           <g transform="translate(0 0)">
             <path d="M72 80v54M268 80v54" stroke="#6d4d35" stroke-width="4"/>
             <g fill="#cc3e33" stroke="#7c2929" stroke-width="4"><ellipse cx="72" cy="143" rx="20" ry="27"/><rect x="65" y="108" width="14" height="13" fill="#e7b74e"/><ellipse cx="268" cy="143" rx="20" ry="27"/><rect x="261" y="108" width="14" height="13" fill="#e7b74e"/></g>
@@ -477,47 +575,73 @@
 
   function swiftScene() {
     return `
-      <svg viewBox="0 0 760 520" role="img" aria-label="北京雨燕展开镰刀形的长翅膀，飞过晨光里的北京城和古建筑屋檐">
+      <svg viewBox="0 0 760 520" role="img" aria-label="一只棕褐色的北京雨燕展开细长镰刀形翅膀，掠过晨光里的故宫、天坛和北京老城屋顶">
         <defs>
-          <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7ab9c8"/><stop offset=".65" stop-color="#f3d7a5"/><stop offset="1" stop-color="#f8efd9"/></linearGradient>
-          <linearGradient id="s-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#365f7c"/><stop offset="1" stop-color="#182f49"/></linearGradient>
+          <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6eafc2"/><stop offset=".58" stop-color="#ecd2a1"/><stop offset="1" stop-color="#f8e8c8"/></linearGradient>
+          <linearGradient id="s-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5c514c"/><stop offset=".5" stop-color="#423b3a"/><stop offset="1" stop-color="#2d2b2f"/></linearGradient>
+          <linearGradient id="s-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#645650"/><stop offset=".62" stop-color="#463e3d"/><stop offset="1" stop-color="#302f33"/></linearGradient>
+          <linearGradient id="s-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8d67a"/><stop offset="1" stop-color="#cf8c2e"/></linearGradient>
         </defs>
         <rect width="760" height="520" rx="28" fill="url(#s-sky)"/>
-        <circle cx="610" cy="116" r="72" fill="#f6c75d"/>
-        <circle cx="610" cy="116" r="98" fill="none" stroke="#f7d47d" stroke-width="3" stroke-dasharray="5 18" opacity=".7"/>
-        ${cloud(134, 124, 1.35, "#fffaf0", 0.72)}
-        ${cloud(476, 88, 0.8, "#fffaf0", 0.62)}
-        <path d="M0 404c126-63 242-69 348-19 121-52 253-46 412 23v112H0z" fill="#668d7d"/>
-        <g opacity=".88">
-          <path d="M42 431c78-47 155-49 232-7 78-56 161-62 249-18 72-47 139-54 201-21v135H42z" fill="#3e6965"/>
-          <g transform="translate(422 352)">
-            <rect x="0" y="63" width="146" height="61" fill="#a43a32"/>
-            <path d="M-16 68c38-10 63-31 76-62h42c13 31 38 52 76 62-46-6-82-10-97-10s-51 4-97 10z" fill="#e4a944" stroke="#7c4b24" stroke-width="5"/>
-            <rect x="57" y="82" width="34" height="42" rx="17" fill="#612d2d"/>
+        <circle cx="630" cy="102" r="64" fill="#f6c75d"/>
+        <circle cx="630" cy="102" r="88" fill="none" stroke="#f8d27b" stroke-width="3" stroke-dasharray="5 16" opacity=".7"/>
+        ${cloud(118, 112, 1.25, "#fffaf0", 0.76)}
+        ${cloud(504, 92, 0.74, "#fffaf0", 0.68)}
+        <path d="M0 416c123-61 241-67 349-19 119-52 250-48 411 20v103H0z" fill="#6f9683"/>
+        <g opacity=".96">
+          <path d="M0 448c112-47 226-49 342-7 131-53 269-52 418 2v77H0z" fill="#416f68"/>
+          <path d="M380 425v95" stroke="#e7b553" stroke-width="8" stroke-dasharray="4 10" opacity=".8"/>
+          <!-- Temple of Heaven silhouette -->
+          <g transform="translate(440 347)">
+            <path d="M38 58c22-7 37-21 45-42h16c8 21 23 35 45 42-26-4-43-6-53-6s-27 2-53 6z" fill="url(#s-gold)" stroke="#664727" stroke-width="3"/>
+            <path d="M28 77c27-8 44-22 53-44h18c9 22 26 36 53 44-31-5-51-8-62-8s-31 3-62 8z" fill="#2c6e8b" stroke="#193f53" stroke-width="3"/>
+            <path d="M20 97c32-8 53-23 63-46h20c10 23 31 38 63 46-37-6-61-9-73-9s-36 3-73 9z" fill="#347c99" stroke="#193f53" stroke-width="3"/>
+            <rect x="52" y="96" width="82" height="47" fill="#a33b32" stroke="#5e2d29" stroke-width="3"/>
+            <rect x="78" y="108" width="30" height="35" rx="4" fill="#632f2b"/>
+            <path d="M30 144h126l14 24H16z" fill="#eee4d0" stroke="#8d806a" stroke-width="3"/>
+            <path d="M76 144l-9 24M116 144l9 24M96 144v24" stroke="#b9ab90" stroke-width="2.5"/>
           </g>
-          <g transform="translate(176 378)">
-            <path d="M0 58c24-18 56-18 90 0-31 19-62 19-90 0z" fill="#7c8985" stroke="#354c4f" stroke-width="4"/>
-            <rect x="15" y="52" width="61" height="44" fill="#c7c0b0" stroke="#354c4f" stroke-width="4"/>
-            <rect x="36" y="64" width="20" height="32" rx="10" fill="#9f3a32"/>
+          <!-- Forbidden City roof -->
+          <g transform="translate(552 368)">
+            <rect x="0" y="48" width="150" height="56" fill="#a13a32"/>
+            <path d="M-17 53c40-12 65-33 79-65h44c14 32 39 53 79 65-50-8-88-12-101-12s-52 4-101 12z" fill="url(#s-gold)" stroke="#6e4726" stroke-width="4"/>
+            <rect x="59" y="68" width="34" height="36" rx="5" fill="#642e2b"/>
+            <path d="M24 82h21M110 82h21" stroke="#e7bb60" stroke-width="4"/>
+          </g>
+          <!-- Hutong rooftops -->
+          <g transform="translate(92 391)">
+            <path d="M0 54c36-17 64-43 79-76h64c15 33 43 59 79 76-51-9-90-14-111-14S52 45 0 54z" fill="#73817d" stroke="#364b4d" stroke-width="4"/>
+            <rect x="38" y="53" width="144" height="60" fill="#c9c1af" stroke="#465557" stroke-width="4"/>
+            <rect x="85" y="68" width="48" height="45" rx="4" fill="#9e3a32"/>
+            <path d="M109 68v45M85 89h48" stroke="#642e2b" stroke-width="3"/>
+          </g>
+          <g transform="translate(686 450)">
+            ${tree(0, 50, 0.95, "#2c6457", "#6e4a34")}
           </g>
         </g>
-        <g transform="translate(66 160)">
-          <path d="M183 166c-110 27-191 14-243-38 102 17 189 8 260-28 52-78 132-115 240-111-81 38-139 86-174 144 86-3 163 21 231 71-97-19-183-22-258-7-55 33-112 40-170 22 48-5 85-23 114-53z" fill="url(#s-wing)" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M194 104c-37 5-73 0-107-15M197 107c-47 17-91 21-132 12" fill="none" stroke="#7b9db1" stroke-width="6" stroke-linecap="round" opacity=".72"/>
-          <path d="M390 170c-63-19-114-15-153 12 63 2 116 22 159 59 29-14 53-35 72-64-27-4-53-7-78-7z" fill="#274561" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-          <ellipse cx="289" cy="123" rx="59" ry="36" transform="rotate(8 289 123)" fill="#fff4d7" stroke="${INK}" stroke-width="7"/>
-          <circle cx="326" cy="109" r="10" fill="${INK}"/><circle cx="329" cy="106" r="3.5" fill="#fff"/>
-          <path d="M350 116l38 12-35 14z" fill="#ee9f39" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M285 117c25-12 52-15 81-8" fill="none" stroke="#c63d2f" stroke-width="13" stroke-linecap="round"/>
-          <path d="M287 124c-13 14-23 27-29 40l27 7c8-13 18-23 29-31" fill="#c63d2f" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M251 175l-15 20M268 181l-7 24" stroke="#e99532" stroke-width="7" stroke-linecap="round"/>
+        <!-- Accurate Beijing swift: sooty brown, pale throat, long scythe wings, short forked tail, tiny bill -->
+        <g transform="translate(0 0)">
+          <path d="M342 244C277 176 157 123 35 133C128 164 224 215 315 286Z" fill="url(#s-wing)" stroke="#24252a" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M416 244C482 175 605 122 728 133C635 164 537 216 449 286Z" fill="url(#s-wing)" stroke="#24252a" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M97 148C170 170 239 205 303 257M655 148C584 170 518 207 457 258" fill="none" stroke="#8a7b72" stroke-width="5" stroke-linecap="round" opacity=".68"/>
+          <path d="M128 160l32 11M168 174l32 13M209 191l30 15M249 212l27 17M246 221l27 13M286 240l25 16" fill="none" stroke="#a08e83" stroke-width="3" stroke-linecap="round" opacity=".48"/>
+          <path d="M634 160l-32 11M594 174l-32 13M553 191l-30 15M513 212l-27 17M516 221l-27 13M476 240l-25 16" fill="none" stroke="#a08e83" stroke-width="3" stroke-linecap="round" opacity=".48"/>
+          <path d="M364 307L344 381L380 350L416 381L396 307Z" fill="#393536" stroke="#24252a" stroke-width="6" stroke-linejoin="round"/>
+          <ellipse cx="380" cy="265" rx="40" ry="76" transform="rotate(-5 380 265)" fill="url(#s-body)" stroke="#24252a" stroke-width="7"/>
+          <ellipse cx="372" cy="236" rx="27" ry="23" fill="#d9c9ad" stroke="#4a403d" stroke-width="4"/>
+          <path d="M349 279c15 22 40 31 65 18" fill="none" stroke="#7e6d64" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          <circle cx="369" cy="201" r="32" fill="#4a403e" stroke="#24252a" stroke-width="7"/>
+          <ellipse cx="380" cy="198" rx="6.5" ry="7.5" fill="#17191d"/>
+          <circle cx="382.5" cy="195.5" r="2.2" fill="#fff"/>
+          <path d="M396 202l24 6-23 8z" fill="#24252a" stroke="#15161a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M367 225c12 7 25 7 38 2" fill="none" stroke="#b9a88f" stroke-width="4" stroke-linecap="round"/>
+          <path d="M365 320l-8 16M394 320l8 16" stroke="#4a403d" stroke-width="5" stroke-linecap="round"/>
+          <path d="M357 335l-9 7M365 335l7 8M393 335l7 8M403 334l9 7" stroke="#24252a" stroke-width="3.5" stroke-linecap="round"/>
         </g>
-        ${swiftSmall(564, 252, 0.74, "#294862", 8, 0.95)}
-        ${swiftSmall(638, 318, 0.5, "#315674", -8, 0.9)}
-        ${swiftSmall(496, 316, 0.42, "#3c6079", 4, 0.8)}
-        ${tree(700, 512, 1.2, "#2d6558", "#6e4b34")}
-        <path d="M0 470c150-30 281-20 392 31 131-46 254-51 368-17v36H0z" fill="#d9ba86"/>
-        <g fill="#fff2bd"><path d="M118 248l6 15 16 1-12 10 4 16-14-8-14 8 4-16-12-10 16-1z"/><path d="M558 154l4 10 11 1-8 7 2 11-9-6-10 6 3-11-9-7 12-1z"/></g>
+        ${swiftSmall(588, 246, 0.64, "#4a403e", 8, 0.95)}
+        ${swiftSmall(654, 304, 0.46, "#514743", -8, 0.9)}
+        ${swiftSmall(502, 310, 0.38, "#5c504b", 4, 0.82)}
+        <g fill="#fff2bd"><path d="M118 262l6 15 16 1-12 10 4 16-14-8-14 8 4-16-12-10 16-1z"/><path d="M558 154l4 10 11 1-8 7 2 11-9-6-10 6 3-11-9-7 12-1z"/></g>
       </svg>`;
   }
 
@@ -604,9 +728,10 @@
   function birdShape(kind) {
     if (kind === "swift") {
       return `<svg class="bird-art" viewBox="0 0 260 150" aria-hidden="true">
-        <path d="M12 80c54 4 96-5 126-28 19-30 51-45 96-44-31 15-52 34-64 56 36-2 65 8 86 31-40-9-74-10-102-2-24 20-54 27-90 21 24-4 42-12 54-24-34-7-69-10-106-10z" fill="#274764" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M12 80c54 4 96-5 126-28 19-30 51-45 96-44-31 15-52 34-64 56 36-2 65 8 86 31-40-9-74-10-102-2-24 20-54 27-90 21 24-4 42-12 54-24-34-7-69-10-106-10z" fill="#463e3d" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
         <circle cx="176" cy="42" r="5" fill="#fffaf0"/><circle cx="177" cy="42" r="2.5" fill="${INK}"/>
-        <path d="M191 48l18 7-17 7z" fill="#efa13a" stroke="${INK}" stroke-width="3"/>
+        <path d="M191 48l16 7-15 7z" fill="#24252a" stroke="${INK}" stroke-width="3"/>
+        <ellipse cx="150" cy="61" rx="17" ry="10" fill="#d9c9ad" opacity=".9"/>
       </svg>`;
     }
     if (kind === "round") {
@@ -742,6 +867,174 @@
       </svg>`;
   }
 
+  function columnPlan(opened = [], challenge = false) {
+    const isOpen = (id) => opened.includes(id) || (challenge && (id === "center" || id === "inner"));
+    const colors = { center: "#b93a30", inner: "#2e796c", outer: "#2e6f8d" };
+    const dot = (x, y, group, size = 6.4) => {
+      const on = isOpen(group);
+      const unknown = challenge && group === "outer";
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size}" fill="${on ? colors[group] : "#f4eddf"}" stroke="${on ? "#17323a" : "#b7ab94"}" stroke-width="${on ? 2.4 : 2}" ${unknown ? 'stroke-dasharray="3 3"' : ""}/>`;
+    };
+    const ringDots = (count, radius, group) => Array.from({ length: count }, (_, index) => {
+      const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
+      return dot(180 + Math.cos(angle) * radius, 124 + Math.sin(angle) * radius, group);
+    }).join("");
+    const centerDots = [[-16, -16], [16, -16], [-16, 16], [16, 16]].map(([dx, dy]) => dot(180 + dx, 124 + dy, "center", 7)).join("");
+    const ringStroke = (id, radius) => `<circle cx="180" cy="124" r="${radius}" fill="none" stroke="${isOpen(id) ? colors[id] : "#c9bfab"}" stroke-width="${isOpen(id) ? 4 : 2}" stroke-dasharray="${isOpen(id) ? "none" : "5 6"}" opacity="${isOpen(id) ? 0.62 : 0.8}"/>`;
+    return `
+      <svg class="column-plan-svg" viewBox="0 0 360 264" role="img" aria-label="祈年殿三组主要大柱平面示意：中央4根、内圈12根、外圈12根">
+        <rect width="360" height="264" rx="22" fill="#f7efdd" stroke="#d8cdb7" stroke-width="2"/>
+        <circle cx="180" cy="124" r="110" fill="#fffaf0" stroke="#d2c6af" stroke-width="2"/>
+        ${ringStroke("outer", 92)}
+        ${ringStroke("inner", 56)}
+        <circle cx="180" cy="124" r="23" fill="#f4e8cf" stroke="#cbbfa8" stroke-width="2"/>
+        ${ringDots(12, 92, "outer")}
+        ${ringDots(12, 56, "inner")}
+        ${centerDots}
+        <text x="180" y="21" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="11" font-weight="800" fill="#6e7c79">祈年殿主要大柱 · 平面示意</text>
+        <g font-family="PingFang SC, sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+          <g transform="translate(58 244)"><circle cx="-24" cy="-3" r="6" fill="${isOpen("center") ? colors.center : "#f4eddf"}" stroke="#17323a" stroke-width="1.5"/><text x="0" y="0">中央 4</text></g>
+          <g transform="translate(180 244)"><circle cx="-29" cy="-3" r="6" fill="${isOpen("inner") ? colors.inner : "#f4eddf"}" stroke="#17323a" stroke-width="1.5"/><text x="0" y="0">内圈 12</text></g>
+          <g transform="translate(302 244)"><circle cx="-29" cy="-3" r="6" fill="${challenge ? "#f4eddf" : isOpen("outer") ? colors.outer : "#f4eddf"}" stroke="#17323a" stroke-width="1.5" ${challenge ? 'stroke-dasharray="3 3"' : ""}/><text x="0" y="0">${challenge ? "外圈 ?" : "外圈 12"}</text></g>
+        </g>
+      </svg>`;
+  }
+
+  function courtyardBase() {
+    return `
+      <svg class="courtyard-base-svg" viewBox="0 0 760 390" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="cy-brick" width="38" height="20" patternUnits="userSpaceOnUse"><path d="M0 19h38M19 0v19M0 9h19M19 9h19" fill="none" stroke="#766b58" stroke-width="1.2" opacity=".25"/></pattern>
+        </defs>
+        <path d="M18 28h724v16H18zM18 346h540v16H18zM18 28h16v334H18zM726 28h16v334h-16zM666 346h76v16h-76z" fill="#7e8984" stroke="#405456" stroke-width="3"/>
+        <path d="M18 28h724M18 346h540M726 346h76" stroke="#b8c1ba" stroke-width="4" stroke-dasharray="14 8" opacity=".72"/>
+        <path d="M18 28h16v334H18zM726 28h16v334h-16z" fill="url(#cy-brick)" opacity=".8"/>
+        <path d="M570 351h96v16h-96z" fill="#b6aa90" stroke="#405456" stroke-width="3"/>
+        <path d="M585 343h66l-13-22h-40z" fill="#71817e" stroke="#405456" stroke-width="4"/>
+        <path d="M618 351c-5 14-21 18-45 14-14-2-29-11-43-24-25-23-61-35-107-38" fill="none" stroke="#d9c6a1" stroke-width="19" stroke-linecap="round" opacity=".75"/>
+        <path d="M618 351c-5 14-21 18-45 14-14-2-29-11-43-24-25-23-61-35-107-38" fill="none" stroke="#fff4dd" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" opacity=".8"/>
+        <g transform="translate(40 320)">${tree(0, 0, 0.55, "#4d816b", "#735038")}</g>
+        <g transform="translate(716 320)">${tree(0, 0, 0.55, "#4d816b", "#735038")}</g>
+      </svg>`;
+  }
+
+  function migrationMap() {
+    return `
+      <svg class="migration-map-svg" viewBox="0 0 760 242" role="img" aria-label="北京雨燕简化迁徙路线图：从北京出发，经中亚、阿拉伯半岛，飞往非洲南部越冬">
+        <defs>
+          <linearGradient id="m-sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cfe7e5"/><stop offset="1" stop-color="#e8efe0"/></linearGradient>
+          <linearGradient id="m-land" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2e5c5"/><stop offset="1" stop-color="#dcc99f"/></linearGradient>
+        </defs>
+        <rect width="760" height="242" rx="22" fill="url(#m-sea)" stroke="#b9d1cd" stroke-width="2"/>
+        <path d="M196 58c49-44 121-48 184-31 39-21 87-25 142-12 54-29 112-24 168 7 33 18 53 47 45 76-10 38-55 48-101 43-37-4-70-4-102 5-22 6-42 16-67 17-42 2-67-20-101-30-37-11-80-5-119-15-42-12-78-32-49-60z" fill="url(#m-land)" stroke="#9d8b67" stroke-width="3"/>
+        <path d="M337 128c36-16 78-9 105 9 20 13 35 18 30 38-6 22-33 36-63 48-30 13-65 11-87-9-26-23-25-67 15-86z" fill="url(#m-land)" stroke="#9d8b67" stroke-width="3"/>
+        <path d="M520 126c23-17 57-11 70 10 12 21 3 53-16 65-20 12-46 4-59-16-12-20-10-45 5-59z" fill="#ead9b3" stroke="#a4916e" stroke-width="2.5" opacity=".8"/>
+        <path d="M606 128c26 0 49 9 56 27 6 16-8 32-28 31-23-1-47-12-52-29-4-15 4-29 24-29z" fill="#ead9b3" stroke="#a4916e" stroke-width="2.5" opacity=".8"/>
+        <path d="M648 96c25-4 45 7 48 22 2 15-14 25-33 23-23-2-39-10-42-23-2-11 8-20 27-22z" fill="#e6d2a7" stroke="#a4916e" stroke-width="2.5"/>
+        <path d="M650 96c20-8 36-8 49 2" fill="none" stroke="#648c75" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <path d="M650 98c-70 3-101 4-145 22-44 17-68 25-107 39-25 10-45 25-61 48" fill="none" stroke="#fff9eb" stroke-width="13" stroke-linecap="round" opacity=".9"/>
+        <path d="M650 98c-70 3-101 4-145 22-44 17-68 25-107 39-25 10-45 25-61 48" fill="none" stroke="#c63d2f" stroke-width="5" stroke-dasharray="5 12" stroke-linecap="round"/>
+        <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="800" text-anchor="middle" fill="#17323a">
+          <g transform="translate(650 98)">
+            <circle r="17" fill="#c63d2f" stroke="#fffaf0" stroke-width="4"/><text y="5" fill="#fffaf0" font-size="12">1</text>
+            <rect x="-26" y="-47" width="52" height="23" rx="9" fill="#fffaf0" stroke="#17323a" stroke-width="2"/><text y="-31" font-size="12">北京</text>
+          </g>
+          <g transform="translate(505 120)">
+            <circle r="17" fill="#c63d2f" stroke="#fffaf0" stroke-width="4"/><text y="5" fill="#fffaf0" font-size="12">2</text>
+            <rect x="-27" y="-50" width="54" height="23" rx="9" fill="#fffaf0" stroke="#17323a" stroke-width="2"/><text y="-34" font-size="12">中亚</text>
+          </g>
+          <g transform="translate(398 159)">
+            <circle r="17" fill="#c63d2f" stroke="#fffaf0" stroke-width="4"/><text y="5" fill="#fffaf0" font-size="12">3</text>
+            <rect x="-52" y="21" width="104" height="23" rx="9" fill="#fffaf0" stroke="#17323a" stroke-width="2"/><text y="37" font-size="12">阿拉伯半岛</text>
+          </g>
+          <g transform="translate(337 207)">
+            <circle r="17" fill="#c63d2f" stroke="#fffaf0" stroke-width="4"/><text y="5" fill="#fffaf0" font-size="12">4</text>
+            <rect x="-124" y="-19" width="92" height="23" rx="9" fill="#fffaf0" stroke="#17323a" stroke-width="2"/><text x="-78" y="-3" font-size="12">非洲南部</text>
+          </g>
+        </g>
+        <g transform="translate(44 45)">
+          <circle r="26" fill="#fffaf0" stroke="#17323a" stroke-width="3"/>
+          <path d="M0-18l8 13-8 10-8-10z" fill="#c63d2f"/><text y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#17323a" font-family="PingFang SC, sans-serif">北</text>
+        </g>
+        <text x="730" y="226" text-anchor="end" font-family="PingFang SC, sans-serif" font-size="11" font-weight="700" fill="#5d716d">简化迁徙示意 · 非精确地图</text>
+      </svg>`;
+  }
+
+  function routeStopIcon(token) {
+    const wrap = (content) => `<svg class="route-stop-svg" viewBox="0 0 40 40" aria-hidden="true">${content}</svg>`;
+    if (token === "午门" || token === "神武门") return wrap(`<path d="M8 17c5-2 8-5 9-9h6c1 4 4 7 9 9-5-1-8-1-12-1s-7 0-12 1z" fill="#e7ad45" stroke="${INK}" stroke-width="2.4"/><path d="M8 18h24v14H8zM12 20v12M20 20v12M28 20v12" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/>`);
+    if (token === "太和殿" || token === "故宫") return wrap(`<path d="M6 17c5-2 8-5 10-9h8c2 4 5 7 10 9-5-1-9-1-14-1s-9 0-14 1z" fill="#e7ad45" stroke="${INK}" stroke-width="2.2"/><path d="M8 18h24v6H8zM5 25h30v9H5zM13 27h14v7H13z" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/>`);
+    if (token === "永定门" || token === "天安门") return wrap(`<path d="M5 20h30v14H5z" fill="#b63d32" stroke="${INK}" stroke-width="2.4"/><path d="M3 21c6-2 10-6 12-11h10c2 5 6 9 12 11-7-1-12-2-17-2s-10 1-17 2z" fill="#e7ad45" stroke="${INK}" stroke-width="2.4"/><rect x="16" y="24" width="8" height="10" rx="4" fill="#642d2b"/>`);
+    if (token === "景山") return wrap(`<path d="M3 34c5-12 12-19 17-21 5 2 12 9 17 21z" fill="#52846e" stroke="${INK}" stroke-width="2.4"/><path d="M14 15c3-1 5-4 6-8 2 4 4 7 7 8-4-1-8-1-13 0z" fill="#e7ad45" stroke="${INK}" stroke-width="2"/><rect x="17" y="15" width="6" height="6" fill="#b63d32"/>`);
+    if (token === "钟鼓楼") return wrap(`<g transform="translate(10 10)"><path d="M2 17c3-1 5-3 6-6h6c1 3 3 5 6 6-4-1-7-1-9-1s-5 0-9 1z" fill="#d79838" stroke="${INK}" stroke-width="1.8"/><rect x="4" y="17" width="16" height="10" fill="#b33c32" stroke="${INK}" stroke-width="1.8"/></g><g transform="translate(22 13)"><path d="M2 17c3-1 5-3 6-6h6c1 3 3 5 6 6-4-1-7-1-9-1s-5 0-9 1z" fill="#d79838" stroke="${INK}" stroke-width="1.8"/><rect x="4" y="17" width="16" height="10" fill="#b33c32" stroke="${INK}" stroke-width="1.8"/></g>`);
+    if (token === "北京") return wrap(`<path d="M5 32h30V20H5zM9 20c4-2 7-5 11-9 4 4 7 7 11 9" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/><path d="M7 10c8 0 12-2 17-7 2 4 5 6 9 7-4 1-7 2-10 4-5 4-10 4-16 1 4 0 7-1 10-3-4-1-7-1-10-2z" fill="#3c3636"/>`);
+    if (token === "中亚") return wrap(`<path d="M3 32l11-20 7 11 5-7 11 16z" fill="#7da18b" stroke="${INK}" stroke-width="2.2"/><circle cx="30" cy="9" r="5" fill="#eab54f"/>`);
+    if (token === "阿拉伯半岛") return wrap(`<path d="M3 32c8-12 17-15 27-9 4 3 6 6 7 9z" fill="#dfbd7c" stroke="${INK}" stroke-width="2.2"/><circle cx="29" cy="10" r="5" fill="#eab54f"/><path d="M8 30c6-5 12-6 18-4" fill="none" stroke="#9b7445" stroke-width="2.2" stroke-linecap="round"/>`);
+    if (token === "非洲南部") return wrap(`<path d="M20 34V14M20 21l-9-7M20 25l10-8M20 28l-8-6" fill="none" stroke="#6c4b35" stroke-width="3" stroke-linecap="round"/><path d="M3 16c8-8 26-10 34 0-10-3-23-3-34 0z" fill="#4b8068" stroke="${INK}" stroke-width="2"/><circle cx="31" cy="8" r="4" fill="#eab54f"/>`);
+    return wrap(`<circle cx="20" cy="20" r="9" fill="#fffaf0" stroke="${INK}" stroke-width="2.4"/><circle cx="20" cy="20" r="3" fill="#c63d2f"/>`);
+  }
+
+  function facilityIcon(id) {
+    const wrap = (content) => `<svg class="facility-svg" viewBox="0 0 48 48" aria-hidden="true">${content}</svg>`;
+    if (id === "beacon") return wrap(`<path d="M25 4c-6 7-3 12 1 16 3-5 7-7 8-13-3 2-5 2-7 1" fill="none" stroke="#e29138" stroke-width="4" stroke-linecap="round"/><path d="M12 20h24l-5-7H17z" fill="#e1c89e" stroke="${INK}" stroke-width="2.4"/><rect x="14" y="20" width="20" height="21" fill="#c4a779" stroke="${INK}" stroke-width="2.4"/><rect x="20" y="27" width="8" height="14" rx="4" fill="#4c4339"/>`);
+    if (id === "tower") return wrap(`<path d="M11 13l4-6 4 4 5-5 5 5 4-4 4 6z" fill="#ead8b4" stroke="${INK}" stroke-width="2.4"/><rect x="12" y="13" width="24" height="28" fill="#c7ab7e" stroke="${INK}" stroke-width="2.4"/><rect x="20" y="26" width="8" height="15" rx="4" fill="#4c4339"/><rect x="16" y="18" width="5" height="6" fill="#6d5a45"/><rect x="27" y="18" width="5" height="6" fill="#6d5a45"/>`);
+    if (id === "pass") return wrap(`<path d="M2 37l13-25 7 12 6-15 16 28z" fill="#6b8f7c" stroke="${INK}" stroke-width="2.4"/><path d="M16 37V23h16v14z" fill="#c9aa7c" stroke="${INK}" stroke-width="2.4"/><path d="M13 23c4-1 7-4 9-8h4c2 4 5 7 9 8-6-1-10-1-11-1s-5 0-11 1z" fill="#e1c89e" stroke="${INK}" stroke-width="2.2"/><rect x="21" y="27" width="6" height="10" rx="3" fill="#4c4339"/>`);
+    return wrap(`<circle cx="24" cy="24" r="14" fill="#fffaf0" stroke="${INK}" stroke-width="2.4"/>`);
+  }
+
+  function symmetryDiagram() {
+    const leftPoints = [[58, 142], [81, 134], [104, 126], [127, 118], [150, 110], [173, 102], [196, 94], [219, 86], [242, 78], [265, 70], [288, 62]];
+    const rightPoints = leftPoints.map(([x, y]) => [760 - x, y]);
+    const leftDots = leftPoints.map(([x, y], index) => `<g transform="translate(${x} ${y})"><circle r="11" fill="${index === 0 ? "#eab54f" : "#c63d2f"}" stroke="#17323a" stroke-width="2.2"/><text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#fffaf0" font-family="PingFang SC, sans-serif">${index === 0 ? "仙" : "兽"}</text></g>`).join("");
+    const rightDots = rightPoints.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff7e5" stroke="#b8ab92" stroke-width="2.2" stroke-dasharray="3 3"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#8c897e" font-family="PingFang SC, sans-serif">?</text>`).join("");
+    return `
+      <svg class="symmetry-svg" viewBox="0 0 760 226" role="img" aria-label="游戏屋脊对称拼图：左边1位骑凤仙人和10只小兽，右边有11个未知位置">
+        <defs>
+          <linearGradient id="sy-roof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7d47c"/><stop offset="1" stop-color="#d99a36"/></linearGradient>
+        </defs>
+        <rect width="760" height="226" rx="22" fill="#f6edda" stroke="#d8ccb5" stroke-width="2"/>
+        <path d="M34 150C130 119 240 82 338 46L350 86C238 129 132 168 48 180Z" fill="url(#sy-roof)" stroke="#7d4b20" stroke-width="5"/>
+        <path d="M726 150C630 119 520 82 422 46L410 86C522 129 628 168 712 180Z" fill="#fff4d8" stroke="#9e9077" stroke-width="5" stroke-dasharray="9 7"/>
+        <line x1="380" y1="22" x2="380" y2="188" stroke="#c63d2f" stroke-width="3" stroke-dasharray="8 7"/>
+        <rect x="354" y="13" width="52" height="24" rx="12" fill="#c63d2f"/><text x="380" y="29" text-anchor="middle" font-size="10" font-weight="800" fill="#fffaf0" font-family="PingFang SC, sans-serif">对称轴</text>
+        ${leftDots}
+        ${rightDots}
+        <g font-family="PingFang SC, sans-serif" text-anchor="middle">
+          <rect x="62" y="190" width="248" height="27" rx="13" fill="#fffaf0" stroke="#17323a" stroke-width="2"/>
+          <text x="186" y="208" font-size="12" font-weight="800" fill="#17323a">左边：1位仙人和10只小兽</text>
+          <rect x="450" y="190" width="248" height="27" rx="13" fill="#fff7e5" stroke="#9e9077" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="574" y="208" font-size="12" font-weight="800" fill="#6e7c79">右边：和左边完全一样</text>
+        </g>
+      </svg>`;
+  }
+
+  function beaconLine() {
+    return `
+      <svg class="beacon-line-svg" viewBox="0 0 760 190" role="img" aria-label="游戏里5座烽火台排成一排，相邻两座之间相距5米">
+        <rect width="760" height="190" rx="22" fill="#f6edda" stroke="#d8ccb5" stroke-width="2"/>
+        <g transform="translate(0 8)">
+          ${[0, 1, 2, 3, 4].map((index) => {
+            const x = 58 + index * 161;
+            return `${index > 0 ? `<g><line x1="${x - 139}" y1="82" x2="${x - 34}" y2="82" stroke="#c63d2f" stroke-width="3" stroke-dasharray="5 5"/><rect x="${x - 108}" y="58" width="48" height="22" rx="10" fill="#fffaf0" stroke="#c63d2f" stroke-width="2"/><text x="${x - 84}" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#c63d2f" font-family="PingFang SC, sans-serif">5米</text></g>` : ""}
+              <g transform="translate(${x} 22)">
+                <path d="M17 7c-9 8-6 16 2 23 4-6 10-9 11-17-5 3-8 2-11-1" fill="none" stroke="#e59739" stroke-width="4" stroke-linecap="round" opacity="${index % 2 === 0 ? 0.9 : 0.55}"/>
+                <path d="M-14 37h68l-12-18h-44z" fill="#e3cba0" stroke="#17323a" stroke-width="3"/>
+                <rect x="-8" y="37" width="56" height="62" fill="#c7aa7a" stroke="#17323a" stroke-width="3"/>
+                <path d="M-8 51h56M-8 65h56M-8 79h56" stroke="#a98b5d" stroke-width="2"/>
+                <rect x="11" y="64" width="18" height="35" rx="9" fill="#4c4339"/>
+                <circle cx="20" cy="27" r="14" fill="#c63d2f" stroke="#fffaf0" stroke-width="3"/>
+                <text x="20" y="32" text-anchor="middle" font-size="14" font-weight="850" fill="#fffaf0" font-family="PingFang SC, sans-serif">${index + 1}</text>
+              </g>`;
+          }).join("")}
+        </g>
+        <text x="380" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#17323a" font-family="PingFang SC, sans-serif">5座烽火台之间，一共有 ? 段</text>
+      </svg>`;
+  }
+
+  function swiftGlyph(extraClass = "") {
+    return `<svg class="swift-glyph ${extraClass}" viewBox="0 0 44 28" aria-hidden="true"><path d="M2 14c10 1 17-2 23-8 4-5 9-7 16-7-5 3-8 7-9 12 5 1 9 4 12 9-7-2-13-2-18 0-7 4-14 4-23 1 7-1 12-3 16-7-6-1-11-1-17 0z" fill="#443c3b" stroke="#24252a" stroke-width="1.5" stroke-linejoin="round"/><circle cx="34" cy="8" r="1.2" fill="#fffaf0"/><path d="M38 10l5 2-5 1z" fill="#24252a"/></svg>`;
+  }
+
   window.Art = {
     mascot,
     hero,
@@ -757,6 +1050,14 @@
     compassDiagram,
     courtyardDiagram,
     groupVisual,
-    mapBase
+    mapBase,
+    columnPlan,
+    courtyardBase,
+    migrationMap,
+    routeStopIcon,
+    facilityIcon,
+    symmetryDiagram,
+    beaconLine,
+    swiftGlyph
   };
 })();
