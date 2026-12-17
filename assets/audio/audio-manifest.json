@@ -1,0 +1,1202 @@
+{
+  "version": 1,
+  "voiceEngine": "macOS Tingting + original mastering chain",
+  "voice": {
+    "talk-palace": {
+      "file": "./assets/audio/voice/talk-palace.mp3",
+      "title": "故宫 · 讲给家人听",
+      "duration": 5.394,
+      "bytes": 65634
+    },
+    "map-palace": {
+      "file": "./assets/audio/voice/map-palace.mp3",
+      "title": "故宫 · 下一站",
+      "duration": 19.859,
+      "bytes": 239290
+    },
+    "reward-palace": {
+      "file": "./assets/audio/voice/reward-palace.mp3",
+      "title": "故宫 · 知识卡",
+      "duration": 20.54,
+      "bytes": 247440
+    },
+    "intro-palace": {
+      "file": "./assets/audio/voice/intro-palace.mp3",
+      "title": "故宫 · 开场",
+      "duration": 23.883,
+      "bytes": 287561
+    },
+    "term-palace-0": {
+      "file": "./assets/audio/voice/term-palace-0.mp3",
+      "title": "紫禁城",
+      "duration": 7.699,
+      "bytes": 93203
+    },
+    "term-palace-1": {
+      "file": "./assets/audio/voice/term-palace-1.mp3",
+      "title": "中轴对称",
+      "duration": 6.079,
+      "bytes": 73771
+    },
+    "explain-palace-lesson": {
+      "file": "./assets/audio/voice/explain-palace-lesson.mp3",
+      "title": "故宫 · 发现总结",
+      "duration": 12.747,
+      "bytes": 153716
+    },
+    "term-palace-2": {
+      "file": "./assets/audio/voice/term-palace-2.mp3",
+      "title": "脊兽",
+      "duration": 9.04,
+      "bytes": 109500
+    },
+    "explain-palace-route": {
+      "file": "./assets/audio/voice/explain-palace-route.mp3",
+      "title": "故宫 · 实验总结",
+      "duration": 12.631,
+      "bytes": 152462
+    },
+    "stage-palace-route": {
+      "file": "./assets/audio/voice/stage-palace-route.mp3",
+      "title": "故宫 · 动手实验",
+      "duration": 20.299,
+      "bytes": 244622
+    },
+    "stage-palace-lesson": {
+      "file": "./assets/audio/voice/stage-palace-lesson.mp3",
+      "title": "故宫 · 知识讲解",
+      "duration": 62.26,
+      "bytes": 748054
+    },
+    "fact-palace-route-0": {
+      "file": "./assets/audio/voice/fact-palace-route-0.mp3",
+      "title": "午门",
+      "duration": 7.043,
+      "bytes": 85363
+    },
+    "fact-palace-route-1": {
+      "file": "./assets/audio/voice/fact-palace-route-1.mp3",
+      "title": "太和殿",
+      "duration": 5.869,
+      "bytes": 71260
+    },
+    "fact-palace-route-2": {
+      "file": "./assets/audio/voice/fact-palace-route-2.mp3",
+      "title": "神武门",
+      "duration": 6.645,
+      "bytes": 80664
+    },
+    "hint-palace-symmetry-0": {
+      "file": "./assets/audio/voice/hint-palace-symmetry-0.mp3",
+      "title": "提示 1",
+      "duration": 6.125,
+      "bytes": 74394
+    },
+    "explain-palace-symmetry": {
+      "file": "./assets/audio/voice/explain-palace-symmetry.mp3",
+      "title": "故宫 · 挑战解析",
+      "duration": 13.943,
+      "bytes": 168135
+    },
+    "hint-palace-symmetry-1": {
+      "file": "./assets/audio/voice/hint-palace-symmetry-1.mp3",
+      "title": "提示 2",
+      "duration": 5.847,
+      "bytes": 70946
+    },
+    "hint-palace-symmetry-2": {
+      "file": "./assets/audio/voice/hint-palace-symmetry-2.mp3",
+      "title": "提示 3",
+      "duration": 4.547,
+      "bytes": 55586
+    },
+    "stage-palace-symmetry": {
+      "file": "./assets/audio/voice/stage-palace-symmetry.mp3",
+      "title": "故宫 · 进阶挑战",
+      "duration": 48.769,
+      "bytes": 585990
+    },
+    "map-axis": {
+      "file": "./assets/audio/voice/map-axis.mp3",
+      "title": "北京中轴线 · 下一站",
+      "duration": 25.211,
+      "bytes": 303560
+    },
+    "intro-axis": {
+      "file": "./assets/audio/voice/intro-axis.mp3",
+      "title": "北京中轴线 · 开场",
+      "duration": 28.191,
+      "bytes": 339292
+    },
+    "talk-axis": {
+      "file": "./assets/audio/voice/talk-axis.mp3",
+      "title": "北京中轴线 · 讲给家人听",
+      "duration": 4.283,
+      "bytes": 52163
+    },
+    "reward-axis": {
+      "file": "./assets/audio/voice/reward-axis.mp3",
+      "title": "北京中轴线 · 知识卡",
+      "duration": 24.452,
+      "bytes": 294469
+    },
+    "explain-axis-lesson": {
+      "file": "./assets/audio/voice/explain-axis-lesson.mp3",
+      "title": "北京中轴线 · 发现总结",
+      "duration": 14.199,
+      "bytes": 171279
+    },
+    "term-axis-0": {
+      "file": "./assets/audio/voice/term-axis-0.mp3",
+      "title": "中轴线",
+      "duration": 7.595,
+      "bytes": 91949
+    },
+    "term-axis-1": {
+      "file": "./assets/audio/voice/term-axis-1.mp3",
+      "title": "遗产构成要素",
+      "duration": 7.925,
+      "bytes": 96033
+    },
+    "term-axis-2": {
+      "file": "./assets/audio/voice/term-axis-2.mp3",
+      "title": "上北下南",
+      "duration": 8.29,
+      "bytes": 100416
+    },
+    "explain-axis-route": {
+      "file": "./assets/audio/voice/explain-axis-route.mp3",
+      "title": "北京中轴线 · 实验总结",
+      "duration": 11.772,
+      "bytes": 142126
+    },
+    "stage-axis-route": {
+      "file": "./assets/audio/voice/stage-axis-route.mp3",
+      "title": "北京中轴线 · 动手实验",
+      "duration": 15.495,
+      "bytes": 186952
+    },
+    "fact-axis-route-0": {
+      "file": "./assets/audio/voice/fact-axis-route-0.mp3",
+      "title": "永定门",
+      "duration": 6.323,
+      "bytes": 76903
+    },
+    "stage-axis-lesson": {
+      "file": "./assets/audio/voice/stage-axis-lesson.mp3",
+      "title": "北京中轴线 · 知识讲解",
+      "duration": 64.264,
+      "bytes": 772200
+    },
+    "fact-axis-route-1": {
+      "file": "./assets/audio/voice/fact-axis-route-1.mp3",
+      "title": "天安门",
+      "duration": 5.743,
+      "bytes": 69693
+    },
+    "fact-axis-route-2": {
+      "file": "./assets/audio/voice/fact-axis-route-2.mp3",
+      "title": "故宫",
+      "duration": 5.725,
+      "bytes": 69690
+    },
+    "fact-axis-route-3": {
+      "file": "./assets/audio/voice/fact-axis-route-3.mp3",
+      "title": "景山",
+      "duration": 7.242,
+      "bytes": 87871
+    },
+    "fact-axis-route-4": {
+      "file": "./assets/audio/voice/fact-axis-route-4.mp3",
+      "title": "钟鼓楼",
+      "duration": 7.443,
+      "bytes": 90068
+    },
+    "explain-axis-challenge": {
+      "file": "./assets/audio/voice/explain-axis-challenge.mp3",
+      "title": "北京中轴线 · 挑战解析",
+      "duration": 14.71,
+      "bytes": 177548
+    },
+    "hint-axis-challenge-0": {
+      "file": "./assets/audio/voice/hint-axis-challenge-0.mp3",
+      "title": "提示 1",
+      "duration": 4.313,
+      "bytes": 52764
+    },
+    "hint-axis-challenge-1": {
+      "file": "./assets/audio/voice/hint-axis-challenge-1.mp3",
+      "title": "提示 2",
+      "duration": 5.145,
+      "bytes": 62482
+    },
+    "hint-axis-challenge-2": {
+      "file": "./assets/audio/voice/hint-axis-challenge-2.mp3",
+      "title": "提示 3",
+      "duration": 6.253,
+      "bytes": 75961
+    },
+    "stage-axis-challenge": {
+      "file": "./assets/audio/voice/stage-axis-challenge.mp3",
+      "title": "北京中轴线 · 进阶挑战",
+      "duration": 34.958,
+      "bytes": 420487
+    },
+    "talk-wall": {
+      "file": "./assets/audio/voice/talk-wall.mp3",
+      "title": "长城 · 讲给家人听",
+      "duration": 5.26,
+      "bytes": 64066
+    },
+    "intro-wall": {
+      "file": "./assets/audio/voice/intro-wall.mp3",
+      "title": "长城 · 开场",
+      "duration": 27.156,
+      "bytes": 326745
+    },
+    "map-wall": {
+      "file": "./assets/audio/voice/map-wall.mp3",
+      "title": "长城 · 下一站",
+      "duration": 19.557,
+      "bytes": 235528
+    },
+    "reward-wall": {
+      "file": "./assets/audio/voice/reward-wall.mp3",
+      "title": "长城 · 知识卡",
+      "duration": 19.553,
+      "bytes": 235528
+    },
+    "term-wall-0": {
+      "file": "./assets/audio/voice/term-wall-0.mp3",
+      "title": "防御体系",
+      "duration": 7.124,
+      "bytes": 86310
+    },
+    "explain-wall-lesson": {
+      "file": "./assets/audio/voice/explain-wall-lesson.mp3",
+      "title": "长城 · 发现总结",
+      "duration": 13.932,
+      "bytes": 168135
+    },
+    "term-wall-1": {
+      "file": "./assets/audio/voice/term-wall-1.mp3",
+      "title": "关隘",
+      "duration": 6.777,
+      "bytes": 82229
+    },
+    "term-wall-2": {
+      "file": "./assets/audio/voice/term-wall-2.mp3",
+      "title": "烽火台",
+      "duration": 7.478,
+      "bytes": 90695
+    },
+    "stage-wall-match": {
+      "file": "./assets/audio/voice/stage-wall-match.mp3",
+      "title": "长城 · 动手实验",
+      "duration": 17.688,
+      "bytes": 213275
+    },
+    "explain-wall-match": {
+      "file": "./assets/audio/voice/explain-wall-match.mp3",
+      "title": "长城 · 实验总结",
+      "duration": 14.682,
+      "bytes": 177226
+    },
+    "fact-wall-match-message": {
+      "file": "./assets/audio/voice/fact-wall-match-message.mp3",
+      "title": "烽火台",
+      "duration": 8.934,
+      "bytes": 107936
+    },
+    "stage-wall-lesson": {
+      "file": "./assets/audio/voice/stage-wall-lesson.mp3",
+      "title": "长城 · 知识讲解",
+      "duration": 64.529,
+      "bytes": 775325
+    },
+    "fact-wall-match-pass": {
+      "file": "./assets/audio/voice/fact-wall-match-pass.mp3",
+      "title": "关隘",
+      "duration": 6.19,
+      "bytes": 75019
+    },
+    "fact-wall-match-guard": {
+      "file": "./assets/audio/voice/fact-wall-match-guard.mp3",
+      "title": "敌楼",
+      "duration": 7.577,
+      "bytes": 91946
+    },
+    "hint-wall-challenge-0": {
+      "file": "./assets/audio/voice/hint-wall-challenge-0.mp3",
+      "title": "提示 1",
+      "duration": 6.95,
+      "bytes": 84425
+    },
+    "hint-wall-challenge-1": {
+      "file": "./assets/audio/voice/hint-wall-challenge-1.mp3",
+      "title": "提示 2",
+      "duration": 6.811,
+      "bytes": 82544
+    },
+    "explain-wall-challenge": {
+      "file": "./assets/audio/voice/explain-wall-challenge.mp3",
+      "title": "长城 · 挑战解析",
+      "duration": 11.482,
+      "bytes": 138669
+    },
+    "stage-wall-challenge": {
+      "file": "./assets/audio/voice/stage-wall-challenge.mp3",
+      "title": "长城 · 进阶挑战",
+      "duration": 37.391,
+      "bytes": 449631
+    },
+    "hint-wall-challenge-2": {
+      "file": "./assets/audio/voice/hint-wall-challenge-2.mp3",
+      "title": "提示 3",
+      "duration": 4.71,
+      "bytes": 57466
+    },
+    "talk-temple": {
+      "file": "./assets/audio/voice/talk-temple.mp3",
+      "title": "天坛 · 讲给家人听",
+      "duration": 5.941,
+      "bytes": 72217
+    },
+    "map-temple": {
+      "file": "./assets/audio/voice/map-temple.mp3",
+      "title": "天坛 · 下一站",
+      "duration": 23.029,
+      "bytes": 277219
+    },
+    "intro-temple": {
+      "file": "./assets/audio/voice/intro-temple.mp3",
+      "title": "天坛 · 开场",
+      "duration": 27.233,
+      "bytes": 327685
+    },
+    "reward-temple": {
+      "file": "./assets/audio/voice/reward-temple.mp3",
+      "title": "天坛 · 知识卡",
+      "duration": 22.688,
+      "bytes": 273144
+    },
+    "term-temple-0": {
+      "file": "./assets/audio/voice/term-temple-0.mp3",
+      "title": "三重檐",
+      "duration": 5.44,
+      "bytes": 66245
+    },
+    "explain-temple-lesson": {
+      "file": "./assets/audio/voice/explain-temple-lesson.mp3",
+      "title": "天坛 · 发现总结",
+      "duration": 15.952,
+      "bytes": 192272
+    },
+    "term-temple-1": {
+      "file": "./assets/audio/voice/term-temple-1.mp3",
+      "title": "十二时辰",
+      "duration": 7.119,
+      "bytes": 86310
+    },
+    "term-temple-2": {
+      "file": "./assets/audio/voice/term-temple-2.mp3",
+      "title": "风调雨顺",
+      "duration": 5.602,
+      "bytes": 68128
+    },
+    "fact-temple-counter-center": {
+      "file": "./assets/audio/voice/fact-temple-counter-center.mp3",
+      "title": "中央大柱",
+      "duration": 3.658,
+      "bytes": 44932
+    },
+    "stage-temple-counter": {
+      "file": "./assets/audio/voice/stage-temple-counter.mp3",
+      "title": "天坛 · 动手实验",
+      "duration": 17.399,
+      "bytes": 209827
+    },
+    "explain-temple-counter": {
+      "file": "./assets/audio/voice/explain-temple-counter.mp3",
+      "title": "天坛 · 实验总结",
+      "duration": 12.55,
+      "bytes": 151521
+    },
+    "fact-temple-counter-inner": {
+      "file": "./assets/audio/voice/fact-temple-counter-inner.mp3",
+      "title": "内圈柱",
+      "duration": 4.107,
+      "bytes": 50258
+    },
+    "stage-temple-lesson": {
+      "file": "./assets/audio/voice/stage-temple-lesson.mp3",
+      "title": "天坛 · 知识讲解",
+      "duration": 64.968,
+      "bytes": 780654
+    },
+    "fact-temple-counter-outer": {
+      "file": "./assets/audio/voice/fact-temple-counter-outer.mp3",
+      "title": "外圈柱",
+      "duration": 4.511,
+      "bytes": 54960
+    },
+    "hint-temple-challenge-0": {
+      "file": "./assets/audio/voice/hint-temple-challenge-0.mp3",
+      "title": "提示 1",
+      "duration": 6.02,
+      "bytes": 73140
+    },
+    "hint-temple-challenge-1": {
+      "file": "./assets/audio/voice/hint-temple-challenge-1.mp3",
+      "title": "提示 2",
+      "duration": 5.957,
+      "bytes": 72513
+    },
+    "explain-temple-challenge": {
+      "file": "./assets/audio/voice/explain-temple-challenge.mp3",
+      "title": "天坛 · 挑战解析",
+      "duration": 15.279,
+      "bytes": 184122
+    },
+    "stage-temple-challenge": {
+      "file": "./assets/audio/voice/stage-temple-challenge.mp3",
+      "title": "天坛 · 进阶挑战",
+      "duration": 35.21,
+      "bytes": 423299
+    },
+    "hint-temple-challenge-2": {
+      "file": "./assets/audio/voice/hint-temple-challenge-2.mp3",
+      "title": "提示 3",
+      "duration": 7.809,
+      "bytes": 94456
+    },
+    "talk-hutong": {
+      "file": "./assets/audio/voice/talk-hutong.mp3",
+      "title": "胡同与四合院 · 讲给家人听",
+      "duration": 3.716,
+      "bytes": 45584
+    },
+    "intro-hutong": {
+      "file": "./assets/audio/voice/intro-hutong.mp3",
+      "title": "胡同与四合院 · 开场",
+      "duration": 28.433,
+      "bytes": 342117
+    },
+    "map-hutong": {
+      "file": "./assets/audio/voice/map-hutong.mp3",
+      "title": "胡同与四合院 · 下一站",
+      "duration": 24.422,
+      "bytes": 293845
+    },
+    "reward-hutong": {
+      "file": "./assets/audio/voice/reward-hutong.mp3",
+      "title": "胡同与四合院 · 知识卡",
+      "duration": 23.245,
+      "bytes": 279739
+    },
+    "term-hutong-0": {
+      "file": "./assets/audio/voice/term-hutong-0.mp3",
+      "title": "庭院",
+      "duration": 6.228,
+      "bytes": 75646
+    },
+    "explain-hutong-lesson": {
+      "file": "./assets/audio/voice/explain-hutong-lesson.mp3",
+      "title": "胡同与四合院 · 发现总结",
+      "duration": 12.713,
+      "bytes": 153414
+    },
+    "term-hutong-1": {
+      "file": "./assets/audio/voice/term-hutong-1.mp3",
+      "title": "正房",
+      "duration": 5.499,
+      "bytes": 66869
+    },
+    "term-hutong-2": {
+      "file": "./assets/audio/voice/term-hutong-2.mp3",
+      "title": "倒座房",
+      "duration": 9.085,
+      "bytes": 109817
+    },
+    "explain-hutong-courtyard": {
+      "file": "./assets/audio/voice/explain-hutong-courtyard.mp3",
+      "title": "胡同与四合院 · 实验总结",
+      "duration": 13.885,
+      "bytes": 167520
+    },
+    "stage-hutong-courtyard": {
+      "file": "./assets/audio/voice/stage-hutong-courtyard.mp3",
+      "title": "胡同与四合院 · 动手实验",
+      "duration": 15.924,
+      "bytes": 191971
+    },
+    "fact-hutong-court-main": {
+      "file": "./assets/audio/voice/fact-hutong-court-main.mp3",
+      "title": "正房",
+      "duration": 6.816,
+      "bytes": 82542
+    },
+    "fact-hutong-court-east": {
+      "file": "./assets/audio/voice/fact-hutong-court-east.mp3",
+      "title": "东厢房",
+      "duration": 4.801,
+      "bytes": 58408
+    },
+    "fact-hutong-court-west": {
+      "file": "./assets/audio/voice/fact-hutong-court-west.mp3",
+      "title": "西厢房",
+      "duration": 4.871,
+      "bytes": 59348
+    },
+    "stage-hutong-lesson": {
+      "file": "./assets/audio/voice/stage-hutong-lesson.mp3",
+      "title": "胡同与四合院 · 知识讲解",
+      "duration": 67.251,
+      "bytes": 807938
+    },
+    "fact-hutong-court-south": {
+      "file": "./assets/audio/voice/fact-hutong-court-south.mp3",
+      "title": "倒座房",
+      "duration": 5.487,
+      "bytes": 66872
+    },
+    "hint-hutong-challenge-0": {
+      "file": "./assets/audio/voice/hint-hutong-challenge-0.mp3",
+      "title": "提示 1",
+      "duration": 7.193,
+      "bytes": 87246
+    },
+    "hint-hutong-challenge-1": {
+      "file": "./assets/audio/voice/hint-hutong-challenge-1.mp3",
+      "title": "提示 2",
+      "duration": 4.924,
+      "bytes": 59974
+    },
+    "explain-hutong-challenge": {
+      "file": "./assets/audio/voice/explain-hutong-challenge.mp3",
+      "title": "胡同与四合院 · 挑战解析",
+      "duration": 13.642,
+      "bytes": 164699
+    },
+    "hint-hutong-challenge-2": {
+      "file": "./assets/audio/voice/hint-hutong-challenge-2.mp3",
+      "title": "提示 3",
+      "duration": 5.348,
+      "bytes": 64990
+    },
+    "stage-hutong-challenge": {
+      "file": "./assets/audio/voice/stage-hutong-challenge.mp3",
+      "title": "胡同与四合院 · 进阶挑战",
+      "duration": 32.745,
+      "bytes": 393845
+    },
+    "map-swift": {
+      "file": "./assets/audio/voice/map-swift.mp3",
+      "title": "北京雨燕 · 下一站",
+      "duration": 23.899,
+      "bytes": 287570
+    },
+    "talk-swift": {
+      "file": "./assets/audio/voice/talk-swift.mp3",
+      "title": "北京雨燕 · 讲给家人听",
+      "duration": 6.55,
+      "bytes": 79432
+    },
+    "intro-swift": {
+      "file": "./assets/audio/voice/intro-swift.mp3",
+      "title": "北京雨燕 · 开场",
+      "duration": 30.119,
+      "bytes": 362173
+    },
+    "reward-swift": {
+      "file": "./assets/audio/voice/reward-swift.mp3",
+      "title": "北京雨燕 · 知识卡",
+      "duration": 23.64,
+      "bytes": 284435
+    },
+    "term-swift-0": {
+      "file": "./assets/audio/voice/term-swift-0.mp3",
+      "title": "夏候鸟",
+      "duration": 8.093,
+      "bytes": 97905
+    },
+    "explain-swift-lesson": {
+      "file": "./assets/audio/voice/explain-swift-lesson.mp3",
+      "title": "北京雨燕 · 发现总结",
+      "duration": 16.811,
+      "bytes": 202623
+    },
+    "term-swift-1": {
+      "file": "./assets/audio/voice/term-swift-1.mp3",
+      "title": "迁徙",
+      "duration": 6.741,
+      "bytes": 81915
+    },
+    "term-swift-2": {
+      "file": "./assets/audio/voice/term-swift-2.mp3",
+      "title": "镰刀形翅膀",
+      "duration": 7.303,
+      "bytes": 88507
+    },
+    "stage-swift-migration": {
+      "file": "./assets/audio/voice/stage-swift-migration.mp3",
+      "title": "北京雨燕 · 动手实验",
+      "duration": 17.429,
+      "bytes": 210146
+    },
+    "explain-swift-migration": {
+      "file": "./assets/audio/voice/explain-swift-migration.mp3",
+      "title": "北京雨燕 · 实验总结",
+      "duration": 14.036,
+      "bytes": 169395
+    },
+    "fact-swift-route-0": {
+      "file": "./assets/audio/voice/fact-swift-route-0.mp3",
+      "title": "北京",
+      "duration": 8.267,
+      "bytes": 100096
+    },
+    "stage-swift-lesson": {
+      "file": "./assets/audio/voice/stage-swift-lesson.mp3",
+      "title": "北京雨燕 · 知识讲解",
+      "duration": 69.999,
+      "bytes": 840846
+    },
+    "fact-swift-route-1": {
+      "file": "./assets/audio/voice/fact-swift-route-1.mp3",
+      "title": "中亚",
+      "duration": 9.967,
+      "bytes": 120472
+    },
+    "fact-swift-route-2": {
+      "file": "./assets/audio/voice/fact-swift-route-2.mp3",
+      "title": "阿拉伯半岛",
+      "duration": 9.076,
+      "bytes": 109823
+    },
+    "fact-swift-route-3": {
+      "file": "./assets/audio/voice/fact-swift-route-3.mp3",
+      "title": "非洲南部",
+      "duration": 9.805,
+      "bytes": 118597
+    },
+    "hint-swift-challenge-0": {
+      "file": "./assets/audio/voice/hint-swift-challenge-0.mp3",
+      "title": "提示 1",
+      "duration": 4.871,
+      "bytes": 59347
+    },
+    "hint-swift-challenge-1": {
+      "file": "./assets/audio/voice/hint-swift-challenge-1.mp3",
+      "title": "提示 2",
+      "duration": 6.045,
+      "bytes": 73453
+    },
+    "explain-swift-challenge": {
+      "file": "./assets/audio/voice/explain-swift-challenge.mp3",
+      "title": "北京雨燕 · 挑战解析",
+      "duration": 15.65,
+      "bytes": 188830
+    },
+    "hint-swift-challenge-2": {
+      "file": "./assets/audio/voice/hint-swift-challenge-2.mp3",
+      "title": "提示 3",
+      "duration": 6.091,
+      "bytes": 74080
+    },
+    "quiz-tip-0": {
+      "file": "./assets/audio/voice/quiz-tip-0.mp3",
+      "title": "彩蛋解析",
+      "duration": 2.347,
+      "bytes": 28945
+    },
+    "quiz-0": {
+      "file": "./assets/audio/voice/quiz-0.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.908,
+      "bytes": 95714
+    },
+    "stage-swift-challenge": {
+      "file": "./assets/audio/voice/stage-swift-challenge.mp3",
+      "title": "北京雨燕 · 进阶挑战",
+      "duration": 38.819,
+      "bytes": 466877
+    },
+    "quiz-1": {
+      "file": "./assets/audio/voice/quiz-1.mp3",
+      "title": "彩蛋问答",
+      "duration": 8.303,
+      "bytes": 100416
+    },
+    "quiz-tip-1": {
+      "file": "./assets/audio/voice/quiz-tip-1.mp3",
+      "title": "彩蛋解析",
+      "duration": 4.971,
+      "bytes": 60605
+    },
+    "quiz-tip-2": {
+      "file": "./assets/audio/voice/quiz-tip-2.mp3",
+      "title": "彩蛋解析",
+      "duration": 4.169,
+      "bytes": 50888
+    },
+    "quiz-2": {
+      "file": "./assets/audio/voice/quiz-2.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.41,
+      "bytes": 89758
+    },
+    "quiz-tip-3": {
+      "file": "./assets/audio/voice/quiz-tip-3.mp3",
+      "title": "彩蛋解析",
+      "duration": 3.054,
+      "bytes": 37408
+    },
+    "quiz-3": {
+      "file": "./assets/audio/voice/quiz-3.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.293,
+      "bytes": 88504
+    },
+    "quiz-tip-4": {
+      "file": "./assets/audio/voice/quiz-tip-4.mp3",
+      "title": "彩蛋解析",
+      "duration": 4.054,
+      "bytes": 49634
+    },
+    "quiz-4": {
+      "file": "./assets/audio/voice/quiz-4.mp3",
+      "title": "彩蛋问答",
+      "duration": 8.989,
+      "bytes": 108879
+    },
+    "quiz-tip-5": {
+      "file": "./assets/audio/voice/quiz-tip-5.mp3",
+      "title": "彩蛋解析",
+      "duration": 4.908,
+      "bytes": 59665
+    },
+    "quiz-5": {
+      "file": "./assets/audio/voice/quiz-5.mp3",
+      "title": "彩蛋问答",
+      "duration": 10.579,
+      "bytes": 127688
+    },
+    "quiz-tip-6": {
+      "file": "./assets/audio/voice/quiz-tip-6.mp3",
+      "title": "彩蛋解析",
+      "duration": 3.16,
+      "bytes": 38662
+    },
+    "quiz-6": {
+      "file": "./assets/audio/voice/quiz-6.mp3",
+      "title": "彩蛋问答",
+      "duration": 8.232,
+      "bytes": 99789
+    },
+    "quiz-7": {
+      "file": "./assets/audio/voice/quiz-7.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.925,
+      "bytes": 96027
+    },
+    "quiz-tip-7": {
+      "file": "./assets/audio/voice/quiz-tip-7.mp3",
+      "title": "彩蛋解析",
+      "duration": 4.1,
+      "bytes": 49947
+    },
+    "quiz-8": {
+      "file": "./assets/audio/voice/quiz-8.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.896,
+      "bytes": 95714
+    },
+    "quiz-tip-8": {
+      "file": "./assets/audio/voice/quiz-tip-8.mp3",
+      "title": "彩蛋解析",
+      "duration": 5.284,
+      "bytes": 64367
+    },
+    "quiz-tip-9": {
+      "file": "./assets/audio/voice/quiz-tip-9.mp3",
+      "title": "彩蛋解析",
+      "duration": 3.768,
+      "bytes": 46186
+    },
+    "quiz-9": {
+      "file": "./assets/audio/voice/quiz-9.mp3",
+      "title": "彩蛋问答",
+      "duration": 10.473,
+      "bytes": 126434
+    },
+    "quiz-tip-10": {
+      "file": "./assets/audio/voice/quiz-tip-10.mp3",
+      "title": "彩蛋解析",
+      "duration": 6.955,
+      "bytes": 84429
+    },
+    "quiz-10": {
+      "file": "./assets/audio/voice/quiz-10.mp3",
+      "title": "彩蛋问答",
+      "duration": 8.356,
+      "bytes": 101043
+    },
+    "quiz-11": {
+      "file": "./assets/audio/voice/quiz-11.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.482,
+      "bytes": 90698
+    },
+    "quiz-tip-11": {
+      "file": "./assets/audio/voice/quiz-tip-11.mp3",
+      "title": "彩蛋解析",
+      "duration": 6.414,
+      "bytes": 77846
+    },
+    "quiz-tip-12": {
+      "file": "./assets/audio/voice/quiz-tip-12.mp3",
+      "title": "彩蛋解析",
+      "duration": 3.257,
+      "bytes": 39916
+    },
+    "quiz-12": {
+      "file": "./assets/audio/voice/quiz-12.mp3",
+      "title": "彩蛋问答",
+      "duration": 6.731,
+      "bytes": 81608
+    },
+    "quiz-13": {
+      "file": "./assets/audio/voice/quiz-13.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.937,
+      "bytes": 96027
+    },
+    "quiz-tip-13": {
+      "file": "./assets/audio/voice/quiz-tip-13.mp3",
+      "title": "彩蛋解析",
+      "duration": 3.256,
+      "bytes": 39916
+    },
+    "quiz-tip-14": {
+      "file": "./assets/audio/voice/quiz-tip-14.mp3",
+      "title": "彩蛋解析",
+      "duration": 2.66,
+      "bytes": 32706
+    },
+    "quiz-14": {
+      "file": "./assets/audio/voice/quiz-14.mp3",
+      "title": "彩蛋问答",
+      "duration": 7.978,
+      "bytes": 96654
+    },
+    "quiz-tip-15": {
+      "file": "./assets/audio/voice/quiz-tip-15.mp3",
+      "title": "彩蛋解析",
+      "duration": 4.588,
+      "bytes": 55903
+    },
+    "quiz-15": {
+      "file": "./assets/audio/voice/quiz-15.mp3",
+      "title": "彩蛋问答",
+      "duration": 8.269,
+      "bytes": 100102
+    },
+    "quiz-16": {
+      "file": "./assets/audio/voice/quiz-16.mp3",
+      "title": "彩蛋问答",
+      "duration": 6.701,
+      "bytes": 81294
+    },
+    "quiz-tip-16": {
+      "file": "./assets/audio/voice/quiz-tip-16.mp3",
+      "title": "彩蛋解析",
+      "duration": 4.209,
+      "bytes": 51515
+    },
+    "quiz-tip-17": {
+      "file": "./assets/audio/voice/quiz-tip-17.mp3",
+      "title": "彩蛋解析",
+      "duration": 3.286,
+      "bytes": 40230
+    },
+    "quiz-17": {
+      "file": "./assets/audio/voice/quiz-17.mp3",
+      "title": "彩蛋问答",
+      "duration": 5.418,
+      "bytes": 65934
+    },
+    "quiz-18": {
+      "file": "./assets/audio/voice/quiz-18.mp3",
+      "title": "彩蛋问答",
+      "duration": 4.58,
+      "bytes": 55903
+    },
+    "quiz-tip-18": {
+      "file": "./assets/audio/voice/quiz-tip-18.mp3",
+      "title": "彩蛋解析",
+      "duration": 6.728,
+      "bytes": 81608
+    },
+    "quiz-tip-19": {
+      "file": "./assets/audio/voice/quiz-tip-19.mp3",
+      "title": "彩蛋解析",
+      "duration": 5.782,
+      "bytes": 70323
+    },
+    "quiz-19": {
+      "file": "./assets/audio/voice/quiz-19.mp3",
+      "title": "彩蛋问答",
+      "duration": 12.373,
+      "bytes": 149317
+    }
+  },
+  "ambience": {
+    "menu": {
+      "file": "./assets/audio/ambience/menu.mp3",
+      "duration": 46.452,
+      "bytes": 744498
+    },
+    "palace": {
+      "file": "./assets/audio/ambience/palace.mp3",
+      "duration": 48.0,
+      "bytes": 769159
+    },
+    "axis": {
+      "file": "./assets/audio/ambience/axis.mp3",
+      "duration": 42.353,
+      "bytes": 678878
+    },
+    "wall": {
+      "file": "./assets/audio/ambience/wall.mp3",
+      "duration": 51.429,
+      "bytes": 823910
+    },
+    "temple": {
+      "file": "./assets/audio/ambience/temple.mp3",
+      "duration": 53.333,
+      "bytes": 854423
+    },
+    "hutong": {
+      "file": "./assets/audio/ambience/hutong.mp3",
+      "duration": 40.0,
+      "bytes": 641264
+    },
+    "swift": {
+      "file": "./assets/audio/ambience/swift.mp3",
+      "duration": 43.636,
+      "bytes": 699359
+    }
+  },
+  "sfx": {
+    "tap": {
+      "file": "./assets/audio/sfx/tap.mp3",
+      "duration": 0.13,
+      "bytes": 3043
+    },
+    "correct": {
+      "file": "./assets/audio/sfx/correct.mp3",
+      "duration": 1.58,
+      "bytes": 26453
+    },
+    "retry": {
+      "file": "./assets/audio/sfx/retry.mp3",
+      "duration": 1.16,
+      "bytes": 19764
+    },
+    "stamp": {
+      "file": "./assets/audio/sfx/stamp.mp3",
+      "duration": 1.86,
+      "bytes": 31049
+    },
+    "finish": {
+      "file": "./assets/audio/sfx/finish.mp3",
+      "duration": 2.64,
+      "bytes": 43588
+    },
+    "term": {
+      "file": "./assets/audio/sfx/term.mp3",
+      "duration": 0.94,
+      "bytes": 16001
+    },
+    "step": {
+      "file": "./assets/audio/sfx/step.mp3",
+      "duration": 0.5,
+      "bytes": 9314
+    }
+  },
+  "all": [
+    "./assets/audio/voice/talk-palace.mp3",
+    "./assets/audio/voice/map-palace.mp3",
+    "./assets/audio/voice/reward-palace.mp3",
+    "./assets/audio/voice/intro-palace.mp3",
+    "./assets/audio/voice/term-palace-0.mp3",
+    "./assets/audio/voice/term-palace-1.mp3",
+    "./assets/audio/voice/explain-palace-lesson.mp3",
+    "./assets/audio/voice/term-palace-2.mp3",
+    "./assets/audio/voice/explain-palace-route.mp3",
+    "./assets/audio/voice/stage-palace-route.mp3",
+    "./assets/audio/voice/stage-palace-lesson.mp3",
+    "./assets/audio/voice/fact-palace-route-0.mp3",
+    "./assets/audio/voice/fact-palace-route-1.mp3",
+    "./assets/audio/voice/fact-palace-route-2.mp3",
+    "./assets/audio/voice/hint-palace-symmetry-0.mp3",
+    "./assets/audio/voice/explain-palace-symmetry.mp3",
+    "./assets/audio/voice/hint-palace-symmetry-1.mp3",
+    "./assets/audio/voice/hint-palace-symmetry-2.mp3",
+    "./assets/audio/voice/stage-palace-symmetry.mp3",
+    "./assets/audio/voice/map-axis.mp3",
+    "./assets/audio/voice/intro-axis.mp3",
+    "./assets/audio/voice/talk-axis.mp3",
+    "./assets/audio/voice/reward-axis.mp3",
+    "./assets/audio/voice/explain-axis-lesson.mp3",
+    "./assets/audio/voice/term-axis-0.mp3",
+    "./assets/audio/voice/term-axis-1.mp3",
+    "./assets/audio/voice/term-axis-2.mp3",
+    "./assets/audio/voice/explain-axis-route.mp3",
+    "./assets/audio/voice/stage-axis-route.mp3",
+    "./assets/audio/voice/fact-axis-route-0.mp3",
+    "./assets/audio/voice/stage-axis-lesson.mp3",
+    "./assets/audio/voice/fact-axis-route-1.mp3",
+    "./assets/audio/voice/fact-axis-route-2.mp3",
+    "./assets/audio/voice/fact-axis-route-3.mp3",
+    "./assets/audio/voice/fact-axis-route-4.mp3",
+    "./assets/audio/voice/explain-axis-challenge.mp3",
+    "./assets/audio/voice/hint-axis-challenge-0.mp3",
+    "./assets/audio/voice/hint-axis-challenge-1.mp3",
+    "./assets/audio/voice/hint-axis-challenge-2.mp3",
+    "./assets/audio/voice/stage-axis-challenge.mp3",
+    "./assets/audio/voice/talk-wall.mp3",
+    "./assets/audio/voice/intro-wall.mp3",
+    "./assets/audio/voice/map-wall.mp3",
+    "./assets/audio/voice/reward-wall.mp3",
+    "./assets/audio/voice/term-wall-0.mp3",
+    "./assets/audio/voice/explain-wall-lesson.mp3",
+    "./assets/audio/voice/term-wall-1.mp3",
+    "./assets/audio/voice/term-wall-2.mp3",
+    "./assets/audio/voice/stage-wall-match.mp3",
+    "./assets/audio/voice/explain-wall-match.mp3",
+    "./assets/audio/voice/fact-wall-match-message.mp3",
+    "./assets/audio/voice/stage-wall-lesson.mp3",
+    "./assets/audio/voice/fact-wall-match-pass.mp3",
+    "./assets/audio/voice/fact-wall-match-guard.mp3",
+    "./assets/audio/voice/hint-wall-challenge-0.mp3",
+    "./assets/audio/voice/hint-wall-challenge-1.mp3",
+    "./assets/audio/voice/explain-wall-challenge.mp3",
+    "./assets/audio/voice/stage-wall-challenge.mp3",
+    "./assets/audio/voice/hint-wall-challenge-2.mp3",
+    "./assets/audio/voice/talk-temple.mp3",
+    "./assets/audio/voice/map-temple.mp3",
+    "./assets/audio/voice/intro-temple.mp3",
+    "./assets/audio/voice/reward-temple.mp3",
+    "./assets/audio/voice/term-temple-0.mp3",
+    "./assets/audio/voice/explain-temple-lesson.mp3",
+    "./assets/audio/voice/term-temple-1.mp3",
+    "./assets/audio/voice/term-temple-2.mp3",
+    "./assets/audio/voice/fact-temple-counter-center.mp3",
+    "./assets/audio/voice/stage-temple-counter.mp3",
+    "./assets/audio/voice/explain-temple-counter.mp3",
+    "./assets/audio/voice/fact-temple-counter-inner.mp3",
+    "./assets/audio/voice/stage-temple-lesson.mp3",
+    "./assets/audio/voice/fact-temple-counter-outer.mp3",
+    "./assets/audio/voice/hint-temple-challenge-0.mp3",
+    "./assets/audio/voice/hint-temple-challenge-1.mp3",
+    "./assets/audio/voice/explain-temple-challenge.mp3",
+    "./assets/audio/voice/stage-temple-challenge.mp3",
+    "./assets/audio/voice/hint-temple-challenge-2.mp3",
+    "./assets/audio/voice/talk-hutong.mp3",
+    "./assets/audio/voice/intro-hutong.mp3",
+    "./assets/audio/voice/map-hutong.mp3",
+    "./assets/audio/voice/reward-hutong.mp3",
+    "./assets/audio/voice/term-hutong-0.mp3",
+    "./assets/audio/voice/explain-hutong-lesson.mp3",
+    "./assets/audio/voice/term-hutong-1.mp3",
+    "./assets/audio/voice/term-hutong-2.mp3",
+    "./assets/audio/voice/explain-hutong-courtyard.mp3",
+    "./assets/audio/voice/stage-hutong-courtyard.mp3",
+    "./assets/audio/voice/fact-hutong-court-main.mp3",
+    "./assets/audio/voice/fact-hutong-court-east.mp3",
+    "./assets/audio/voice/fact-hutong-court-west.mp3",
+    "./assets/audio/voice/stage-hutong-lesson.mp3",
+    "./assets/audio/voice/fact-hutong-court-south.mp3",
+    "./assets/audio/voice/hint-hutong-challenge-0.mp3",
+    "./assets/audio/voice/hint-hutong-challenge-1.mp3",
+    "./assets/audio/voice/explain-hutong-challenge.mp3",
+    "./assets/audio/voice/hint-hutong-challenge-2.mp3",
+    "./assets/audio/voice/stage-hutong-challenge.mp3",
+    "./assets/audio/voice/map-swift.mp3",
+    "./assets/audio/voice/talk-swift.mp3",
+    "./assets/audio/voice/intro-swift.mp3",
+    "./assets/audio/voice/reward-swift.mp3",
+    "./assets/audio/voice/term-swift-0.mp3",
+    "./assets/audio/voice/explain-swift-lesson.mp3",
+    "./assets/audio/voice/term-swift-1.mp3",
+    "./assets/audio/voice/term-swift-2.mp3",
+    "./assets/audio/voice/stage-swift-migration.mp3",
+    "./assets/audio/voice/explain-swift-migration.mp3",
+    "./assets/audio/voice/fact-swift-route-0.mp3",
+    "./assets/audio/voice/stage-swift-lesson.mp3",
+    "./assets/audio/voice/fact-swift-route-1.mp3",
+    "./assets/audio/voice/fact-swift-route-2.mp3",
+    "./assets/audio/voice/fact-swift-route-3.mp3",
+    "./assets/audio/voice/hint-swift-challenge-0.mp3",
+    "./assets/audio/voice/hint-swift-challenge-1.mp3",
+    "./assets/audio/voice/explain-swift-challenge.mp3",
+    "./assets/audio/voice/hint-swift-challenge-2.mp3",
+    "./assets/audio/voice/quiz-tip-0.mp3",
+    "./assets/audio/voice/quiz-0.mp3",
+    "./assets/audio/voice/stage-swift-challenge.mp3",
+    "./assets/audio/voice/quiz-1.mp3",
+    "./assets/audio/voice/quiz-tip-1.mp3",
+    "./assets/audio/voice/quiz-tip-2.mp3",
+    "./assets/audio/voice/quiz-2.mp3",
+    "./assets/audio/voice/quiz-tip-3.mp3",
+    "./assets/audio/voice/quiz-3.mp3",
+    "./assets/audio/voice/quiz-tip-4.mp3",
+    "./assets/audio/voice/quiz-4.mp3",
+    "./assets/audio/voice/quiz-tip-5.mp3",
+    "./assets/audio/voice/quiz-5.mp3",
+    "./assets/audio/voice/quiz-tip-6.mp3",
+    "./assets/audio/voice/quiz-6.mp3",
+    "./assets/audio/voice/quiz-7.mp3",
+    "./assets/audio/voice/quiz-tip-7.mp3",
+    "./assets/audio/voice/quiz-8.mp3",
+    "./assets/audio/voice/quiz-tip-8.mp3",
+    "./assets/audio/voice/quiz-tip-9.mp3",
+    "./assets/audio/voice/quiz-9.mp3",
+    "./assets/audio/voice/quiz-tip-10.mp3",
+    "./assets/audio/voice/quiz-10.mp3",
+    "./assets/audio/voice/quiz-11.mp3",
+    "./assets/audio/voice/quiz-tip-11.mp3",
+    "./assets/audio/voice/quiz-tip-12.mp3",
+    "./assets/audio/voice/quiz-12.mp3",
+    "./assets/audio/voice/quiz-13.mp3",
+    "./assets/audio/voice/quiz-tip-13.mp3",
+    "./assets/audio/voice/quiz-tip-14.mp3",
+    "./assets/audio/voice/quiz-14.mp3",
+    "./assets/audio/voice/quiz-tip-15.mp3",
+    "./assets/audio/voice/quiz-15.mp3",
+    "./assets/audio/voice/quiz-16.mp3",
+    "./assets/audio/voice/quiz-tip-16.mp3",
+    "./assets/audio/voice/quiz-tip-17.mp3",
+    "./assets/audio/voice/quiz-17.mp3",
+    "./assets/audio/voice/quiz-18.mp3",
+    "./assets/audio/voice/quiz-tip-18.mp3",
+    "./assets/audio/voice/quiz-tip-19.mp3",
+    "./assets/audio/voice/quiz-19.mp3",
+    "./assets/audio/ambience/menu.mp3",
+    "./assets/audio/ambience/palace.mp3",
+    "./assets/audio/ambience/axis.mp3",
+    "./assets/audio/ambience/wall.mp3",
+    "./assets/audio/ambience/temple.mp3",
+    "./assets/audio/ambience/hutong.mp3",
+    "./assets/audio/ambience/swift.mp3",
+    "./assets/audio/sfx/tap.mp3",
+    "./assets/audio/sfx/correct.mp3",
+    "./assets/audio/sfx/retry.mp3",
+    "./assets/audio/sfx/stamp.mp3",
+    "./assets/audio/sfx/finish.mp3",
+    "./assets/audio/sfx/term.mp3",
+    "./assets/audio/sfx/step.mp3"
+  ]
+}

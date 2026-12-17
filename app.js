@@ -12,6 +12,11 @@
   const toastEl = document.getElementById("toast");
   const liveEl = document.getElementById("sr-live");
   const confettiCanvas = document.getElementById("confetti-canvas");
+  const audioDock = document.getElementById("audio-dock");
+  const audioDockToggle = document.getElementById("audio-dock-toggle");
+  const audioDockIcon = document.getElementById("audio-dock-icon");
+  const audioDockTitle = document.getElementById("audio-dock-title");
+  const audioDockProgress = document.getElementById("audio-dock-progress");
 
   function freshLevel() {
     return {
@@ -33,6 +38,7 @@
       mode: "solo",
       readAloud: true,
       sound: true,
+      music: true,
       reduceMotion: false,
       quizEggs: 0,
       levels: Object.fromEntries(chapters.map((chapter) => [chapter.id, freshLevel()]))
@@ -49,6 +55,7 @@
       mode: raw.mode === "parent" ? "parent" : "solo",
       readAloud: raw.readAloud !== false,
       sound: raw.sound !== false,
+      music: raw.music !== false,
       reduceMotion: Boolean(raw.reduceMotion)
     };
     if (Number(raw.version) !== 2) return profile;
@@ -113,6 +120,15 @@
   };
 
   let audioContext = null;
+  let voiceAudio = null;
+  let ambienceAudio = null;
+  let ambienceNextAudio = null;
+  let voiceState = { mode: null, title: "", key: "" };
+  let ambienceKey = null;
+  let ambienceActive = "a";
+  const ambienceFadeTimers = new WeakMap();
+  let audioUnlocked = false;
+  let narrationSerial = 0;
   let toastTimer = null;
   let speechTimer = null;
   let confettiRaf = null;
@@ -1302,8 +1318,9 @@
     }
     if (kind === "settings") {
       const rows = [
-        { key: "readAloud", title: "自动朗读", desc: "独立模式下自动朗读知识与挑战；手动“朗读”按钮始终可用。" },
-        { key: "sound", title: "提示音效", desc: "答对、盖章和轻触反馈的短音效，默认音量较轻。" },
+        { key: "readAloud", title: "精配旁白", desc: "独立模式下自动播放预生成配音；手动“朗读”和底部配音条始终可用。" },
+        { key: "music", title: "场景音乐与环境音", desc: "六站各有原创音乐和轻环境音，旁白播放时自动压低音量。" },
+        { key: "sound", title: "互动音效", desc: "答对、盖章和轻触反馈的定制短音效，默认音量较轻。" },
         { key: "reduceMotion", title: "减少动效", desc: "关闭漂浮、弹跳和彩纸动画，适合容易分心或感官敏感的孩子。" }
       ];
       return modalShell(
@@ -1314,9 +1331,9 @@
             <button class="toggle-switch ${state[row.key] ? "is-on" : ""}" type="button" role="switch" aria-checked="${state[row.key]}" aria-label="${row.title}" data-action="toggle-setting" data-setting="${row.key}"><span></span><b>${state[row.key] ? "开" : "关"}</b></button>
           </div>`).join("")}
         </div>
-        <div class="voice-status ${speechSupported() ? "is-ok" : "is-warn"}">
-          <span>${window.Art.icon(speechSupported() ? "sound" : "mute")}</span>
-          <p>${speechSupported() ? "这台设备支持中文朗读。实际音色由系统浏览器决定，若没有中文声音，文字和图画仍可完成全部内容。" : "这台设备或浏览器暂时不支持朗读，文字和图画仍可完成全部内容。"}</p>
+        <div class="voice-status is-ok">
+          <span>${window.Art.icon("sound")}</span>
+          <p>本作内置 158 段精配旁白、7 段原创场景音乐和 7 种互动音效；若预生成旁白加载失败，会自动降级到系统中文语音。</p>
         </div>
         <p class="modal-note">${storageAvailable ? "探索进度会自动保存在这台设备。" : "当前浏览器无法使用本地存储，关闭页面后本次进度不会保留。"}</p>`,
         `<button class="secondary-button" type="button" data-action="close-modal">完成</button>`,
@@ -1380,15 +1397,154 @@
     return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   }
 
-  function cleanSpeechText(text) {
-    return String(text || "")
-      .replace(/<[^>]*>/g, " ")
-      .replace(/______/g, "什么")
-      .replace(/\s+/g, " ")
-      .trim();
+  const AMBIENCE_VOLUME = 0.46;
+  const AMBIENCE_DUCKED = 0.13;
+  const SFX_FILES = {
+    tap: "tap.mp3",
+    step: "step.mp3",
+    correct: "correct.mp3",
+    retry: "retry.mp3",
+    stamp: "stamp.mp3",
+    finish: "finish.mp3",
+    term: "term.mp3"
+  };
+
+  function initAudioElements() {
+    voiceAudio = new Audio();
+    voiceAudio.preload = "auto";
+    voiceAudio.addEventListener("timeupdate", updateAudioDockProgress);
+    voiceAudio.addEventListener("play", updateAudioDockButton);
+    voiceAudio.addEventListener("pause", updateAudioDockButton);
+    voiceAudio.addEventListener("ended", () => {
+      if (voiceState.mode === "audio") finishNarration();
+    });
+    ambienceAudio = new Audio();
+    ambienceAudio.preload = "none";
+    ambienceAudio.loop = true;
+    ambienceAudio.volume = 0;
+    ambienceNextAudio = new Audio();
+    ambienceNextAudio.preload = "none";
+    ambienceNextAudio.loop = true;
+    ambienceNextAudio.volume = 0;
   }
 
-  function cancelSpeech() {
+  function updateAudioDockButton() {
+    if (!audioDockToggle || !audioDockIcon) return;
+    let paused = true;
+    if (voiceState.mode === "audio" && voiceAudio) paused = voiceAudio.paused;
+    else if (voiceState.mode === "speech" && speechSupported()) paused = window.speechSynthesis.paused;
+    audioDockIcon.textContent = paused ? "▶" : "Ⅱ";
+    audioDockToggle.setAttribute("aria-label", paused ? "继续配音" : "暂停配音");
+  }
+
+  function updateAudioDockProgress() {
+    if (!audioDockProgress || !voiceAudio) return;
+    const ratio = Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0
+      ? Math.min(1, Math.max(0, voiceAudio.currentTime / voiceAudio.duration))
+      : 0;
+    audioDockProgress.style.width = `${ratio * 100}%`;
+  }
+
+  function showAudioDock(title, mode) {
+    if (!audioDock) return;
+    audioDock.hidden = false;
+    document.body.classList.add("audio-active");
+    if (audioDockTitle) audioDockTitle.textContent = title || `${MASCOT}讲解`;
+    if (audioDockProgress) audioDockProgress.style.width = mode === "speech" ? "100%" : "0%";
+    audioDock.dataset.mode = mode;
+    updateAudioDockButton();
+  }
+
+  function hideAudioDock() {
+    if (!audioDock) return;
+    audioDock.hidden = true;
+    document.body.classList.remove("audio-active");
+    audioDock.dataset.mode = "";
+    if (audioDockProgress) audioDockProgress.style.width = "0%";
+  }
+
+  function fadeAudioPlayer(player, target, duration = 500, done) {
+    if (!player) return;
+    const existing = ambienceFadeTimers.get(player);
+    if (existing) window.clearInterval(existing);
+    const start = player.volume;
+    const steps = Math.max(1, Math.round(duration / 40));
+    let step = 0;
+    const timer = window.setInterval(() => {
+      step += 1;
+      const progress = Math.min(1, step / steps);
+      player.volume = Math.max(0, Math.min(1, start + (target - start) * progress));
+      if (progress >= 1) {
+        window.clearInterval(timer);
+        ambienceFadeTimers.delete(player);
+        if (typeof done === "function") done();
+      }
+    }, 40);
+    ambienceFadeTimers.set(player, timer);
+  }
+
+  function activeAmbiencePlayer() {
+    return ambienceActive === "a" ? ambienceAudio : ambienceNextAudio;
+  }
+
+  function inactiveAmbiencePlayer() {
+    return ambienceActive === "a" ? ambienceNextAudio : ambienceAudio;
+  }
+
+  function ambienceKeyForScreen() {
+    if (["chapter-intro", "task", "reward"].includes(session.screen) && session.chapterId) return session.chapterId;
+    return "menu";
+  }
+
+  function syncAmbience(force = false) {
+    if (!ambienceAudio || !ambienceNextAudio) return;
+    const desired = ambienceKeyForScreen();
+    const active = activeAmbiencePlayer();
+    const inactive = inactiveAmbiencePlayer();
+    if (!state.music || !audioUnlocked) {
+      fadeAudioPlayer(active, 0, 280);
+      fadeAudioPlayer(inactive, 0, 280);
+      return;
+    }
+    if (!force && ambienceKey === desired && !active.paused) {
+      fadeAudioPlayer(active, voiceState.mode ? AMBIENCE_DUCKED : AMBIENCE_VOLUME, 420);
+      return;
+    }
+    ambienceKey = desired;
+    const oldPlayer = active;
+    fadeAudioPlayer(oldPlayer, 0, 420, () => {
+      if (oldPlayer !== activeAmbiencePlayer()) oldPlayer.pause();
+    });
+    ambienceActive = ambienceActive === "a" ? "b" : "a";
+    inactive.pause();
+    inactive.src = `./assets/audio/ambience/${desired}.mp3`;
+    inactive.volume = 0;
+    const promise = inactive.play();
+    if (promise && promise.catch) {
+      promise.catch(() => {
+        audioUnlocked = false;
+      });
+    }
+    fadeAudioPlayer(inactive, voiceState.mode ? AMBIENCE_DUCKED : AMBIENCE_VOLUME, 850);
+  }
+
+  function duckAmbience() {
+    if (state.music && audioUnlocked) fadeAudioPlayer(activeAmbiencePlayer(), AMBIENCE_DUCKED, 260);
+  }
+
+  function restoreAmbience() {
+    if (state.music && audioUnlocked) fadeAudioPlayer(activeAmbiencePlayer(), AMBIENCE_VOLUME, 560);
+    else fadeAudioPlayer(activeAmbiencePlayer(), 0, 240);
+  }
+
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    syncAmbience(true);
+  }
+
+  function haltNarration() {
+    narrationSerial += 1;
     window.clearTimeout(speechTimer);
     if (speechSupported()) {
       try {
@@ -1397,17 +1553,49 @@
         /* Speech is an enhancement; visual content remains complete. */
       }
     }
+    if (voiceAudio) {
+      voiceAudio.onerror = null;
+      voiceAudio.pause();
+      try {
+        voiceAudio.currentTime = 0;
+      } catch (error) {
+        /* Ignore media reset errors in older browsers. */
+      }
+    }
+    voiceState = { mode: null, title: "", key: "" };
   }
 
-  function speakText(text, force = false) {
+  function finishNarration() {
+    haltNarration();
+    hideAudioDock();
+    restoreAmbience();
+  }
+
+  function cancelSpeech() {
+    finishNarration();
+  }
+
+  function cleanSpeechText(text) {
+    return String(text || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/______/g, "什么")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function speakFallback(text, title, force = false) {
     if (!speechSupported()) {
-      if (force) showToast("这台设备暂时没有朗读功能，文字和图画也能完成游戏。");
+      if (force) showToast("配音暂时没有启动，文字和图画也能完成游戏。");
+      finishNarration();
       return false;
     }
-    if (!force && !state.readAloud) return false;
     const clean = cleanSpeechText(text);
     if (!clean) return false;
-    cancelSpeech();
+    haltNarration();
+    const serial = narrationSerial;
+    voiceState = { mode: "speech", title: title || `${MASCOT}讲解`, key: "" };
+    showAudioDock(voiceState.title, "speech");
+    duckAmbience();
     speechTimer = window.setTimeout(() => {
       try {
         const utterance = new SpeechSynthesisUtterance(clean);
@@ -1417,12 +1605,82 @@
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
         const chineseVoice = voices.find((voice) => /^zh[-_]CN/i.test(voice.lang)) || voices.find((voice) => /^zh/i.test(voice.lang));
         if (chineseVoice) utterance.voice = chineseVoice;
+        utterance.onend = () => {
+          if (serial === narrationSerial && voiceState.mode === "speech") finishNarration();
+        };
+        utterance.onerror = () => {
+          if (serial === narrationSerial && voiceState.mode === "speech") finishNarration();
+        };
         window.speechSynthesis.speak(utterance);
+        updateAudioDockButton();
       } catch (error) {
-        if (force) showToast("朗读暂时没有启动，可以继续看文字完成游戏。");
+        if (force) showToast("配音暂时没有启动，可以继续看文字完成游戏。");
+        if (serial === narrationSerial) finishNarration();
       }
     }, 45);
     return true;
+  }
+
+  function speakText(text, force = false) {
+    if (!force && !state.readAloud) return false;
+    return speakFallback(text, `${MASCOT}讲解`, force);
+  }
+
+  function playVoiceClip(key, fallbackText, title, options = {}) {
+    const force = Boolean(options.force);
+    if (!force && (!state.readAloud || state.mode !== "solo")) return false;
+    if (!voiceAudio) {
+      return speakFallback(fallbackText, title, force);
+    }
+    haltNarration();
+    const serial = narrationSerial;
+    voiceState = { mode: "audio", title: title || `${MASCOT}讲解`, key };
+    showAudioDock(voiceState.title, "audio");
+    duckAmbience();
+    let failed = false;
+    const fail = () => {
+      if (failed || serial !== narrationSerial || voiceState.mode !== "audio" || voiceState.key !== key) return;
+      failed = true;
+      if (fallbackText) speakFallback(fallbackText, title, force);
+      else finishNarration();
+    };
+    try {
+      voiceAudio.onerror = fail;
+      voiceAudio.src = `./assets/audio/voice/${key}.mp3`;
+      voiceAudio.volume = 0.96;
+      voiceAudio.currentTime = 0;
+      const promise = voiceAudio.play();
+      if (promise && promise.catch) promise.catch(fail);
+      updateAudioDockButton();
+      return true;
+    } catch (error) {
+      fail();
+      return false;
+    }
+  }
+
+  function toggleNarration() {
+    if (voiceState.mode === "audio" && voiceAudio) {
+      if (voiceAudio.paused) {
+        const promise = voiceAudio.play();
+        if (promise && promise.catch) promise.catch(() => finishNarration());
+      } else {
+        voiceAudio.pause();
+      }
+      updateAudioDockButton();
+      return;
+    }
+    if (voiceState.mode === "speech" && speechSupported()) {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      else window.speechSynthesis.pause();
+      updateAudioDockButton();
+      return;
+    }
+    readCurrent(true);
+  }
+
+  function stopNarration() {
+    finishNarration();
   }
 
   function currentReadText() {
@@ -1448,9 +1706,9 @@
         text += `可以点知识放大镜，听听这些词的解释：${task.terms.map((term) => term.label).join("，")}。`;
       } else if (task.type === "lab") {
         text += `${task.lead} `;
-        if (task.labType === "route") text += `请按顺序选择：${task.order.join("、")}。`;
+        if (task.labType === "route") text += `${task.startClue} 请从卡片中选出下一站。`;
         else if (task.labType === "match") text += "请先选一张任务卡，再选最适合承担任务的设施。";
-        else if (task.labType === "counter") text += `请依次点亮三组大柱：${task.rings.map((ring) => ring.name).join("、")}。`;
+        else if (task.labType === "counter") text += "点一点三组大柱，看看它们分别有多少根、代表什么。";
         else if (task.labType === "courtyard") text += "请先选房屋卡，再选它在院子里的位置。";
       } else {
         text += `${task.helper} `;
@@ -1481,14 +1739,50 @@
     return "";
   }
 
+  function currentNarration() {
+    if (session.screen === "map") {
+      const next = getNextChapter();
+      if (!next) return { key: null, title: "寻宝完成", text: currentReadText() };
+      return { key: `map-${next.id}`, title: `${next.name} · 下一站`, text: currentReadText() };
+    }
+    if (session.screen === "chapter-intro") {
+      const chapter = getChapter();
+      return { key: `intro-${chapter.id}`, title: `${chapter.name} · 开场`, text: currentReadText() };
+    }
+    if (session.screen === "task") {
+      const chapter = getChapter();
+      const task = chapter.tasks[session.step];
+      const answered = getLevel(chapter.id).completedSteps[session.step];
+      if (answered) {
+        return {
+          key: `explain-${task.id}`,
+          title: `${chapter.name} · 发现总结`,
+          text: `${task.success} ${task.explanation}`
+        };
+      }
+      return { key: `stage-${task.id}`, title: `${chapter.name} · ${task.kicker}`, text: currentReadText() };
+    }
+    if (session.screen === "reward") {
+      const chapter = getChapter();
+      return { key: `reward-${chapter.id}`, title: `${chapter.name} · 知识卡`, text: currentReadText() };
+    }
+    if (session.screen === "quiz" && session.quizRound) {
+      const quizIndex = session.quizRound.questions[session.quizRound.index];
+      return { key: `quiz-${quizIndex}`, title: "彩蛋问答", text: currentReadText() };
+    }
+    return { key: null, title: `${MASCOT}讲解`, text: currentReadText() };
+  }
+
   function readCurrent(force = false) {
     const text = currentReadText();
     if (!text) return;
-    if (!state.readAloud && !force) {
-      announce("自动朗读已关闭，可以在设置里打开。");
+    if (!force && (!state.readAloud || state.mode !== "solo")) {
+      if (!state.readAloud) announce("自动配音已关闭，可以在设置里打开。");
       return;
     }
-    speakText(text, force);
+    const narration = currentNarration();
+    if (narration.key) playVoiceClip(narration.key, text, narration.title, { force: true });
+    else speakText(text, true);
   }
 
   function scheduleAutoRead() {
@@ -1534,8 +1828,7 @@
     oscillator.stop(start + duration + 0.03);
   }
 
-  function playSfx(name) {
-    if (!state.sound) return;
+  function playToneFallback(name) {
     if (name === "tap") {
       tone(520, 0, 0.08, "sine", 0.025);
     } else if (name === "correct") {
@@ -1552,6 +1845,19 @@
       [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
         tone(frequency, index * 0.12, 0.28, "triangle", 0.045);
       });
+    }
+  }
+
+  function playSfx(name) {
+    if (!state.sound) return;
+    const fileName = SFX_FILES[name] || SFX_FILES.tap;
+    try {
+      const audio = new Audio(`./assets/audio/sfx/${fileName}`);
+      audio.volume = name === "finish" ? 0.72 : 0.64;
+      const promise = audio.play();
+      if (promise && promise.catch) promise.catch(() => playToneFallback(name));
+    } catch (error) {
+      playToneFallback(name);
     }
   }
 
@@ -1670,6 +1976,7 @@
     else markup = renderMap();
     screenEl.innerHTML = markup;
     decorateTaskState();
+    syncAmbience();
     const currentKey = `${session.screen}:${session.chapterId || ""}:${session.step || 0}`;
     const changed = currentKey !== lastRenderedKey;
     lastRenderedScreen = session.screen;
@@ -1747,7 +2054,7 @@
     announce(task.success);
     render({ focusSelector: ".feedback-card--success" });
     if (state.readAloud && state.mode === "solo") {
-      speakText(`${task.success} ${task.explanation}`, false);
+      playVoiceClip(`explain-${task.id}`, `${task.success} ${task.explanation}`, `${chapter.name} · 发现总结`, { force: true });
     }
   }
 
@@ -1820,6 +2127,14 @@
 
   function handleAction(action, el, event) {
     if (!action) return;
+    if (action === "toggle-narration") {
+      toggleNarration();
+      return;
+    }
+    if (action === "stop-narration") {
+      stopNarration();
+      return;
+    }
     if (action === "modal-backdrop") {
       if (event.target === el) closeModal();
       return;
@@ -1903,15 +2218,16 @@
     }
     if (action === "toggle-setting") {
       const key = el.dataset.setting;
-      if (!["readAloud", "sound", "reduceMotion"].includes(key)) return;
+      if (!["readAloud", "music", "sound", "reduceMotion"].includes(key)) return;
       state[key] = !state[key];
       saveState();
       applyBodySettings();
       if (key === "readAloud" && !state.readAloud) cancelSpeech();
+      if (key === "music") syncAmbience(true);
       renderModal(`[data-action="toggle-setting"][data-setting="${key}"]`);
       playSfx("tap");
       if (key === "readAloud" && state.readAloud) speakText("朗读已经打开。", true);
-      announce(`${key === "readAloud" ? "自动朗读" : key === "sound" ? "提示音效" : "减少动效"}${state[key] ? "已打开" : "已关闭"}`);
+      announce(`${key === "readAloud" ? "精配旁白" : key === "music" ? "场景音乐" : key === "sound" ? "互动音效" : "减少动效"}${state[key] ? "已打开" : "已关闭"}`);
       return;
     }
     if (action === "confirm-reset") {
@@ -1920,6 +2236,7 @@
         mode: state.mode,
         readAloud: state.readAloud,
         sound: state.sound,
+        music: state.music,
         reduceMotion: state.reduceMotion
       };
       state = { ...defaultState(), ...preserved, started: true };
@@ -2064,7 +2381,9 @@
       render({ focusSelector: `[data-action="lesson-term"][data-index="${index}"]` });
       if (lab.lessonTerm !== null) {
         announce(`${task.terms[index].label}：${task.terms[index].note}`);
-        if (state.readAloud && state.mode === "solo") speakText(task.terms[index].note, false);
+        if (state.readAloud && state.mode === "solo") {
+          playVoiceClip(`term-${chapter.id}-${index}`, task.terms[index].note, task.terms[index].label, { force: true });
+        }
       }
       return;
     }
@@ -2104,9 +2423,12 @@
         return;
       }
       const fact = task.stepFacts[token];
+      const factIndex = lab.routePlaced.length - 1;
       announce(`${token}：${fact}`);
       render({ focusSelector: ".lab-token:not([disabled])" });
-      if (state.readAloud && state.mode === "solo") speakText(fact, false);
+      if (state.readAloud && state.mode === "solo") {
+        playVoiceClip(`fact-${chapter.id}-route-${factIndex}`, fact, token, { force: true });
+      }
       return;
     }
     if (action === "lab-match-pick") {
@@ -2148,7 +2470,9 @@
         const scenario = task.scenarios.find((item) => item.id === scenarioId);
         announce(scenario.fact);
         render({ focusSelector: ".match-card:not([disabled])" });
-        if (state.readAloud && state.mode === "solo") speakText(scenario.fact, false);
+        if (state.readAloud && state.mode === "solo") {
+          playVoiceClip(`fact-${chapter.id}-match-${scenarioId}`, scenario.fact, facilityId === "beacon" ? "烽火台" : facilityId === "tower" ? "敌楼" : "关隘", { force: true });
+        }
       } else {
         lab.matchSelected = { kind: "scenario", id: scenarioId };
         lab.matchFeedback = {
@@ -2178,7 +2502,9 @@
       }
       announce(`${ring.name} ${ring.count} 根，${ring.meaning}。`);
       render({ focusSelector: '[data-action="lab-counter-open"]:not([disabled])' });
-      if (state.readAloud && state.mode === "solo") speakText(`${ring.name}有${ring.count}根，${ring.meaning}。`, false);
+      if (state.readAloud && state.mode === "solo") {
+        playVoiceClip(`fact-${chapter.id}-counter-${ring.id}`, `${ring.name}有${ring.count}根，${ring.meaning}。`, ring.name, { force: true });
+      }
       return;
     }
     if (action === "lab-courtyard-pick") {
@@ -2222,7 +2548,9 @@
         }
         announce(room.fact);
         render({ focusSelector: ".room-card:not([disabled])" });
-        if (state.readAloud && state.mode === "solo") speakText(room.fact, false);
+        if (state.readAloud && state.mode === "solo") {
+          playVoiceClip(`fact-${chapter.id}-court-${room.id}`, room.fact, room.name, { force: true });
+        }
       } else {
         lab.courtyardSelected = { kind: "room", id: room.id };
         lab.courtyardFeedback = {
@@ -2349,7 +2677,7 @@
       playSfx("tap");
       const hintText = task.hints[session.hintLevel - 1];
       render({ focusSelector: ".hint-stack" });
-      speakText(hintText, state.readAloud);
+      playVoiceClip(`hint-${task.id}-${session.hintLevel - 1}`, hintText, `提示 ${session.hintLevel}`, { force: true });
       announce(`提示${session.hintLevel}：${hintText}`);
       return;
     }
@@ -2358,7 +2686,8 @@
       return;
     }
     if (action === "read-talk") {
-      speakText(getChapter().talkFrame, true);
+      const chapter = getChapter();
+      playVoiceClip(`talk-${chapter.id}`, chapter.talkFrame, "讲给家人听", { force: true });
       return;
     }
     if (action === "toggle-talk") {
@@ -2434,7 +2763,9 @@
         playSfx("retry");
       }
       render({ focusSelector: ".quiz-tip" });
-      if (state.readAloud && state.mode === "solo") speakText(question.tip, false);
+      if (state.readAloud && state.mode === "solo") {
+        playVoiceClip(`quiz-tip-${round.questions[round.index]}`, question.tip, "彩蛋解析", { force: true });
+      }
       announce(question.tip);
       return;
     }
@@ -2502,6 +2833,9 @@
   });
 
   function init() {
+    initAudioElements();
+    document.addEventListener("pointerdown", unlockAudio, { capture: true, once: true });
+    document.addEventListener("keydown", unlockAudio, { capture: true, once: true });
     applyBodySettings();
     render();
     if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {

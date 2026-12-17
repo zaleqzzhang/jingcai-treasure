@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#b7362d">
-    <meta name="description" content="大中华寻宝记·京彩奇遇：面向北京小学二年级的知识探秘游戏。六站北京文化，每站先读知识、再做互动实验、最后完成两步进阶挑战。">
+    <meta name="description" content="大中华寻宝记·京彩奇遇：面向北京小学二年级的知识探秘游戏。六站北京文化，先读知识、再做互动实验、最后完成两步进阶挑战，配精配旁白与原创场景音乐。">
     <title>大中华寻宝记 · 京彩奇遇</title>
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -14,6 +14,14 @@
     <a class="skip-link" href="#screen">跳到主要内容</a>
     <div id="app" class="app">
       <main id="screen" class="screen" tabindex="-1"></main>
+    </div>
+    <div id="audio-dock" class="audio-dock" hidden>
+      <button id="audio-dock-toggle" class="audio-dock-toggle" type="button" data-action="toggle-narration" aria-label="暂停配音"><span id="audio-dock-icon" aria-hidden="true">Ⅱ</span></button>
+      <div class="audio-dock-info">
+        <span id="audio-dock-title">京小燕讲解</span>
+        <div class="audio-dock-track" aria-hidden="true"><i id="audio-dock-progress"></i></div>
+      </div>
+      <button class="audio-dock-close" type="button" data-action="stop-narration" aria-label="停止配音">×</button>
     </div>
     <div id="modal-root"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
