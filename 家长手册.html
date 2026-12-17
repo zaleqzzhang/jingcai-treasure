@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>《京彩奇遇》家长手册</title>
+    <style>
+      :root {
+        --ink: #17323a;
+        --soft: #4b6061;
+        --red: #b93a30;
+        --gold: #eab54f;
+        --jade: #2e796c;
+        --paper: #f8f0dd;
+        --cream: #fffaf0;
+        --line: rgba(23, 50, 58, 0.14);
+      }
+      * { box-sizing: border-box; }
+      html { background: #d8cfbc; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        line-height: 1.65;
+      }
+      .sheet {
+        width: min(1040px, calc(100% - 28px));
+        margin: 24px auto;
+        padding: 38px 42px 34px;
+        border-radius: 28px;
+        background:
+          radial-gradient(circle at 96% 2%, rgba(234, 181, 79, 0.22), transparent 24%),
+          var(--cream);
+        box-shadow: 0 20px 60px rgba(23, 50, 58, 0.15);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid var(--ink);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand img { width: 58px; height: 58px; border-radius: 17px; }
+      .brand small { display: block; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 0.15em; }
+      .brand h1 { margin: 0; font-family: "Songti SC", "STSong", serif; font-size: 33px; letter-spacing: 0.05em; }
+      .header-note { max-width: 330px; margin: 0; color: var(--soft); font-size: 12px; text-align: right; }
+      .lead {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        margin: 22px 0;
+      }
+      .lead-main { padding: 18px 20px; border-radius: 20px; color: #fffaf0; background: linear-gradient(135deg, #1d4850, #17323a); }
+      .lead-main small { color: #ffe19a; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; }
+      .lead-main h2 { margin: 4px 0 7px; font-family: "Songti SC", "STSong", serif; font-size: 25px; }
+      .lead-main p { margin: 0; color: rgba(255, 248, 229, 0.82); font-size: 13px; }
+      .lead-side { padding: 16px 18px; border: 1px solid var(--line); border-radius: 20px; background: #f6edda; }
+      .lead-side strong { display: block; margin-bottom: 4px; color: var(--red); font-size: 14px; }
+      .lead-side p { margin: 0 0 4px; color: var(--soft); font-size: 12px; }
+      .lead-side p:last-child { margin-bottom: 0; }
+      h2.section-title { display: flex; align-items: center; gap: 9px; margin: 23px 0 10px; font-family: "Songti SC", "STSong", serif; font-size: 22px; }
+      h2.section-title span { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 9px; color: #fff; background: var(--red); font-family: "PingFang SC", sans-serif; font-size: 11px; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+      .step { padding: 14px 15px; border: 1px solid var(--line); border-radius: 17px; background: #fffdf8; }
+      .step b { display: inline-grid; width: 25px; height: 25px; place-items: center; margin-bottom: 5px; border-radius: 50%; color: #fff; background: var(--jade); font-size: 11px; }
+      .step strong { display: block; font-size: 14px; }
+      .step p { margin: 3px 0 0; color: var(--soft); font-size: 11px; }
+      table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 11px; }
+      thead th { padding: 6px 10px; color: var(--soft); font-size: 10px; text-align: left; }
+      tbody tr { background: #fffdf8; }
+      tbody td { padding: 8px 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; }
+      tbody td:first-child { width: 15%; border-left: 4px solid var(--red); border-radius: 12px 0 0 12px; font-weight: 800; }
+      tbody td:last-child { width: 30%; border-right: 1px solid var(--line); border-radius: 0 12px 12px 0; color: var(--soft); }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .box { padding: 15px 17px; border: 1px solid var(--line); border-radius: 18px; background: #fffdf8; }
+      .box h3 { margin: 0 0 6px; font-size: 14px; }
+      .box p, .box li { color: var(--soft); font-size: 11px; }
+      .box p { margin: 0 0 5px; }
+      .box ul { margin: 4px 0 0; padding-left: 18px; }
+      .box li { margin-bottom: 4px; }
+      .fact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .fact { padding: 10px 12px; border-radius: 13px; background: #f5edda; font-size: 11px; }
+      .fact b { color: var(--red); }
+      .footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 13px; border-top: 1px dashed rgba(23, 50, 58, 0.3); color: var(--soft); font-size: 10px; }
+      .print-tip { width: min(1040px, calc(100% - 28px)); margin: 0 auto 22px; color: #fffaf0; font-size: 12px; text-align: center; }
+      .print-tip button { min-height: 42px; padding: 8px 14px; border: 0; border-radius: 12px; color: #fff; background: var(--red); font: inherit; font-weight: 800; cursor: pointer; }
+      @media (max-width: 760px) {
+        .sheet { padding: 24px 18px; }
+        header, .lead { align-items: flex-start; flex-direction: column; }
+        .lead { grid-template-columns: 1fr; }
+        .steps, .two-col, .fact-grid { grid-template-columns: 1fr; }
+        .header-note { text-align: left; }
+        table { font-size: 10px; }
+        thead { display: none; }
+        tbody, tr, td { display: block; }
+        tbody tr { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 15px; overflow: hidden; background: #fffdf8; }
+        tbody td { width: auto !important; border: 0; border-bottom: 1px solid var(--line); border-radius: 0 !important; }
+        tbody td:first-child { border-left: 4px solid var(--red); }
+        tbody td:last-child { border-bottom: 0; }
+      }
+      @media print {
+        @page { size: A4 portrait; margin: 9mm; }
+        html, body { background: #fff; }
+        .print-tip { display: none; }
+        .sheet { width: auto; margin: 0; padding: 0; border-radius: 0; box-shadow: none; background: #fffaf0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        header { padding-bottom: 10px; }
+        .lead { margin: 12px 0; }
+        h2.section-title { margin: 13px 0 6px; }
+        .step, .box, .fact, tbody tr { break-inside: avoid; }
+        .footer { margin-top: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-tip"><button type="button" onclick="window.print()">打印这份家长手册</button>　建议 A4 双面打印，或直接在屏幕上阅读</div>
+    <article class="sheet">
+      <header>
+        <div class="brand">
+          <img src="./assets/icon.svg" alt="">
+          <div>
+            <small>大中华寻宝记 · 京彩奇遇</small>
+            <h1>家长陪玩手册</h1>
+          </div>
+        </div>
+        <p class="header-note">给北京小学二年级孩子的 6 站城市寻宝冒险。目标不是答对更多题，而是愿意观察、说出理由，并把发现带回生活。</p>
+      </header>
+
+      <section class="lead">
+        <div class="lead-main">
+          <small>开始前 30 秒</small>
+          <h2>打开 index.html，选好模式，就可以出发</h2>
+          <p>“我自己来”会自动读题、逐级提示；“一起探秘”不自动朗读，每题展开家长引导卡。两种模式随时切换，进度共用，无需登录，也不会联网上传。</p>
+        </div>
+        <div class="lead-side">
+          <strong>推荐节奏</strong>
+          <p>一次玩 1—2 站，约 8—12 分钟；完整六站约 20—25 分钟，可分几次完成。</p>
+          <p>结束后只聊 2 分钟，比连续追问更有效。</p>
+        </div>
+      </section>
+
+      <h2 class="section-title"><span>01</span>陪玩时，只记住三句话</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><strong>先问，不抢答</strong><p>把题目换成小问题：“你从图上看到了什么？”题目出现后，给孩子 5 秒。</p></div>
+        <div class="step"><b>2</b><strong>先肯定观察</strong><p>答错也先说他看对了哪一处，再一起找缺少的线索。错选不扣星、不出现红叉。</p></div>
+        <div class="step"><b>3</b><strong>把结论变表达</strong><p>请孩子用“我发现……因为……”说一句，不要求背知识卡原文。</p></div>
+      </div>
+
+      <h2 class="section-title"><span>02</span>六站学什么、怎么聊</h2>
+      <table>
+        <thead>
+          <tr><th>站点</th><th>孩子会练到</th><th>可以这样问</th><th>离开屏幕后的小任务</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>故宫</td><td>颜色与形状观察、宝盖头“宀”、3 个 2</td><td>“宫”和“家”的头顶，藏着什么一样的部件？</td><td>找一张故宫照片，用“我发现故宫有____，它看起来像____”说一句。</td></tr>
+          <tr><td>北京中轴线</td><td>地图上北下南、南—北顺序、15－9</td><td>为什么地图上的北通常画在上面？天安门和故宫谁更靠南？</td><td>在纸上标“北↑”，把永定门、天安门、故宫、景山、钟鼓楼从下往上排。</td></tr>
+          <tr><td>长城</td><td>多音字“长”、垛口用途、3 个 10</td><td>站在城墙后面，哪里能向外看，哪里能保护自己？</td><td>做一张文明登城贴士：走开放路线、不刻字、不翻越护栏。</td></tr>
+          <tr><td>天坛</td><td>圆形三重檐、4＋12＋12、词义</td><td>两个 12 先合起来，再加 4，你会怎样算？“风调雨顺”是一直下雨吗？</td><td>找家里的圆形物品，用“圆圆的、蓝蓝的、像……”说一句，再分组数一数。</td></tr>
+          <tr><td>胡同与四合院</td><td>正房方位、4 个 2、公共空间礼仪</td><td>“坐北朝南”是背靠哪边、面向哪边？如果这是你家门口呢？</td><td>用四本书或积木摆“四合院”：北正房、东西厢房、南倒座，中间留庭院。</td></tr>
+          <tr><td>北京雨燕</td><td>镰刀形翅膀、迁徙原因、3 个 2</td><td>冬天北京小飞虫少了，雨燕要去找什么？它为什么要飞那么远？</td><td>画北京—中亚—阿拉伯半岛—非洲南部四个停靠点，用棋子模拟迁徙。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="two-col">
+        <section class="box">
+          <h3>孩子卡住时，游戏会怎样帮忙？</h3>
+          <ul>
+            <li><b>第一次没选对：</b>只出现“再看看”，自动给第一档线索提示。</li>
+            <li><b>第二次没选对：</b>出现方法提示，帮孩子排除一个明显不可能的选项。</li>
+            <li><b>第三次仍没选对：</b>轻轻圈出关键选项，仍请孩子亲手点一下完成。</li>
+            <li><b>任何一步：</b>孩子都可以点“帮帮我”或“读题”；没有计时、扣星和排名。</li>
+          </ul>
+        </section>
+        <section class="box">
+          <h3>事实速查：哪些话要说准</h3>
+          <ul>
+            <li>北京中轴线约 <b>7.8 千米</b>，有 <b>15 处遗产构成要素</b>，2024 年列入世界遗产。</li>
+            <li>祈年殿的 <b>28 根</b>是主要大柱（4＋12＋12），不是天坛全园柱子总数。</li>
+            <li>典型四合院正房<b>通常</b>坐北朝南；不同院落会有变化。</li>
+            <li>北京雨燕越冬在<b>非洲南部</b>；它不是“没有脚”，也不是去南美洲。</li>
+            <li>题目里的小铜狮、台阶、灯笼和雨燕数量都是<b>游戏设定</b>。</li>
+          </ul>
+        </section>
+      </div>
+
+      <h2 class="section-title"><span>03</span>进度、声音与隐私</h2>
+      <div class="fact-grid">
+        <div class="fact"><b>进度</b>：自动保存在当前浏览器；切换模式不丢。可在“家长驿站”二次确认清空。</div>
+        <div class="fact"><b>朗读</b>：由设备系统中文语音提供；没有中文声音时，文字和图画仍可完成全部任务。</div>
+        <div class="fact"><b>动效</b>：设置里可关闭音效和持续动画；也支持键盘与触控操作。</div>
+        <div class="fact"><b>隐私</b>：昵称选填，无账号、广告、聊天、上传或第三方请求；打印证书由家长主动操作。</div>
+      </div>
+
+      <footer class="footer">
+        <span>原创教学原型 · 使用原创向导与 SVG 绘本场景 · 不复刻既有角色、剧情或美术，也不代表官方授权。</span>
+        <span>配套游戏：index.html</span>
+      </footer>
+    </article>
+  </body>
+</html>

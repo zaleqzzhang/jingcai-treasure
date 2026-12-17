@@ -1,0 +1,18 @@
+{
+  "name": "大中华寻宝记 · 京彩奇遇",
+  "short_name": "京彩寻宝",
+  "description": "陪北京二年级孩子闯六站京城奇遇，边玩边发现语文、数学、科学与家乡文化。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f0dd",
+  "theme_color": "#b7362d",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
