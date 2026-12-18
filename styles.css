@@ -644,9 +644,9 @@ h3 {
 
 .welcome-mascot {
   position: absolute;
-  right: 5%;
-  bottom: 5%;
-  width: min(430px, 86%);
+  right: 4%;
+  bottom: 3%;
+  width: min(390px, 84%);
   filter: drop-shadow(0 26px 28px rgba(11, 34, 37, 0.35));
   animation: mascot-float 4.8s ease-in-out infinite;
 }
@@ -1372,10 +1372,17 @@ body[data-mode="parent"] .mode-dot {
   transform: rotate(-0.7deg);
 }
 
-.intro-scene svg {
+.intro-scene svg,
+.intro-scene img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.intro-scene img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #f4ead5;
 }
 
 .intro-scene-badge {
@@ -1403,32 +1410,32 @@ body[data-mode="parent"] .mode-dot {
 
 .intro-scene-note {
   position: absolute;
-  right: 18px;
-  bottom: 31px;
+  top: 18px;
+  right: 20px;
   padding: 5px 10px;
   border-radius: 99px;
   color: var(--ink-soft);
   background: rgba(255, 250, 240, 0.86);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   backdrop-filter: blur(8px);
 }
 
 .intro-mini-mascot {
   position: absolute;
-  right: -10px;
-  bottom: -25px;
+  right: 0;
+  bottom: -20px;
   z-index: 3;
-  width: 190px;
+  width: 162px;
   filter: drop-shadow(0 12px 14px rgba(23, 50, 58, 0.2));
 }
 
 .mascot-bubble--intro {
   position: absolute;
-  bottom: -8px;
-  left: 18px;
+  bottom: -6px;
+  left: 14px;
   z-index: 4;
-  max-width: 355px;
+  max-width: 330px;
   background: #fffaf0;
   transform: rotate(0.5deg);
 }
@@ -1649,10 +1656,17 @@ body[data-mode="parent"] .mode-dot {
   box-shadow: 0 12px 26px rgba(23, 50, 58, 0.13);
 }
 
-.task-scene svg {
+.task-scene svg,
+.task-scene img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.task-scene img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #f4ead5;
 }
 
 .scene-caption {
@@ -7010,9 +7024,10 @@ body.audio-active .toast {
     max-height: 470px;
   }
 
-  .task-scene svg {
+  .task-scene svg,
+  .task-scene img {
     max-height: 460px;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .task-mascot-row {
@@ -7200,7 +7215,8 @@ body.audio-active .toast {
     max-height: 300px;
   }
 
-  .task-scene svg {
+  .task-scene svg,
+  .task-scene img {
     max-height: 290px;
   }
 
@@ -7768,7 +7784,8 @@ body.audio-active .toast {
     max-height: 230px;
   }
 
-  .task-scene svg {
+  .task-scene svg,
+  .task-scene img {
     max-height: 220px;
   }
 

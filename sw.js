@@ -1,4 +1,4 @@
-const CACHE_NAME = "jingcai-treasure-v6";
+const CACHE_NAME = "jingcai-treasure-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,13 @@ const APP_SHELL = [
   "./app.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
+  "./assets/scenes/hero.webp",
+  "./assets/scenes/palace.webp",
+  "./assets/scenes/axis.webp",
+  "./assets/scenes/wall.webp",
+  "./assets/scenes/temple.webp",
+  "./assets/scenes/hutong.webp",
+  "./assets/scenes/swift.webp",
   "./assets/audio/audio-manifest.json"
 ];
 

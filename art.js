@@ -86,6 +86,10 @@
   }
 
   function hero() {
+    return `<img class="hero-art" src="./assets/scenes/hero.webp" alt="晨光里的北京：长城、胡同、故宫、天坛与鼓楼沿金色寻宝路线相连，两只北京雨燕飞过天空" width="1920" height="1072" fetchpriority="high" decoding="async">`;
+  }
+
+  function heroLegacy() {
     return `
       <svg class="hero-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="晨光里的北京：故宫、天坛、长城和胡同沿着金色寻宝路线连在一起">
         <defs>
@@ -645,16 +649,18 @@
       </svg>`;
   }
 
+  const SCENE_META = {
+    palace: "故宫太和殿正面全景：重檐金瓦、红墙红柱和三层汉白玉台基，晨光中的北京雨燕飞过天空",
+    axis: "北京中轴线手绘地图：自南向北依次是永定门、天安门、故宫、景山和钟鼓楼",
+    wall: "群山间连续蜿蜒的北京长城，平顶敌楼、冒烟烽火台和山谷关隘清晰可见",
+    temple: "天坛祈年殿：三重蓝瓦圆檐、金色宝顶和三层圆形汉白玉台基",
+    hutong: "清晨的北京胡同：灰砖灰瓦的街巷、朱红院门与铜门环，院后立着老槐树",
+    swift: "两只北京雨燕在晨光中的北京老城上空飞行，远处可见故宫与天坛屋顶"
+  };
+
   function scene(id) {
-    const fn = {
-      palace: palaceScene,
-      axis: axisScene,
-      wall: wallScene,
-      temple: templeScene,
-      hutong: hutongScene,
-      swift: swiftScene
-    }[id];
-    return fn ? fn() : palaceScene();
+    const sceneId = SCENE_META[id] ? id : "palace";
+    return `<img class="scene-art-img" src="./assets/scenes/${sceneId}.webp" alt="${SCENE_META[sceneId]}" width="1600" height="1073" decoding="async" fetchpriority="high">`;
   }
 
   function icon(id) {
@@ -834,8 +840,8 @@
         <path d="M0 492c154-91 297-86 431 15 134-82 315-92 569-30v163H0z" fill="#c0d5b9" opacity=".62"/>
         <path d="M695-20c-47 109-38 203 29 282 72 85 153 98 276 44" fill="none" stroke="#8bc3c9" stroke-width="39" opacity=".72"/>
         <path d="M713-20c-43 102-33 188 29 260 66 76 138 87 258 35" fill="none" stroke="#d4eced" stroke-width="10" opacity=".9" stroke-dasharray="5 19"/>
-        <path d="M80 505c88-118 188-159 300-122 104-124 222-163 355-116 93-105 178-132 265-79" fill="none" stroke="#fff9eb" stroke-width="25" stroke-linecap="round" opacity=".88"/>
-        <path d="M80 505c88-118 188-159 300-122 104-124 222-163 355-116 93-105 178-132 265-79" fill="none" stroke="#c63d2f" stroke-width="6" stroke-dasharray="5 17" stroke-linecap="round" opacity=".8"/>
+        <path d="M170 422C235 365 285 345 350 310C405 278 448 198 510 150C566 195 594 354 645 416C698 472 744 306 785 256C832 224 852 376 875 454" fill="none" stroke="#fff9eb" stroke-width="25" stroke-linecap="round" opacity=".9"/>
+        <path d="M170 422C235 365 285 345 350 310C405 278 448 198 510 150C566 195 594 354 645 416C698 472 744 306 785 256C832 224 852 376 875 454" fill="none" stroke="#c63d2f" stroke-width="6" stroke-dasharray="5 17" stroke-linecap="round" opacity=".84"/>
         <g opacity=".55">
           <path d="M72 222l46-73 45 72 42-48 52 68z" fill="#7ca38e"/>
           <path d="M400 126l45-74 43 58 39-41 62 84z" fill="#86aa93"/>
@@ -962,12 +968,15 @@
 
   function routeStopIcon(token) {
     const wrap = (content) => `<svg class="route-stop-svg" viewBox="0 0 40 40" aria-hidden="true">${content}</svg>`;
-    if (token === "午门" || token === "神武门") return wrap(`<path d="M8 17c5-2 8-5 9-9h6c1 4 4 7 9 9-5-1-8-1-12-1s-7 0-12 1z" fill="#e7ad45" stroke="${INK}" stroke-width="2.4"/><path d="M8 18h24v14H8zM12 20v12M20 20v12M28 20v12" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/>`);
-    if (token === "太和殿" || token === "故宫") return wrap(`<path d="M6 17c5-2 8-5 10-9h8c2 4 5 7 10 9-5-1-9-1-14-1s-9 0-14 1z" fill="#e7ad45" stroke="${INK}" stroke-width="2.2"/><path d="M8 18h24v6H8zM5 25h30v9H5zM13 27h14v7H13z" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/>`);
-    if (token === "永定门" || token === "天安门") return wrap(`<path d="M5 20h30v14H5z" fill="#b63d32" stroke="${INK}" stroke-width="2.4"/><path d="M3 21c6-2 10-6 12-11h10c2 5 6 9 12 11-7-1-12-2-17-2s-10 1-17 2z" fill="#e7ad45" stroke="${INK}" stroke-width="2.4"/><rect x="16" y="24" width="8" height="10" rx="4" fill="#642d2b"/>`);
-    if (token === "景山") return wrap(`<path d="M3 34c5-12 12-19 17-21 5 2 12 9 17 21z" fill="#52846e" stroke="${INK}" stroke-width="2.4"/><path d="M14 15c3-1 5-4 6-8 2 4 4 7 7 8-4-1-8-1-13 0z" fill="#e7ad45" stroke="${INK}" stroke-width="2"/><rect x="17" y="15" width="6" height="6" fill="#b63d32"/>`);
-    if (token === "钟鼓楼") return wrap(`<g transform="translate(10 10)"><path d="M2 17c3-1 5-3 6-6h6c1 3 3 5 6 6-4-1-7-1-9-1s-5 0-9 1z" fill="#d79838" stroke="${INK}" stroke-width="1.8"/><rect x="4" y="17" width="16" height="10" fill="#b33c32" stroke="${INK}" stroke-width="1.8"/></g><g transform="translate(22 13)"><path d="M2 17c3-1 5-3 6-6h6c1 3 3 5 6 6-4-1-7-1-9-1s-5 0-9 1z" fill="#d79838" stroke="${INK}" stroke-width="1.8"/><rect x="4" y="17" width="16" height="10" fill="#b33c32" stroke="${INK}" stroke-width="1.8"/></g>`);
-    if (token === "北京") return wrap(`<path d="M5 32h30V20H5zM9 20c4-2 7-5 11-9 4 4 7 7 11 9" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/><path d="M7 10c8 0 12-2 17-7 2 4 5 6 9 7-4 1-7 2-10 4-5 4-10 4-16 1 4 0 7-1 10-3-4-1-7-1-10-2z" fill="#3c3636"/>`);
+    if (token === "午门") return wrap(`<path d="M4 32V18h9v7h14v-7h9v14z" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/><path d="M15 32v-8a5 5 0 0 1 10 0v8z" fill="#642d2b"/><path d="M14 16c4-1 7-3 9-7h2c2 4 5 6 9 7-5-1-8-2-10-2s-6 1-10 2z" fill="#e7ad45" stroke="${INK}" stroke-width="2"/><path d="M1 19c3-1 5-2 7-5l3 2-3 4zM30 16l3-2c2 3 4 4 7 5l-4 2z" fill="#e7ad45" stroke="${INK}" stroke-width="1.8"/>`);
+    if (token === "神武门") return wrap(`<path d="M5 31V18h30v13z" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/><path d="M16 31v-7a4 4 0 0 1 8 0v7z" fill="#642d2b"/><path d="M3 19c7-2 11-5 14-10h6c3 5 7 8 14 10-8-1-13-2-17-2s-9 1-17 2z" fill="#e7ad45" stroke="${INK}" stroke-width="2.2"/><path d="M10 23h5M25 23h5" stroke="#f0c96b" stroke-width="2"/>`);
+    if (token === "太和殿") return wrap(`<path d="M6 16c5-1 9-4 12-8h4c3 4 7 7 12 8-6-1-10-1-14-1s-8 0-14 1z" fill="#e7ad45" stroke="${INK}" stroke-width="2"/><path d="M8 18h24v6H8z" fill="#b63d32" stroke="${INK}" stroke-width="2"/><path d="M4 25h32v7H4z" fill="#f4ead5" stroke="${INK}" stroke-width="1.8"/><path d="M8 32h24v4H8z" fill="#d9ccb4" stroke="${INK}" stroke-width="1.6"/><rect x="14" y="20" width="12" height="8" fill="#6b2b2b" stroke="#e8bc61" stroke-width="1.5"/>`);
+    if (token === "故宫") return wrap(`<path d="M4 34h32V27H4zM7 27h26v-7H7z" fill="#b63d32" stroke="${INK}" stroke-width="2"/><path d="M4 20c6-1 10-4 13-9h6c3 5 7 8 13 9-7-1-12-2-16-2s-9 1-16 2z" fill="#e7ad45" stroke="${INK}" stroke-width="2.2"/><rect x="16" y="27" width="8" height="7" rx="2" fill="#642d2b"/>`);
+    if (token === "永定门") return wrap(`<path d="M5 32V20h30v12z" fill="#9da7a1" stroke="${INK}" stroke-width="2.2"/><path d="M8 20v-3h4v3M17 20v-3h6v3M28 20v-3h4v3" stroke="${INK}" stroke-width="2"/><path d="M16 32v-8a4 4 0 0 1 8 0v8z" fill="#4c4339"/><path d="M3 19c7-2 11-5 13-10h8c2 5 6 8 13 10-8-1-13-2-17-2s-9 1-17 2z" fill="#b9a17c" stroke="${INK}" stroke-width="2.2"/>`);
+    if (token === "天安门") return wrap(`<path d="M4 32V20h32v12z" fill="#b63d32" stroke="${INK}" stroke-width="2.2"/><path d="M8 32v-5a2 2 0 0 1 4 0v5M15 32v-6a2.5 2.5 0 0 1 5 0v6M23 32v-6a2.5 2.5 0 0 1 5 0v6M30 32v-5a2 2 0 0 1 4 0v5" fill="#642d2b"/><path d="M3 19c7-2 11-5 14-10h6c3 5 7 8 14 10-8-1-13-2-17-2s-9 1-17 2z" fill="#e7ad45" stroke="${INK}" stroke-width="2.2"/><path d="M10 13c6-1 9-4 10-8 1 4 4 7 10 8" fill="none" stroke="${INK}" stroke-width="1.8"/>`);
+    if (token === "景山") return wrap(`<path d="M2 34c5-12 13-20 18-22 5 2 13 10 18 22z" fill="#52846e" stroke="${INK}" stroke-width="2.2"/><path d="M14 15c3-1 5-3 6-7 1 4 3 6 6 7-4-1-8-1-12 0z" fill="#e7ad45" stroke="${INK}" stroke-width="2"/><path d="M10 19c4-1 7-3 10-7 3 4 6 6 10 7-6-1-14-1-20 0z" fill="#e7ad45" stroke="${INK}" stroke-width="1.8"/><rect x="17" y="15" width="6" height="7" fill="#b63d32" stroke="${INK}" stroke-width="1.5"/>`);
+    if (token === "钟鼓楼") return wrap(`<g transform="translate(11 22)"><path d="M2 12V5h14v7z" fill="#b63d32" stroke="${INK}" stroke-width="1.7"/><path d="M1 5c4-1 6-3 8-5 2 2 4 4 8 5-4-1-7-1-8-1s-4 0-8 1z" fill="#6d7b76" stroke="${INK}" stroke-width="1.7"/></g><g transform="translate(12 6)"><path d="M1 12V5h13v7z" fill="#9ca6a0" stroke="${INK}" stroke-width="1.7"/><path d="M0 5c4-1 6-3 8-5 2 2 4 4 8 5-4-1-7-1-8-1s-4 0-8 1z" fill="#5c6b66" stroke="${INK}" stroke-width="1.7"/></g>`);
+    if (token === "北京") return wrap(`<path d="M4 33h32V23H4z" fill="#b63d32" stroke="${INK}" stroke-width="2"/><path d="M6 23c6-2 10-5 14-11 4 6 8 9 14 11-7-1-11-2-14-2s-7 1-14 2z" fill="#e7ad45" stroke="${INK}" stroke-width="2.1"/><path d="M21 8c4-1 7-3 10-6-1 4-1 7 1 10-3-2-7-3-11-4z" fill="#443c3b"/>`);
     if (token === "中亚") return wrap(`<path d="M3 32l11-20 7 11 5-7 11 16z" fill="#7da18b" stroke="${INK}" stroke-width="2.2"/><circle cx="30" cy="9" r="5" fill="#eab54f"/>`);
     if (token === "阿拉伯半岛") return wrap(`<path d="M3 32c8-12 17-15 27-9 4 3 6 6 7 9z" fill="#dfbd7c" stroke="${INK}" stroke-width="2.2"/><circle cx="29" cy="10" r="5" fill="#eab54f"/><path d="M8 30c6-5 12-6 18-4" fill="none" stroke="#9b7445" stroke-width="2.2" stroke-linecap="round"/>`);
     if (token === "非洲南部") return wrap(`<path d="M20 34V14M20 21l-9-7M20 25l10-8M20 28l-8-6" fill="none" stroke="#6c4b35" stroke-width="3" stroke-linecap="round"/><path d="M3 16c8-8 26-10 34 0-10-3-23-3-34 0z" fill="#4b8068" stroke="${INK}" stroke-width="2"/><circle cx="31" cy="8" r="4" fill="#eab54f"/>`);
@@ -976,7 +985,7 @@
 
   function facilityIcon(id) {
     const wrap = (content) => `<svg class="facility-svg" viewBox="0 0 48 48" aria-hidden="true">${content}</svg>`;
-    if (id === "beacon") return wrap(`<path d="M25 4c-6 7-3 12 1 16 3-5 7-7 8-13-3 2-5 2-7 1" fill="none" stroke="#e29138" stroke-width="4" stroke-linecap="round"/><path d="M12 20h24l-5-7H17z" fill="#e1c89e" stroke="${INK}" stroke-width="2.4"/><rect x="14" y="20" width="20" height="21" fill="#c4a779" stroke="${INK}" stroke-width="2.4"/><rect x="20" y="27" width="8" height="14" rx="4" fill="#4c4339"/>`);
+    if (id === "beacon") return wrap(`<path d="M25 4c-6 7-3 12 1 16 3-5 7-7 8-13-3 2-5 2-7 1" fill="none" stroke="#e29138" stroke-width="4" stroke-linecap="round"/><path d="M12 17v-5h5v3h4v-3h6v3h4v-3h5v5z" fill="#d8c39c" stroke="${INK}" stroke-width="2.2"/><rect x="12" y="17" width="24" height="24" fill="#c4a779" stroke="${INK}" stroke-width="2.4"/><rect x="20" y="27" width="8" height="14" rx="4" fill="#4c4339"/>`);
     if (id === "tower") return wrap(`<path d="M11 13l4-6 4 4 5-5 5 5 4-4 4 6z" fill="#ead8b4" stroke="${INK}" stroke-width="2.4"/><rect x="12" y="13" width="24" height="28" fill="#c7ab7e" stroke="${INK}" stroke-width="2.4"/><rect x="20" y="26" width="8" height="15" rx="4" fill="#4c4339"/><rect x="16" y="18" width="5" height="6" fill="#6d5a45"/><rect x="27" y="18" width="5" height="6" fill="#6d5a45"/>`);
     if (id === "pass") return wrap(`<path d="M2 37l13-25 7 12 6-15 16 28z" fill="#6b8f7c" stroke="${INK}" stroke-width="2.4"/><path d="M16 37V23h16v14z" fill="#c9aa7c" stroke="${INK}" stroke-width="2.4"/><path d="M13 23c4-1 7-4 9-8h4c2 4 5 7 9 8-6-1-10-1-11-1s-5 0-11 1z" fill="#e1c89e" stroke="${INK}" stroke-width="2.2"/><rect x="21" y="27" width="6" height="10" rx="3" fill="#4c4339"/>`);
     return wrap(`<circle cx="24" cy="24" r="14" fill="#fffaf0" stroke="${INK}" stroke-width="2.4"/>`);
@@ -985,8 +994,8 @@
   function symmetryDiagram() {
     const leftPoints = [[58, 142], [81, 134], [104, 126], [127, 118], [150, 110], [173, 102], [196, 94], [219, 86], [242, 78], [265, 70], [288, 62]];
     const rightPoints = leftPoints.map(([x, y]) => [760 - x, y]);
-    const leftDots = leftPoints.map(([x, y], index) => `<g transform="translate(${x} ${y})"><circle r="11" fill="${index === 0 ? "#eab54f" : "#c63d2f"}" stroke="#17323a" stroke-width="2.2"/><text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#fffaf0" font-family="PingFang SC, sans-serif">${index === 0 ? "仙" : "兽"}</text></g>`).join("");
-    const rightDots = rightPoints.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff7e5" stroke="#b8ab92" stroke-width="2.2" stroke-dasharray="3 3"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#8c897e" font-family="PingFang SC, sans-serif">?</text>`).join("");
+    const leftDots = leftPoints.map(([x, y], index) => `<g transform="translate(${x} ${y})"><circle r="12" fill="${index === 0 ? "#eab54f" : "#c63d2f"}" stroke="#17323a" stroke-width="2.2"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fffaf0" font-family="PingFang SC, sans-serif">${index === 0 ? "仙" : "兽"}</text></g>`).join("");
+    const rightDots = rightPoints.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="#fff7e5" stroke="#b8ab92" stroke-width="2.2" stroke-dasharray="3 3"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#8c897e" font-family="PingFang SC, sans-serif">?</text>`).join("");
     return `
       <svg class="symmetry-svg" viewBox="0 0 760 226" role="img" aria-label="游戏屋脊对称拼图：左边1位骑凤仙人和10只小兽，右边有11个未知位置">
         <defs>
@@ -995,6 +1004,9 @@
         <rect width="760" height="226" rx="22" fill="#f6edda" stroke="#d8ccb5" stroke-width="2"/>
         <path d="M34 150C130 119 240 82 338 46L350 86C238 129 132 168 48 180Z" fill="url(#sy-roof)" stroke="#7d4b20" stroke-width="5"/>
         <path d="M726 150C630 119 520 82 422 46L410 86C522 129 628 168 712 180Z" fill="#fff4d8" stroke="#9e9077" stroke-width="5" stroke-dasharray="9 7"/>
+        <path d="M40 165C136 151 242 112 350 75M410 75C518 112 624 151 720 165" fill="none" stroke="#fff0b5" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+        <path d="M48 180c-10-2-17-7-22-15M712 180c10-2 17-7 22-15" fill="none" stroke="#7d4b20" stroke-width="5" stroke-linecap="round"/>
+        <g fill="none" stroke="#9a5e23" stroke-width="2" opacity=".45"><path d="M82 162l7 14M116 152l7 14M150 142l7 14M184 131l7 14M218 120l7 14M252 109l7 14M286 98l7 14M320 86l7 14"/></g>
         <line x1="380" y1="22" x2="380" y2="188" stroke="#c63d2f" stroke-width="3" stroke-dasharray="8 7"/>
         <rect x="354" y="13" width="52" height="24" rx="12" fill="#c63d2f"/><text x="380" y="29" text-anchor="middle" font-size="10" font-weight="800" fill="#fffaf0" font-family="PingFang SC, sans-serif">对称轴</text>
         ${leftDots}
@@ -1017,13 +1029,13 @@
             const x = 58 + index * 161;
             return `${index > 0 ? `<g><line x1="${x - 139}" y1="82" x2="${x - 34}" y2="82" stroke="#c63d2f" stroke-width="3" stroke-dasharray="5 5"/><rect x="${x - 108}" y="58" width="48" height="22" rx="10" fill="#fffaf0" stroke="#c63d2f" stroke-width="2"/><text x="${x - 84}" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#c63d2f" font-family="PingFang SC, sans-serif">5米</text></g>` : ""}
               <g transform="translate(${x} 22)">
-                <path d="M17 7c-9 8-6 16 2 23 4-6 10-9 11-17-5 3-8 2-11-1" fill="none" stroke="#e59739" stroke-width="4" stroke-linecap="round" opacity="${index % 2 === 0 ? 0.9 : 0.55}"/>
-                <path d="M-14 37h68l-12-18h-44z" fill="#e3cba0" stroke="#17323a" stroke-width="3"/>
-                <rect x="-8" y="37" width="56" height="62" fill="#c7aa7a" stroke="#17323a" stroke-width="3"/>
-                <path d="M-8 51h56M-8 65h56M-8 79h56" stroke="#a98b5d" stroke-width="2"/>
-                <rect x="11" y="64" width="18" height="35" rx="9" fill="#4c4339"/>
-                <circle cx="20" cy="27" r="14" fill="#c63d2f" stroke="#fffaf0" stroke-width="3"/>
-                <text x="20" y="32" text-anchor="middle" font-size="14" font-weight="850" fill="#fffaf0" font-family="PingFang SC, sans-serif">${index + 1}</text>
+                <path d="M20 8c-8 10-4 20 3 28 5-8 11-11 13-21-4 4-9 3-12 0" fill="none" stroke="#e59739" stroke-width="4" stroke-linecap="round" opacity="${index % 2 === 0 ? 0.92 : 0.58}"/>
+                <path d="M-8 40v-7h6v4h7v-4h8v4h7v-4h6v7z" fill="#d8c39c" stroke="#17323a" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="-8" y="40" width="56" height="59" fill="#c7aa7a" stroke="#17323a" stroke-width="3"/>
+                <path d="M-8 54h56M-8 68h56M-8 82h56" stroke="#a98b5d" stroke-width="2"/>
+                <rect x="11" y="66" width="18" height="33" rx="9" fill="#4c4339"/>
+                <circle cx="20" cy="57" r="13" fill="#c63d2f" stroke="#fffaf0" stroke-width="3"/>
+                <text x="20" y="62" text-anchor="middle" font-size="13" font-weight="850" fill="#fffaf0" font-family="PingFang SC, sans-serif">${index + 1}</text>
               </g>`;
           }).join("")}
         </g>

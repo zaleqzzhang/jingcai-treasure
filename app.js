@@ -1318,7 +1318,7 @@
     }
     if (kind === "settings") {
       const rows = [
-        { key: "readAloud", title: "精配旁白", desc: "温暖自然的中文神经女声；独立模式下自动播放，手动“朗读”和底部配音条始终可用。" },
+        { key: "readAloud", title: "自然旁白", desc: "温暖清晰的 Serena 中文女声；独立模式下自动播放，手动“朗读”和底部配音条始终可用。" },
         { key: "music", title: "场景音乐与环境音", desc: "六站各有原创音乐和轻环境音，旁白播放时自动压低音量。" },
         { key: "sound", title: "互动音效", desc: "答对、盖章和轻触反馈的定制短音效，默认音量较轻。" },
         { key: "reduceMotion", title: "减少动效", desc: "关闭漂浮、弹跳和彩纸动画，适合容易分心或感官敏感的孩子。" }
@@ -1333,7 +1333,7 @@
         </div>
         <div class="voice-status is-ok">
           <span>${window.Art.icon("sound")}</span>
-          <p>本作内置 158 段精配旁白、7 段原创场景音乐和 7 种互动音效；若预生成旁白加载失败，会自动降级到系统中文语音。</p>
+          <p>本作内置 158 段自然旁白、7 段原创场景音乐和 7 种互动音效；若预生成旁白加载失败，会自动降级到系统中文语音。</p>
         </div>
         <p class="modal-note">${storageAvailable ? "探索进度会自动保存在这台设备。" : "当前浏览器无法使用本地存储，关闭页面后本次进度不会保留。"}</p>`,
         `<button class="secondary-button" type="button" data-action="close-modal">完成</button>`,
