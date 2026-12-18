@@ -1318,7 +1318,7 @@
     }
     if (kind === "settings") {
       const rows = [
-        { key: "readAloud", title: "精配旁白", desc: "独立模式下自动播放预生成配音；手动“朗读”和底部配音条始终可用。" },
+        { key: "readAloud", title: "精配旁白", desc: "温暖自然的中文神经女声；独立模式下自动播放，手动“朗读”和底部配音条始终可用。" },
         { key: "music", title: "场景音乐与环境音", desc: "六站各有原创音乐和轻环境音，旁白播放时自动压低音量。" },
         { key: "sound", title: "互动音效", desc: "答对、盖章和轻触反馈的定制短音效，默认音量较轻。" },
         { key: "reduceMotion", title: "减少动效", desc: "关闭漂浮、弹跳和彩纸动画，适合容易分心或感官敏感的孩子。" }

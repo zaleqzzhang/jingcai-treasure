@@ -1,4 +1,4 @@
-const CACHE_NAME = "jingcai-treasure-v5";
+const CACHE_NAME = "jingcai-treasure-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
